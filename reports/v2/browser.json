@@ -1,0 +1,128 @@
+{
+  "version": "0.2.0",
+  "started_utc": "2026-12-15T12:34:20+00:00",
+  "checks": [
+    "service worker controls the page",
+    "navigation and live report tables",
+    "local synthetic ASR and explicit send/playback gates",
+    "PCM WAV import",
+    "mock microphone denial and recovery",
+    "negation, keyboard submission, correction and shared-screen rotation",
+    "62-message chat, consented local export and erase",
+    "six phrase modes, unsent drafts and hospital confirmation",
+    "search, theme, English, session wipe",
+    "Chromium synthetic file microphone capture and stop",
+    "sound classifier via fake device, explicit consent and stop",
+    "offline reload, chat, quick phrases, privacy and reconnect"
+  ],
+  "axe": {
+    "speech-ar": {
+      "passed_rules": 27,
+      "manual_review": [],
+      "violations": []
+    },
+    "home-ar": {
+      "passed_rules": 23,
+      "manual_review": [],
+      "violations": []
+    },
+    "quick-ar": {
+      "passed_rules": 25,
+      "manual_review": [],
+      "violations": []
+    },
+    "dictionary-ar": {
+      "passed_rules": 26,
+      "manual_review": [],
+      "violations": []
+    },
+    "access-ar": {
+      "passed_rules": 23,
+      "manual_review": [],
+      "violations": []
+    },
+    "privacy-ar": {
+      "passed_rules": 23,
+      "manual_review": [],
+      "violations": []
+    },
+    "diagnostics-ar": {
+      "passed_rules": 25,
+      "manual_review": [],
+      "violations": []
+    },
+    "signs-ar": {
+      "passed_rules": 23,
+      "manual_review": [],
+      "violations": []
+    },
+    "research-ar": {
+      "passed_rules": 23,
+      "manual_review": [],
+      "violations": []
+    },
+    "dashboard-ar": {
+      "passed_rules": 26,
+      "manual_review": [],
+      "violations": []
+    },
+    "sound-ar": {
+      "passed_rules": 25,
+      "manual_review": [],
+      "violations": []
+    },
+    "chat-ar": {
+      "passed_rules": 26,
+      "manual_review": [],
+      "violations": []
+    },
+    "speech-en-dark-contrast-110": {
+      "passed_rules": 28,
+      "manual_review": [
+        "color-contrast"
+      ],
+      "violations": []
+    }
+  },
+  "axe_tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "overflow": [],
+  "limits": [
+    "Headless Chromium only, no hardware or participants.",
+    "Playwright network isolation, not physical disconnection or native installation.",
+    "Synthetic capture tests transport, not accuracy or intelligibility.",
+    "Automated WCAG checks cannot establish conformance."
+  ],
+  "chromium": "160.0.8195.19",
+  "axe_version": "4.14.1",
+  "demo": {
+    "transcript": "شكو ماكو",
+    "meaning": "هل هناك أخبار جديدة؟"
+  },
+  "layout_cases": 24,
+  "synthetic_mic_status": 200,
+  "cached_paths": [
+    "/",
+    "/app.js",
+    "/audio.js",
+    "/capture.js",
+    "/communication.js",
+    "/dashboard.js",
+    "/icon-192.png",
+    "/icon-512.png",
+    "/icons.js",
+    "/index.html",
+    "/manifest.webmanifest",
+    "/mark.svg",
+    "/sound.js",
+    "/style.css"
+  ],
+  "page_errors": [],
+  "external_requests": [],
+  "finished_utc": "2026-12-15T12:34:32+00:00"
+}

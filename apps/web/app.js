@@ -1,3 +1,4 @@
+import {chat,quick,append,needsCheck,review,wipeSession} from './communication.js'
 import { icon, wave } from './icons.js'
 import { capture, readWav, encode } from './audio.js'
 
@@ -14,15 +15,22 @@ const el = (name,str,cls='') => {
 }
 let arabic=true, page='speech', dark=false, zoom=100
 let draft='', analysis=null, samples=[], health=null, busy=null
-let messages=[], turn=1, utterance=null, announcement, timing=null
+let utterance=null, announcement, timing=null
+let releaseSound=null, healthVersion=0, context='', syntheticDraft=false
+const offline=()=>health?.offline===true
 const pages = () => ({
+  home:['home',t('الرئيسية','Home')],
   speech:['sound',t('الترجمة الصوتية','Speech translation')],
   chat:['chat',t('المحادثة','Conversation')],
+  quick:['grid',t('تواصل سريع','Quick phrases')],
   dictionary:['book',t('قاموس اللهجة','Dialect dictionary')],
   signs:['hand',t('لغة الإشارة','Sign language')],
+  sound:['bell',t('تنبيهات الأصوات','Sound awareness')],
+  dashboard:['chart',t('نتائج التجارب','Benchmarks')],
+  diagnostics:['monitor',t('فحص النظام','Diagnostics')],
   access:['access',t('إعدادات الوصول','Accessibility')],
   privacy:['protect',t('الخصوصية','Privacy')],
-  research:['flask',t('عن المشروع','About SADA')]
+  research:['info',t('عن المشروع','About SADA')]
 })
 
 // Keep the original diagnostic if a newer server sends an unknown message.
@@ -61,7 +69,7 @@ async function api(path,body,signal,final=false) {
   const abort=()=>controller.abort()
   if(signal?.aborted) throw Error('aborted')
   signal?.addEventListener('abort',abort,{once:true})
-  const clock = setTimeout(abort,90000)
+  const clock = setTimeout(abort,path==='health'?4000:90000)
   try {
     const response=await fetch('/api/'+path,{...options,cache:'no-store',signal:controller.signal})
     if(path.startsWith('sample.wav') && response.ok) return readWav(await response.blob())
@@ -79,26 +87,34 @@ async function api(path,body,signal,final=false) {
 }
 
 async function checkHealth() {
-  try { health=await api('health') } catch { health={ready:false} }
-  if($('local')) {
-    $('local').classList.toggle('offline',!health.ready)
-    set('localLabel',health.ready?t('النموذج جاهز محليًا','Local model ready'):t('الصوت غير متاح','Speech unavailable'))
-    $('local').title=health.model||''
-    if(page==='speech' && !busy) enable()
-  }
+  const version=++healthVersion
+  let result
+  try {result=await api('health')} catch {result={ready:false,offline:true}}
+  if(version!==healthVersion) return
+  health=result
+  $('local').classList.toggle('offline',!health.ready)
+  set('localLabel',offline()?t('دون خادم','Server offline'):health.ready?t('النموذج جاهز محليًا','Local model ready'):t('الصوت غير متاح','Speech unavailable'))
+  $('local').title=health.model||''
+  if(page==='speech' && !busy) enable()
+  if(page==='diagnostics') diagnostics()
+  if($('probe')) $('probe').disabled=!health.ready
+  if(!offline() && !samples.length) loadExamples()
 }
 async function loadExamples() {
   try { samples=await api('examples') }
-  catch { notify(t('تعذّر تحميل الأمثلة. تحقّق من تشغيل الخادم المحلي.','Could not load phrases. Check the local server.')) }
+  catch { return }
   if(page==='speech') drawExamples()
   if(page==='dictionary') drawDictionary()
 }
+window.addEventListener('online',checkHealth)
+window.addEventListener('offline',checkHealth)
+window.addEventListener('focus',()=>{if(offline()) checkHealth()})
 
 function shell() {
   document.documentElement.lang=arabic?'ar':'en'
   document.documentElement.dir=arabic?'rtl':'ltr'
   const nav = Object.entries(pages()).map(([key,[shape,name]])=>
-    (key==='access'?'<hr>':'')+`<button data-page="${key}" id="${key}">${icon(shape)}${name}</button>`).join('')
+    (key==='dashboard'?'<hr>':'')+`<button data-page="${key}" id="${key}">${icon(shape)}${name}</button>`).join('')
   $('app').innerHTML=`
     <a class="skip" href="#title">${t('انتقل للمحتوى','Skip to content')}</a>
     <aside id="rail">
@@ -138,7 +154,7 @@ function shell() {
   click('menu',()=>menu(true))
   click('closeMenu',()=>menu(false))
   click('shade',()=>menu(false))
-  click('language',()=>{arabic=!arabic; shell(); $('language').focus()})
+  click('language',()=>{stopSound();arabic=!arabic; shell(); $('language').focus()})
   navigate(page,false)
   checkHealth()
 }
@@ -159,6 +175,7 @@ matchMedia('(max-width: 900px)').addEventListener('change',()=>menu(false))
 function navigate(next,focus=true) {
   if(busy) return
   if(!$('shade').hidden) menu(false)
+  stopSound()
   if(utterance) speechSynthesis.cancel()
   page=next
   for(const b of document.querySelectorAll('[data-page]')) {
@@ -170,7 +187,11 @@ function navigate(next,focus=true) {
   set('notice','')
   if(next==='speech') speech()
   else if(next==='dictionary') dictionary()
-  else if(next==='chat') chat()
+  else if(next==='chat') chat({t,navigate,read})
+  else if(next==='quick') quick({t,navigate})
+  else if(next==='home') home()
+  else if(next==='diagnostics') diagnostics()
+  else if(next==='dashboard'||next==='sound') loadPanel(next)
   else info()
   if(focus) { $('title').focus(); window.scrollTo(0,0) }
 }
@@ -192,7 +213,8 @@ function speech() {
       <button id="cancel" hidden>${t('إلغاء','Cancel')}</button>
     </section>
     <div id="unavailable" class="note" hidden>
-      <span>${t('تشغيل الصوت يحتاج إلى النموذج المحلي. يمكنك تجربة النص الآن أو تشغيل make setup من مجلد المشروع.','Speech requires the local model. Try typing or run make setup in the project folder.')}</span>
+      <span id="modelHint">${t('تشغيل الصوت يحتاج إلى النموذج المحلي. يمكنك تجربة النص الآن أو تشغيل make setup من مجلد المشروع.','Speech requires the local model. Try typing or run make setup in the project folder.')}</span>
+      <button id="offlineChat" class="secondary">${t('محادثة مكتوبة','Type a message')}</button>
       <button id="retry">${t('تحقّق مجددًا','Check again')}</button>
     </div>
     <div id="alternate" class="note" hidden role="status">
@@ -216,10 +238,16 @@ function speech() {
           ${button('speak','volume',t('نطق النص المبسّط','Read simplified text'))}</div></div>
         <div dir="rtl" lang="ar" id="result" role="status" aria-atomic="true"></div>
         <div id="warnings" role="status" dir="auto"></div>
+        <div id="fragments"></div>
         <div class="row"><span id="state" role="status"></span>
         <button id="add" class="secondary">${icon('chat',18)}${t('تأكيد وإرسال للمحادثة','Confirm and add to chat')}</button></div>
       </div>
     </section>
+    <details id="contextBox">
+      <summary>${t('إضافة سياق اختياري لتبسيط النص','Optional context for simplification')}</summary>
+      <label for="context">${t('العبارة السابقة، إذا كانت تساعد على فهم النص. لا نرسل سجل المحادثة.','Previous phrase, if relevant. Chat history is never included.')}</label>
+      <input dir="auto" maxlength="400" id="context" autocomplete="off" spellcheck="false" placeholder="${t('مثال: شكد الحساب؟','For example, شكد الحساب؟')}">
+    </details>
     <div class="suggestions"><strong>${icon('idea',19)}${t('جرّب عبارة','Try a phrase')}</strong>
       <div id="examples"></div>
       <button id="sample" class="secondary">${icon('sound',18)}${t('جرّب صوتًا اصطناعيًا','Try synthetic audio')}</button>
@@ -233,6 +261,14 @@ function speech() {
       </div>
     </dialog>
     <p class="hint">${icon('info',17)}${t('راجع النص والمعنى قبل استخدامهما. ترجمة الإشارات غير متاحة بعد.','Check both texts before using them. Sign translation is not available yet.')}</p>`
+  $('context').value=context
+  $('contextBox').open=!!context
+  $('context').oninput=()=>{
+    context=$('context').value
+    analysis=null
+    update()
+  }
+  click('offlineChat',()=>navigate('chat'))
   $('phrase').value=draft
   $('phrase').oninput=()=>{draft=$('phrase').value; analysis=null; update()}
   $('phrase').onkeydown=e=>{if(e.key==='Enter' && (e.ctrlKey||e.metaKey)) simplify()}
@@ -266,7 +302,7 @@ function speech() {
   })
   click('speak',()=>{
     if(!analysis || busy) return
-    if(!analysis.needs_confirmation && analysis.status==='matched') {
+    if(!requiresReview()) {
       read(analysis.simplified)
       return
     }
@@ -282,16 +318,34 @@ function speech() {
     $('phrase').focus()
   })
   click('add',()=>{
-    if(!analysis) return
-    append(analysis.simplified,analysis.original)
-    resetDraft()
-    navigate('chat')
+    if(!analysis || busy) return
+    const send=()=>{
+      append(analysis.simplified,analysis.original,!!analysis.synthetic)
+      resetDraft()
+      navigate('chat')
+    }
+    if(!requiresReview()) send()
+    else review(t,{
+      title:t('تأكّد من الرسالة قبل الإرسال','Confirm the message before sending'),
+      detail:t('قارن المعنى بالنص الأصلي وراجع الأرقام والنفي. ','Compare against the original. Check numbers and negation. ')+analysis.original,
+      value:analysis.simplified,
+      approve:t('أؤكد المعنى','Confirm meaning'),onApprove:send,onEdit:()=>$('phrase').focus()
+    })
   })
   drawExamples()
   enable()
 }
 
+function requiresReview() {
+  return analysis.safe===false || analysis.needs_confirmation || analysis.status!=='matched' ||
+    analysis.risk==='high' || analysis.risk==='review' ||
+    analysis.issues?.length || needsCheck(analysis.original) || needsCheck(analysis.simplified)
+}
+
 function resetDraft() {
+  syntheticDraft=false
+  context=''
+  if($('context')) { $('context').value=''; $('contextBox').open=false }
   draft=''
   analysis=null
   if($('phrase')) { $('phrase').value=''; update() }
@@ -303,7 +357,7 @@ function drawExamples() {
     const b=el('button',item.original)
     b.lang='ar'
     b.dir='rtl'
-    b.disabled=!!busy
+    b.disabled=!!busy || offline()
     b.onclick=()=>simplify(item.original)
     $('examples').append(b)
   }
@@ -313,8 +367,8 @@ function update() {
   const done=!!analysis
   $('alternate').hidden=!!busy || !analysis?.suggestion
   set('candidate',analysis?.suggestion||'')
-  $('clear').disabled=!draft || !!busy
-  $('translate').disabled=!!busy || !draft.trim()
+  $('clear').disabled=(!draft && !context) || !!busy
+  $('translate').disabled=!!busy || offline() || !draft.trim()
   set('length',draft.length+' / 400')
   set('result',analysis?.simplified || t('سيظهر المعنى هنا…','The meaning will appear here…'))
   $('result').classList.toggle('placeholder',!done)
@@ -330,15 +384,33 @@ function update() {
   }
   set('state',done ? state[analysis.status]:'')
   $('state').className=done && analysis.status==='matched'?'ok':''
-  const warningText=analysis?.warnings?.map(message).join(' ')||''
+  const flags={
+    negation:'Negation',number:'Quantity',money:'Amount or currency',person:'Person',place:'Place',
+    time:'Time or date',intent:'Action or intent',content:'Added or missing information',
+    unknown:'Unclear phrase',ambiguity:'Ambiguous meaning',question:'Question'
+  }
+  const issues=arabic || !analysis?.flags?.length ? analysis?.issues||[] :
+    analysis.flags.map(flag=>'Check '+(flags[flag]||'meaning')+'.')
+  const warningText=[...new Set([...(analysis?.warnings||[]).map(message), ...issues])].join(' ')
+  const pieces=$('fragments')
+  pieces.replaceChildren()
+  if(!busy && analysis?.fragments?.length) {
+    pieces.append(el('span',t('راجع','Check')))
+    for(const part of analysis.fragments) {
+      const mark=el('mark',part)
+      mark.dir='auto'
+      pieces.append(mark)
+    }
+  }
   const demoLabel=analysis?.synthetic?t('صوت اختباري اصطناعي. ','Synthetic test audio. '):''
-  set('warnings',demoLabel+warningText)
+  const risk=analysis?.risk==='high'?t('تعارض محتمل. ','Potential conflict. '):''
+  set('warnings',demoLabel+risk+warningText)
 }
 
 function lock(value) {
   busy=value
   for(const node of document.querySelectorAll('[data-page], #menu, #language, #examples button, #import, #record, #upload, #sample')) node.disabled=!!value
-  $('phrase').readOnly=!!value
+  $('phrase').readOnly=$('context').readOnly=!!value
   $('cancel').hidden=!value
   update()
 }
@@ -352,6 +424,9 @@ function enable() {
   const ready=!!health?.ready
   $('record').disabled=$('import').disabled=$('upload').disabled=$('sample').disabled=!ready
   $('unavailable').hidden=!health || ready
+  set('modelHint',offline()?t('الخادم المحلي غير متصل. يمكنك الكتابة واستخدام العبارات السريعة.','Local server unavailable. Typed chat and quick phrases still work.'):t('يتطلب الصوت ملفات النموذج. يمكنك تبسيط النص المكتوب.','Speech needs model files. Text simplification is available.'))
+  for(const b of document.querySelectorAll('#examples button')) b.disabled=offline()
+  $('context').disabled=offline()
   set('recText',!health?t('فحص النموذج…','Checking model…'):ready?t('اضغط للتحدّث','Tap to speak'):t('جرّب الكتابة أدناه','Try typing below'))
   set('recSub',t('حتى ٣٠ ثانية  ·  يدعم ملفات WAV','Up to 30 seconds  ·  WAV supported'))
 }
@@ -367,12 +442,14 @@ function showError(error) {
     media:t('الميكروفون غير مدعوم هنا. استخدم localhost أو اختر ملف WAV.','Microphone unsupported. Use localhost or choose a WAV file.'),
     mic:t('تعذّر تشغيل الميكروفون. تحقّق من الإذن والجهاز.','Check microphone access and device settings.')
   }
+  if(error instanceof TypeError) checkHealth()
   notify(error.reason||errors[error.message]||t('تعذّرت المعالجة. تحقّق من تشغيل الخادم المحلي وأعد المحاولة.','Could not process the request. Check the local server and retry.'))
 }
 
 async function simplify(input) {
-  if(busy) return
+  if(busy || offline()) return
   if(typeof input==='string') {
+    resetDraft()
     draft=input
     $('phrase').value=input
     analysis=null
@@ -381,8 +458,10 @@ async function simplify(input) {
   const controller=new AbortController()
   lock(controller)
   try {
-    const reply=await api('analyze',JSON.stringify({text:draft.trim()}),controller.signal)
-    if(!controller.signal.aborted) analysis=reply
+    const payload={text:draft.trim()}
+    if(context.trim()) payload.context=context.trim()
+    const reply=await api('analyze',JSON.stringify(payload),controller.signal)
+    if(!controller.signal.aborted) analysis={...reply,synthetic:syntheticDraft}
   } catch(error) {
     if(!controller.signal.aborted) showError(error)
   } finally {
@@ -411,7 +490,9 @@ async function transcribe(promise,controller=new AbortController(),synthetic=fal
   try {
     const reply=await api('transcribe',await promise,controller.signal,true)
     if(controller.signal.aborted) return
+    resetDraft()
     draft=reply.original
+    syntheticDraft=synthetic
     analysis={...reply,synthetic}
     timing={model:health?.model,asr:reply.asr_ms,total:reply.total_ms,synthetic}
   } catch(error) {
@@ -476,6 +557,7 @@ async function start() {
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden && busy && $('record')?.classList.contains('live')) cancel()})
 window.addEventListener('pagehide',()=>{
+  stopSound()
   if(busy) cancel()
   if(utterance) speechSynthesis.cancel()
 })
@@ -501,75 +583,6 @@ function read(value) {
   engine.speak(current)
 }
 
-function append(text,original='') {
-  messages.push({text, original, person: turn})
-  turn=turn===1?2:1
-}
-
-const personName=n=>n===1?t('الشخص الأول','Person 1'):t('الشخص الثاني','Person 2')
-function chat() {
-  $('view').innerHTML=`
-    <p class="lead">${t('تبادل الرسائل على هذا الجهاز. اضغط على مكبّر الصوت لقراءة الرسالة.','Take turns on this device. Use the speaker button to read a message aloud.')}</p>
-    <section class="card panel">
-      <div class="row">
-        <button id="voiceChat" class="secondary">${icon('mic',18)}${t('رسالة صوتية إلى نص','Voice to text')}</button>
-        <button id="erase">${icon('trash',18)}${t('حذف المحادثة','Delete chat')}</button>
-      </div>
-      <div id="log" role="log" aria-label="${t('المحادثة','Chat')}"></div>
-      <form id="replyForm">
-        <div class="row">
-          <label for="reply" id="person"></label>
-          <button type="button" class="secondary" id="switch">${t('تبديل المتحدّث','Switch speaker')}</button>
-        </div>
-        <div class="row">
-          <input id="reply" dir="auto" autocomplete="off" spellcheck="false" maxlength="400" required placeholder="${t('اكتب رسالتك…','Type your message…')}">
-          <button class="primary">${t('أرسل','Send')}${icon('arrow',18)}</button>
-        </div>
-      </form>
-    </section>
-    <p class="hint">${icon('lock',17)}${t('هذه المحادثة مؤقتة وتنتهي عند تحديث الصفحة.','This chat is temporary. Refreshing clears it.')}</p>`
-  const draw=()=>{
-    $('log').replaceChildren()
-    $('erase').disabled=!messages.length
-    if(!messages.length) $('log').append(el('p',t('اكتب أول رسالة لبدء المحادثة.','Type your first message to begin.')))
-    for(const {person,text,original} of messages) {
-      const bubble=el('article','','bubble person'+person)
-      bubble.append(el('strong',personName(person)))
-      if(original && original!==text) bubble.append(el('small',original))
-      const value=el('p',text)
-      if(/[\u0600-\u06ff]/.test(text)) value.lang='ar'
-      value.dir='auto'
-      bubble.append(value)
-      const play=el('button','','symbol')
-      play.innerHTML=icon('volume',18)
-      play.setAttribute('aria-label',t('استماع للرسالة','Read message'))
-      play.onclick=()=>read(text)
-      bubble.append(play)
-      $('log').append(bubble)
-    }
-    set('person',personName(turn))
-    $('log').scrollTop=$('log').scrollHeight
-  }
-  draw()
-  click('switch',()=>{turn=turn===1?2:1; set('person',personName(turn)); $('reply').focus()})
-  click('erase',()=>{
-    messages=[]
-    turn=1
-    if(utterance) speechSynthesis.cancel()
-    $('reply').value=''
-    draw()
-  })
-  click('voiceChat',()=>navigate('speech'))
-  $('replyForm').onsubmit=e=>{
-    e.preventDefault()
-    const input=$('reply')
-    if(input.value.trim()) append(input.value.trim())
-    input.value=''
-    draw()
-    input.focus()
-  }
-}
-
 function dictionary() {
   $('view').innerHTML=`
     <p class="lead">${t('أمثلة من قاموس صدى التجريبي. اختر عبارة لفتحها في المحرّر.','Examples from SADA’s experimental dictionary. Choose one to open it in the editor.')}</p>
@@ -589,10 +602,11 @@ function drawDictionary() {
     b.lang='ar'
     b.dir='rtl'
     b.append(el('strong',original),el('span',simplified))
+    b.disabled=offline()
     b.onclick=()=>{navigate('speech'); simplify(original)}
     list.append(b)
   }
-  if(!list.children.length) list.append(el('p',t('لا توجد أمثلة مطابقة.','No matching examples.')))
+  if(!list.children.length) list.append(el('p',!samples.length?t('افتح الخادم المحلي لتحميل القاموس.','Connect to the local server to load the dictionary.'):t('لا توجد أمثلة مطابقة.','No matching examples.')))
 }
 
 function info() {
@@ -600,6 +614,7 @@ function info() {
     privacy:[
       [t('المعالجة على جهازك','Local processing'),t('يستخدم صدى خادمًا محليًا لتحويل الصوت وتحليل العبارات. لا يحتاج إلى خدمة سحابية. لا تشاركه على شبكة عامة.','Speech and dialect processing run on the local server. Keep it off public networks.')],
       [t('الميكروفون والكاميرا','Microphone and camera'),t('نطلب الميكروفون عند الضغط للتسجيل فقط، ويتوقف بعد صمت أو عند بلوغ 30 ثانية. لا نطلب الكاميرا. الإلغاء يوقف التسجيل ويهمل النتيجة، وقد يُكمل الخادم طلبًا بدأ بالفعل.','Microphone access starts on request, ends on silence or after 30 seconds. The camera is never requested. Cancel discards results, though an in-flight request may finish locally.')],
+      [t('الوضع دون خادم','Without the server'),t('قد يخزّن المتصفح ملفات الواجهة فقط لتفعيل الكتابة والعبارات السريعة دون خادم. لا تُخزّن الاستجابات أو المحادثات بهذا الأسلوب. تبقى أي نسخة صدّرتها في ملف منفصل.','A browser may cache interface files for typed chat and quick phrases without the server. This cache excludes API data and conversations. Exported files remain separate.')],
       [t('محو البيانات','Clear session'),t('نحتفظ بالرسائل في ذاكرة الصفحة فقط. قد يحتفظ جهازك بنسخة مما تنسخه إلى الحافظة.','Chat stays in page memory. Your clipboard may retain text you copy.')]
     ],
     access:[
@@ -608,6 +623,7 @@ function info() {
       [t('لوحة المفاتيح والنطق','Keyboard and speech'),t('استخدم Tab للتنقّل. في محرّر النص اضغط Ctrl أو ⌘ مع Enter لتبسيط العبارة. يستخدم النطق صوتًا عربيًا محليًا إن توفر.','Tab moves through controls. In the editor use Ctrl or ⌘ with Enter to simplify text. Playback requires a local Arabic voice.')]
     ],
     signs:[
+      [t('القاموس والتعليم','Dictionary and learning'),t('مركز تعليم الإشارات والتقييم بالكاميرا متوقفان حتى تتوفر مواد مرخّصة ومراجعة. أدوات جمع بيانات البحث منفصلة عن هذه الواجهة.','Sign lessons and camera evaluation await reviewed, licensed materials. Research data collection is separate from this interface.')],
       [t('بانتظار التوثيق','Awaiting verification'),t('لم نعتمد مقاطع إشارية عراقية بعد. لذلك لا يتوفر حاليًا التعرّف بالكاميرا أو عرض الإشارات. استخدم المحادثة النصية بدلًا من ذلك.','No Iraqi sign clips have been approved yet. Camera recognition and sign playback are unavailable. Text conversation is available.')],
       [t('متى تُتاح الإشارة؟','When will signs become available?'),t('نحتاج إلى إذن استخدام لكل مقطع ومراجعة العبارة والمعنى من أشخاص صم أو مختصين مؤهلين. التعرّف على إشارة منفردة يختلف عن ترجمة محادثة مستمرة.','Each clip needs usage permission and review by Deaf signers or qualified specialists. Recognizing an isolated sign differs from continuous translation.')]
     ],
@@ -625,9 +641,11 @@ function info() {
   }
   if(page==='research') {
     const lab=el('div','','detail')
-    lab.append(el('h2',t('مختبر التجارب · الإصدار 0.1','Experiments · v0.1')))
-    lab.append(el('p',t('في 36 مقطعًا اصطناعيًا بلغ معدل خطأ الكلمات لنموذج Small نحو 96.3٪. طابق محرّك النص 94 من 114 عبارة مكتوبة، وامتنع في 20 حالة ملتبسة أخرى. هذه نتائج تطوير لا تقيس الأداء مع أشخاص حقيقيين.','Across 36 synthetic clips Small had a 96.3% word error rate. Rules matched 94 of 114 written references and abstained on 20 other ambiguous cases. These results do not measure real user performance.')))
-    lab.append(el('p',t('جرّب عينة أصعب من «شكو ماكو». قد يظهر اقتراح من قراءة ثانية بمساعدة القاموس. لا يُستبدل النص تلقائيًا.','Try a harder synthetic recording of شكو ماكو. A second pass with vocabulary hints may offer a correction. The transcript is never replaced automatically.')))
+    lab.append(el('h2',t('مختبر التجارب','Experiments')))
+    const results=el('button',t('عرض القياسات والقيود','View measurements and limitations'),'secondary')
+    results.onclick=()=>navigate('dashboard')
+    lab.append(results)
+    lab.append(el('p',t('جرّب عيّنة اصطناعية أصعب. قد تشير قراءة ثانية إلى نفي محتمل. تحقّق من المعنى بنفسك، فلا يُستبدل النص تلقائيًا.','Try a harder synthetic sample. A second pass may flag a possible negation. Check the meaning yourself. The transcript is never replaced automatically.')))
     const run=el('button',t('جرّب مراجعة عينة اصطناعية','Test review on synthetic audio'),'secondary')
     run.id='probe'
     run.disabled=!health?.ready
@@ -655,8 +673,7 @@ function info() {
   if(page==='privacy') {
     $('infoBox').insertAdjacentHTML('beforeend',`<button class="secondary" id="wipe">${icon('trash')}${t('مسح النص والمحادثة','Clear draft and chat')}</button>`)
     click('wipe',()=>{
-      messages=[]
-      turn=1
+      wipeSession()
       timing=null
       resetDraft()
       notify(t('تم مسح الجلسة','Session cleared'))
@@ -684,4 +701,108 @@ function info() {
 }
 
 shell()
-loadExamples()
+registerShell()
+
+function stopSound() {
+  if(typeof releaseSound==='function') releaseSound()
+  releaseSound=null
+}
+
+async function loadPanel(next) {
+  const isSound=next==='sound'
+  $('view').innerHTML=isSound?'<div id="soundPanel"></div>':'<div id="metrics"></div>'
+  const panel=$(isSound?'soundPanel':'metrics')
+  panel.append(el('p',t('جارٍ التحميل…','Loading…'),'lead'))
+  try {
+    if(isSound){
+      const {renderSound}=await import('./sound.js')
+      if(!panel.isConnected) return
+      panel.replaceChildren()
+      releaseSound=renderSound($('soundPanel'),arabic)
+    } else {
+      const {renderDashboard}=await import('./dashboard.js')
+      if(!panel.isConnected) return
+      panel.replaceChildren()
+      await renderDashboard($('metrics'),arabic)
+    }
+  } catch {
+    panel.replaceChildren(el('p',t('تعذّر تحميل المكوّن. تحقّق من تشغيل خادم صدى وأعد المحاولة.','This component could not load. Check the local SADA server and retry.'),'lead'))
+  }
+}
+
+function home() {
+  $('view').innerHTML=`
+    <div class="welcome">
+      ${waveMarkup}
+      <img src="/mark.svg" width="60" height="60" alt="">
+      <h2>${t('صدى · التواصل حق للجميع','SADA · Communication for everyone')}</h2>
+      <p>${t('تحدّث، اكتب، أو اختر عبارة لبدء الحوار.','Speak, type, or choose a phrase to begin.')}</p>
+    </div>
+    <div id="paths"></div>
+    <p class="hint">${icon('info',18)}${t('تعمل الكتابة والعبارات السريعة دون الخادم بعد تخزين الواجهة. تحتاج معالجة الصوت واللهجة إلى خادم صدى المحلي.','Typed chat and quick phrases work without the server once cached. Speech and dialect processing require the local SADA server.')}</p>`
+  const items=[
+    ['speech',t('حوّل الكلام إلى نص وراجع المعنى.','Transcribe speech and review its meaning.')],
+    ['chat',t('تبادل الرسائل على جهاز واحد.','Take turns on one device.')],
+    ['quick',t('اختر عبارة لموقفك اليومي.','Choose a prompt for your situation.')],
+    ['dictionary',t('ابحث عن معاني عبارات عراقية.','Explore Iraqi expressions.')],
+    ['access',t('اضبط الحجم والتباين.','Adjust text size and contrast.')],
+    ['diagnostics',t('تحقّق من النموذج والصوت.','Check model and audio support.')]
+  ]
+  for(const [key,hint] of items) {
+    const [shape,name]=pages()[key]
+    const b=el('button','','card prompt')
+    b.innerHTML=icon(shape,24)
+    b.append(el('strong',name),el('span',hint))
+    b.onclick=()=>navigate(key)
+    $('paths').append(b)
+  }
+}
+
+function diagnostics(){
+  const no=t('غير متاح','Unavailable')
+  const yes=t('متاح','Available')
+  const voices=window.speechSynthesis?.getVoices().filter(v=>v.localService && /^ar([-_]|$)/i.test(v.lang)) || []
+  const rows=[
+    [t('خادم صدى','SADA server'),!health?t('جارٍ الفحص…','Checking…'):offline()?no:yes],
+    [t('إصدار الخادم','Server version'),health?.version||no],
+    [t('ملفات تنبيهات الأصوات','Sound model files'),health?.sound?yes:no],
+    [t('النموذج المحلي','Configured model'),health?.model||no],
+    [t('ملفات النموذج','Model files'),health?.ready?t('جاهزة','Ready'):no],
+    [t('تقنية التسجيل في المتصفّح','Browser recording support'),navigator.mediaDevices?.getUserMedia && window.AudioWorkletNode?yes:no],
+    [t('أصوات عربية محلية','Local Arabic voices'),voices.map(v=>v.name).join('، ')||t('لم يرصد المتصفح صوتًا محليًا بعد','No local voice detected yet')],
+    [t('الواجهة دون خادم','Offline interface'),navigator.serviceWorker?.controller?t('عامل الخدمة نشط','Service worker active'):t('لم تُؤكّد بعد','Not confirmed yet')],
+    [t('عرض التطبيق','Display mode'),matchMedia('(display-mode: standalone)').matches?t('مستقل','Standalone'):t('متصفّح','Browser')]
+  ]
+  $('view').innerHTML=`
+    <p class="lead">${t('نفحص الإمكانات المتاحة دون تسجيل صوت أو طلب أذونات.','Check capabilities without recording or requesting permissions.')}</p>
+    <section class="card panel">
+      <dl id="checks"></dl>
+      <button id="recheck" class="primary">${t('إعادة الفحص','Check again')}</button>
+    </section>
+    <section class="card panel detail">
+      <h2>${t('النموذج والتشغيل المحلي','Model and local setup')}</h2>
+      <p>${t('تُدار ملفات النموذج من مجلد المشروع. استخدم make doctor لفحص البيئة وmake setup لتجهيز الملفات عند الحاجة. تحتاج المعالجة إلى استمرار تشغيل الخادم.','Manage model files in the project folder. Run make doctor for environment checks and make setup to prepare files when needed. Keep the server running for inference.')}</p>
+      <p>${t('يختار أمر التشغيل مسرّع MPS عند دعمه. إذا تعذّر تشغيله، أوقف الخادم واستخدم أمر المعالج المركزي.','The demo uses MPS where supported. If it does not work, stop the server and use the CPU command.')}</p>
+      <code dir="ltr">make demo</code> · <code dir="ltr">SADA_DEVICE=cpu make demo</code>
+      <p>${t('يمكن استخدام خيار التثبيت أو الإضافة للشاشة الرئيسية إذا أتاحه متصفّحك. التثبيت لا ينقل نموذج الذكاء الاصطناعي إلى الهاتف. يعمل الخادم الافتراضي على الجهاز المضيف وحده.','Use Install or Add to Home Screen where supported. Installation does not move AI models onto a phone. By default the server is only reachable from its host device.')}</p>
+    </section>`
+  for(const [key,value] of rows) $('checks').append(el('dt',key),el('dd',value))
+  click('recheck',async()=>{
+    $('recheck').disabled=true
+    await checkHealth()
+    if(page==='diagnostics') {
+      $('recheck').focus()
+      notify(t('اكتمل فحص الإمكانات.','Capability check complete.'))
+    }
+  })
+}
+
+async function registerShell(){
+  if(!('serviceWorker' in navigator)) return
+  try {
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{
+      if(page==='diagnostics') diagnostics()
+    })
+    await navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'})
+  } catch { /* Diagnostics reports when no service worker controls this page. */ }
+}

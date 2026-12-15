@@ -1,4 +1,9 @@
 const strokes = {
+  expand:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
+  chart:'<path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9"/>',
+  bell:'<path d="M10 21h4M4 17h16l-2-4V9a6 6 0 0 0-12 0v4Z"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+  home:'<path d="m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9"/>',
   mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-3 0h6"/>',
   sound:'<path d="M3 10v4m4.5-8v12M12 2v20m4.5-16v12m4.5-8v4"/>',
   chat:'<path d="M17 10V7a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v10l4-3h2"/><path d="M12 9h7a3 3 0 0 1 3 3v9l-4-2h-6a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3Z"/>',
