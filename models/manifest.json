@@ -1,0 +1,27 @@
+{
+  "base": {
+    "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+    "files": {
+      "config.json": "867cf1a0fece1394e01d55e287ba2f09a577c046",
+      "model.bin": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "tokenizer.json": "7818adb6de9fa3064d3ff81226fdd675be1f6344",
+      "vocabulary.txt": "c9074644d9d1205686f16d411564729461324b75"
+    }
+  },
+  "small": {
+    "revision": "536b0662742c02347bc0e980a01041f333bce120",
+    "files": {
+      "config.json": "e5047537059bd8f182d9ca64c470201585015187",
+      "model.bin": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "tokenizer.json": "7818adb6de9fa3064d3ff81226fdd675be1f6344",
+      "vocabulary.txt": "c9074644d9d1205686f16d411564729461324b75"
+    }
+  },
+  "cpp": {
+    "repo": "ggerganov/whisper.cpp",
+    "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+    "files": {
+      "ggml-small-q5_1.bin": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb"
+    }
+  }
+}

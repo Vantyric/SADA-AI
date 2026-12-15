@@ -1,0 +1,11 @@
+[project]
+name = "sada-ai"
+version = "0.1.0"
+description = "Local Iraqi Arabic speech and meaning workbench"
+requires-python = ">=3.12,<3.13"
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "faster-whisper>=1.1,<2", "numpy>=2,<3", "huggingface-hub>=0.30,<2"]
+[dependency-groups]
+comparison = [
+    "pywhispercpp>=1.5.1",
+]
+dev = ["pytest>=8,<10","httpx>=0.28,<1", "playwright>=1.50,<2","espeakng-loader","ruff"]
