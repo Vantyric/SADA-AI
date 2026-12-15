@@ -67,7 +67,7 @@ export async function encode(pcm, rate) {
   put(36,'data')
   u32(40,size)
   for (let i=0; i<frames; i++) {
-    data.setInt16(44+2*i,Math.round(Math.max(-1,Math.min(1,pcm[i]))*32767),true)
+    data.setInt16(44+2*i,Math.max(-32768, Math.min(32767, Math.round(pcm[i]*32768))),true)
   }
   return data.buffer
 }

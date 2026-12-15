@@ -155,3 +155,18 @@ def test_review_preserves_first_pass(client, monkeypatch):
     output = send(client, payload).json()
     assert output["original"] == output["simplified"] == "شاكو ماكوووو"
     assert output["suggestion"] == "شكو ماكو" and output["asr_ms"] == 84
+
+
+@pytest.mark.skipif(
+    not api.engine.ready or api.engine.name != "small", reason="offline small model required"
+)
+def test_real_second_pass(client):
+    audio = client.get("/api/sample.wav?review=true")
+    assert audio.status_code == 200
+    client.headers["X-Sada-Review"] = "1"
+    result = send(client, audio.content).json()
+    assert result["needs_confirmation"]
+    # Different CPU kernels may already resolve this on the first pass.
+    if result["rule"] != "greeting.news":
+        assert result["suggestion"] and api.analyze(result["suggestion"])["rule"] == "greeting.news"
+        assert result["original"] == result["simplified"]

@@ -159,8 +159,8 @@ async def speech(request: Request):
 
 
 @app.get("/api/sample.wav", response_class=FileResponse)
-async def sample():
-    path = WEB.parents[1] / "private" / "demo.wav"
+async def sample(review: bool = False):
+    path = WEB.parents[1] / "private" / ("review.wav" if review else "demo.wav")
     if not path.is_file():
         raise HTTPException(404, "شغّل make setup لتوليد عينة الاختبار.")
     return FileResponse(path, media_type="audio/wav")

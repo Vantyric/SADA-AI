@@ -64,7 +64,7 @@ async function api(path,body,signal,final=false) {
   const clock = setTimeout(abort,90000)
   try {
     const response=await fetch('/api/'+path,{...options,cache:'no-store',signal:controller.signal})
-    if(path==='sample.wav' && response.ok) return readWav(await response.blob())
+    if(path.startsWith('sample.wav') && response.ok) return readWav(await response.blob())
     const result=await response.json()
     if(!response.ok) {
       const error=Error('server')
@@ -622,6 +622,22 @@ function info() {
     const section=el('div','','detail')
     section.append(el('h2',heading),el('p',description))
     $('infoBox').append(section)
+  }
+  if(page==='research') {
+    const lab=el('div','','detail')
+    lab.append(el('h2',t('مختبر التجارب · الإصدار 0.1','Experiments · v0.1')))
+    lab.append(el('p',t('في 36 مقطعًا اصطناعيًا بلغ معدل خطأ الكلمات لنموذج Small نحو 96.3٪. طابق محرّك النص 94 من 114 عبارة مكتوبة، وامتنع في 20 حالة ملتبسة أخرى. هذه نتائج تطوير لا تقيس الأداء مع أشخاص حقيقيين.','Across 36 synthetic clips Small had a 96.3% word error rate. Rules matched 94 of 114 written references and abstained on 20 other ambiguous cases. These results do not measure real user performance.')))
+    lab.append(el('p',t('جرّب عينة أصعب من «شكو ماكو». قد يظهر اقتراح من قراءة ثانية بمساعدة القاموس. لا يُستبدل النص تلقائيًا.','Try a harder synthetic recording of شكو ماكو. A second pass with vocabulary hints may offer a correction. The transcript is never replaced automatically.')))
+    const run=el('button',t('جرّب مراجعة عينة اصطناعية','Test review on synthetic audio'),'secondary')
+    run.id='probe'
+    run.disabled=!health?.ready
+    run.onclick=()=>{
+      navigate('speech')
+      const controller=new AbortController()
+      transcribe(api('sample.wav?review=true',undefined,controller.signal),controller,true)
+    }
+    lab.append(run)
+    $('infoBox').append(lab)
   }
   if(page==='research' && timing && Number.isFinite(timing.asr) && Number.isFinite(timing.total)) {
     const section=el('div','','detail')
