@@ -1,0 +1,581 @@
+{
+  "profile": "iraqi-small",
+  "model": "otozz-iraqi-small",
+  "device": "mps",
+  "initialization_and_warmup_s": 0.277,
+  "rss_peak_mib": 1629.9,
+  "paired_synthetic": {
+    "metrics": {
+      "wer": 0.92593,
+      "cer": 0.56061,
+      "words": 81,
+      "word_edits": 75,
+      "characters": 330,
+      "character_edits": 185,
+      "clips": 36,
+      "raw_wer": 0.92593,
+      "raw_cer": 0.56364,
+      "semantic_matches": 2,
+      "semantic_total": 21,
+      "semantic_accuracy": 0.09523809523809523,
+      "p50_ms": 214.33,
+      "p95_ms": 243.34,
+      "cost_micro_usd": 0,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "review_required": 0,
+      "timing": "measured",
+      "number_introduced": 0,
+      "number_match": 0,
+      "number_total": 3,
+      "number_preservation": 0.0,
+      "negation_introduced": 2,
+      "negation_match": 0,
+      "negation_total": 3,
+      "negation_preservation": 0.0,
+      "legacy": {
+        "wer": 0.92593,
+        "cer": 0.56364,
+        "words": 81,
+        "word_edits": 75,
+        "characters": 330,
+        "character_edits": 186
+      },
+      "rtf": 0.1658,
+      "elapsed_s": 7.788,
+      "named_entity_matches": 0,
+      "named_entity_total": 0
+    },
+    "rows": [
+      {
+        "ref": "شلونك عيني",
+        "text": "شوبك اعلييي",
+        "ms": 227.45154199947137,
+        "cost": 0,
+        "condition": "clean",
+        "seconds": 1.424375,
+        "sha256": "e540bb3d112b6a118f29246d3f844cdeb56723e3053c4a0bb903cc907e9351c8",
+        "entity": ""
+      },
+      {
+        "ref": "شلونك عيني",
+        "text": "شروحك تعلي",
+        "ms": 218.7154590010323,
+        "cost": 0,
+        "condition": "white10dB",
+        "seconds": 1.424375,
+        "sha256": "fc1f99a01940b801cdcdd82fec166963462052060395971687800876a5f9af96",
+        "entity": ""
+      },
+      {
+        "ref": "شلونك عيني",
+        "text": "شغبك عيالي",
+        "ms": 221.11274999952002,
+        "cost": 0,
+        "condition": "fast",
+        "seconds": 1.0449375,
+        "sha256": "666ef975eef2c758d6849e9dc39a5fa4e36663365a90382cd97b037ce8a2fc5a",
+        "entity": ""
+      },
+      {
+        "ref": "شكو ماكو",
+        "text": "شاكو ماكو",
+        "ms": 214.04141699895263,
+        "cost": 0,
+        "condition": "clean",
+        "seconds": 1.260125,
+        "sha256": "dc77aa672a86285aa222b6ab7ac075f375874cd059de750b83dcf11d1930d2b0",
+        "entity": ""
+      },
+      {
+        "ref": "شكو ماكو",
+        "text": "Bleach Hackle Market",
+        "ms": 213.77954200033855,
+        "cost": 0,
+        "condition": "white10dB",
+        "seconds": 1.260125,
+        "sha256": "7700e5db6f58e79b557f5273a16a888ab66bfe5e38d7a985236a4b1562db90a2",
+        "entity": ""
+      },
+      {
+        "ref": "شكو ماكو",
+        "text": "شكو ماكو",
+        "ms": 205.39404199917044,
+        "cost": 0,
+        "condition": "fast",
+        "seconds": 0.9180625,
+        "sha256": "de1cbb0aaa79334f40bf711176b4ccdcea2b62b50d6de17e89fe0d689928421d",
+        "entity": ""
+      },
+      {
+        "ref": "باچر تعال يمي",
+        "text": "بار شارتار علامي",
+        "ms": 245.66204199982167,
+        "cost": 0,
+        "condition": "clean",
+        "seconds": 2.04,
+        "sha256": "89d443124e1db4fded737c01a93786a63aa4a2807a637191045789c8102a44b1",
+        "entity": ""
+      },
+      {
+        "ref": "باچر تعال يمي",
+        "text": "بعشا احترامي",
+        "ms": 230.48125000059372,
+        "cost": 0,
+        "condition": "white10dB",
+        "seconds": 2.04,
+        "sha256": "9b0ba1d11c701c611fd4b5467edff14a16eac8a0d267c1ef592d5b5cb6406c0f",
+        "entity": ""
+      },
+      {
+        "ref": "باچر تعال يمي",
+        "text": "بار شارتك العمي",
+        "ms": 236.44237499865994,
+        "cost": 0,
+        "condition": "fast",
+        "seconds": 1.4361875,
+        "sha256": "49a1a0d0f5bd566ab6cebb105ed7780f3b8e8c79c8fdf1d5f07a814d2e8c2938",
+        "entity": ""
+      },
+      {
+        "ref": "شكد حساب هاي",
+        "text": "شوك حساب هاي",
+        "ms": 230.4626660006761,
+        "cost": 0,
+        "condition": "clean",
+        "seconds": 1.643625,
+        "sha256": "26bdad305fff4792724f0aa1ce757035627c33749e2bd1d2ad114c49be9c426c",
+        "entity": ""
+      },
+      {
+        "ref": "شكد حساب هاي",
+        "text": "شوت حيساب هاي",
+        "ms": 221.63895899939234,
+        "cost": 0,
+        "condition": "white10dB",
+        "seconds": 1.643625,
+        "sha256": "a97434a983a7c2962f6b5e0a57dc1a5df2dcab4a4884119d6e6c8a1294a296bb",
+        "entity": ""
+      },
+      {
+        "ref": "شكد حساب هاي",
+        "text": "شكد حساب هاي",
+        "ms": 228.69874999923923,
+        "cost": 0,
+        "condition": "fast",
+        "seconds": 1.1985625,
+        "sha256": "a53b9fd2de2665c489613b33e351071e8fc70ccd3a418455cdbe675437fced00",
+        "entity": ""
+      },
+      {
+        "ref": "دير بالك",
+        "text": "اي باوكا",
+        "ms": 213.88987499994982,
+        "cost": 0,
+        "condition": "clean",
+        "seconds": 0.994625,
+        "sha256": "7d7cea06be4c701e80e9e1b170251d20afce6afc0f446f494ccd309eb30557e9",
+        "entity": ""
+      },
+      {
+        "ref": "دير بالك",
+        "text": "لاي بااو كاااا",
+        "ms": 243.34025000098336,
+        "cost": 0,
+        "condition": "white10dB",
+        "seconds": 0.994625,
+        "sha256": "8059278fc059fb7fde7244dcb35e20421b61038c691abc5a6b0e584c1d71a937",
+        "entity": ""
+      },
+      {
+        "ref": "دير بالك",
+        "text": "باي باوكا",
+        "ms": 220.25387500070792,
+        "cost": 0,
+        "condition": "fast",
+        "seconds": 0.735375,
+        "sha256": "49939fd5c7d0f22685093bba5ba4c49ca2bfa7ff5a44e2ecfad8828dfd97ad31",
+        "entity": ""
+      },
+      {
+        "ref": "ما أگدر أجي",
+        "text": "ماتجي",
+        "ms": 198.5274170001503,
+        "cost": 0,
+        "condition": "clean",
+        "seconds": 1.296625,
+        "sha256": "24128c438e018057b5312bcaeed5b2f752b8123f874364cf99135b49ed35e38d",
+        "entity": ""
+      },
+      {
+        "ref": "ما أگدر أجي",
+        "text": "ماكيييي",
+        "ms": 206.21666700026253,
+        "cost": 0,
+        "condition": "white10dB",
+        "seconds": 1.296625,
+        "sha256": "f5fad7fa350c1d7864b96a609234f43cc1a055bac6b23541f7bc899f72d83e32",
+        "entity": ""
+      },
+      {
+        "ref": "ما أگدر أجي",
+        "text": "ماكي",
+        "ms": 199.05908300097508,
+        "cost": 0,
+        "condition": "fast",
+        "seconds": 0.9494375,
+        "sha256": "8e1b08c3929de61537a94a030a8d3fa51dd4a15da9fe40c7db2c038147e873ac",
+        "entity": ""
+      },
+      {
+        "ref": "السلام عليكم",
+        "text": "اسلام عليكم",
+        "ms": 199.12133299840207,
+        "cost": 0,
+        "condition": "clean",
+        "seconds": 1.667625,
+        "sha256": "c40dd08b801e28483c4312c7cd49cab75c30fdb7db901007aef03e8b869fcb5b",
+        "entity": ""
+      },
+      {
+        "ref": "السلام عليكم",
+        "text": "اسلام بليك",
+        "ms": 206.34808399881877,
+        "cost": 0,
+        "condition": "white10dB",
+        "seconds": 1.667625,
+        "sha256": "d58dfa18c389fd42c6792543a4c1f530c8d3ca96abcacc16fbf58f4604c414d2",
+        "entity": ""
+      },
+      {
+        "ref": "السلام عليكم",
+        "text": "اسلام بليكم",
+        "ms": 198.68020899957628,
+        "cost": 0,
+        "condition": "fast",
+        "seconds": 1.261,
+        "sha256": "ab6792ffb28d06cc27799779a765e605025a84b9a31cda310ebef02d99789b2f",
+        "entity": ""
+      },
+      {
+        "ref": "شكرا جزيلا",
+        "text": "شراجي واه",
+        "ms": 214.58891699876403,
+        "cost": 0,
+        "condition": "clean",
+        "seconds": 1.4324375,
+        "sha256": "5687f740203b07377e07f39a47b33033b4990117eb10e9f7f88468e7cbf6ed2c",
+        "entity": ""
+      },
+      {
+        "ref": "شكرا جزيلا",
+        "text": "راجلي لا",
+        "ms": 198.41333300064434,
+        "cost": 0,
+        "condition": "white10dB",
+        "seconds": 1.4324375,
+        "sha256": "ddab81d7335db62a91e471fad0e1da7f1623baf966e38f6a8cb136ac8d8b8299",
+        "entity": ""
+      },
+      {
+        "ref": "شكرا جزيلا",
+        "text": "شكرا عجلي واه",
+        "ms": 220.70358300152293,
+        "cost": 0,
+        "condition": "fast",
+        "seconds": 1.0309375,
+        "sha256": "9bab70bc3d45d041292716a3bff53a6487c28959d95fb587473ca008104799d8",
+        "entity": ""
+      },
+      {
+        "ref": "صباح الخير",
+        "text": "سامح الحايل",
+        "ms": 213.97416699983296,
+        "cost": 0,
+        "condition": "clean",
+        "seconds": 1.42575,
+        "sha256": "f1b4280840769cace1130fda5ae280d55de5df1d62b4d6e40be157793d0035a0",
+        "entity": ""
+      },
+      {
+        "ref": "صباح الخير",
+        "text": "اما او اي",
+        "ms": 206.21325000138313,
+        "cost": 0,
+        "condition": "white10dB",
+        "seconds": 1.42575,
+        "sha256": "b9cfcf5758d68444d75d8b0146f3ba5648baa0b5dac5adc2fff5832304ad74bb",
+        "entity": ""
+      },
+      {
+        "ref": "صباح الخير",
+        "text": "صباحة الغاية",
+        "ms": 221.2531659988599,
+        "cost": 0,
+        "condition": "fast",
+        "seconds": 1.0573125,
+        "sha256": "59313737dba8fd2568d73d645688f9ec62f67baf843a40d5dc38364e87f5a4a4",
+        "entity": ""
+      },
+      {
+        "ref": "أريد ماء",
+        "text": "بمع",
+        "ms": 183.15795899980003,
+        "cost": 0,
+        "condition": "clean",
+        "seconds": 1.0683125,
+        "sha256": "7cad39db143f4b3f39f07c05bd4d1843d2c4b5d6eba338d0f51f65e8f192d2fd",
+        "entity": ""
+      },
+      {
+        "ref": "أريد ماء",
+        "text": "Rise my eyes",
+        "ms": 190.76241700167884,
+        "cost": 0,
+        "condition": "white10dB",
+        "seconds": 1.0683125,
+        "sha256": "c2cce34dd2c9f5256dcafdd9e7dc6add80377df6f74e2f48cde269f99b28e90a",
+        "entity": ""
+      },
+      {
+        "ref": "أريد ماء",
+        "text": "بماء",
+        "ms": 183.22400000033667,
+        "cost": 0,
+        "condition": "fast",
+        "seconds": 0.771375,
+        "sha256": "23892ddd82ae3fcbbf58dc2f8457d3b0ad5ec56bf1cc6c1550989829eab2c542",
+        "entity": ""
+      },
+      {
+        "ref": "الساعة خمسة",
+        "text": "استار دحمت",
+        "ms": 214.07724999880884,
+        "cost": 0,
+        "condition": "clean",
+        "seconds": 1.2504375,
+        "sha256": "5bda002e6bea672f1ee95010979a40f810e7fb9bf74dcf16c9f258b5090026fc",
+        "entity": ""
+      },
+      {
+        "ref": "الساعة خمسة",
+        "text": "اابداة مصدر",
+        "ms": 221.16529199956858,
+        "cost": 0,
+        "condition": "white10dB",
+        "seconds": 1.2504375,
+        "sha256": "5ae75f5f2376b69f070a47c77ed7f3fabb920658df25cb470d22c3bb08964ea6",
+        "entity": ""
+      },
+      {
+        "ref": "الساعة خمسة",
+        "text": "اقصار أحمد",
+        "ms": 213.6667499999021,
+        "cost": 0,
+        "condition": "fast",
+        "seconds": 0.97425,
+        "sha256": "4b5bc88c573b77f174b434a3e39d4e8681356303957c63a708d64f698b87aad0",
+        "entity": ""
+      },
+      {
+        "ref": "أين المستشفى",
+        "text": "اعمست شفاء",
+        "ms": 221.09795800133725,
+        "cost": 0,
+        "condition": "clean",
+        "seconds": 1.569875,
+        "sha256": "8598e4cc55e7788cd14a7372f9b5a53cabe2969f051786cf2f05690bfb087f75",
+        "entity": ""
+      },
+      {
+        "ref": "أين المستشفى",
+        "text": "اكو تشآه",
+        "ms": 222.10695800094982,
+        "cost": 0,
+        "condition": "white10dB",
+        "seconds": 1.569875,
+        "sha256": "34f679e70a1c4bfea301815498fa4a30b9305fc3b79c38f3d39d80ea8854d1b7",
+        "entity": ""
+      },
+      {
+        "ref": "أين المستشفى",
+        "text": "اعمار مستشفى",
+        "ms": 229.02324999995471,
+        "cost": 0,
+        "condition": "fast",
+        "seconds": 1.12075,
+        "sha256": "cbb1a2fce386522d0f8f29d0689a95e35678ec8aaf550de7c13296c41e0784bc",
+        "entity": ""
+      }
+    ]
+  },
+  "transfer_synthetic": {
+    "metrics": {
+      "wer": 0.98214,
+      "cer": 0.61966,
+      "words": 56,
+      "word_edits": 55,
+      "characters": 234,
+      "character_edits": 145,
+      "clips": 12,
+      "raw_wer": 0.98214,
+      "raw_cer": 0.6453,
+      "semantic_matches": 0,
+      "semantic_total": 2,
+      "semantic_accuracy": 0.0,
+      "p50_ms": 271.88,
+      "p95_ms": 302.49,
+      "cost_micro_usd": 0,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "review_required": 0,
+      "timing": "measured",
+      "number_introduced": 1,
+      "number_match": 1,
+      "number_total": 5,
+      "number_preservation": 0.2,
+      "negation_introduced": 0,
+      "negation_match": 0,
+      "negation_total": 5,
+      "negation_preservation": 0.0,
+      "legacy": {
+        "wer": 0.98214,
+        "cer": 0.63675,
+        "words": 56,
+        "word_edits": 55,
+        "characters": 234,
+        "character_edits": 149
+      },
+      "rtf": 0.0985,
+      "elapsed_s": 3.2,
+      "named_entity_matches": 0,
+      "named_entity_total": 5
+    },
+    "rows": [
+      {
+        "ref": "انا ما راح اروح للبصرة اليوم",
+        "text": "آآمار آهو حلصت ايام",
+        "ms": 285.52612500061514,
+        "cost": 0,
+        "condition": "synthetic-transfer",
+        "seconds": 2.9924375,
+        "sha256": "cf98a4341f133ee781ab7fd033a54e11cefc9e4a00b32b69e2d87e68f46804b9",
+        "entity": "البصرة"
+      },
+      {
+        "ref": "لا تتصل بعلي هسه",
+        "text": "Blaht Spanley Haas",
+        "ms": 222.19666699857044,
+        "cost": 0,
+        "condition": "synthetic-transfer",
+        "seconds": 1.92725,
+        "sha256": "fd7d36eadd10a3d3aed9a54c745685e7626e5a839ef75c5c903f86ea77125eef",
+        "entity": "علي"
+      },
+      {
+        "ref": "ما عندي خمسة دنانير",
+        "text": "ماديك مسالي",
+        "ms": 214.46350000042003,
+        "cost": 0,
+        "condition": "synthetic-transfer",
+        "seconds": 2.09525,
+        "sha256": "4a4419b54faa1ff647e6e8e8daad80b167fb5750f79e27b89c713e6bca40d397",
+        "entity": ""
+      },
+      {
+        "ref": "موعدي مو يوم الجمعة",
+        "text": "مورتي مورة مورة و مورة",
+        "ms": 261.3329159994464,
+        "cost": 0,
+        "condition": "synthetic-transfer",
+        "seconds": 2.27975,
+        "sha256": "47a4709af18ed7cc85d59c4a3685508eac1368ce0e53e31592957b5850c5fd09",
+        "entity": ""
+      },
+      {
+        "ref": "أرجوك اكتبلي الرقم على ورقة",
+        "text": "2 كاكت لي العراق ملاهود",
+        "ms": 268.28666599976714,
+        "cost": 0,
+        "condition": "synthetic-transfer",
+        "seconds": 2.6724375,
+        "sha256": "67aa7965b84788f4f104ea3b504482a282bc53fdb504fa4f6d95c5d97f0932ba",
+        "entity": ""
+      },
+      {
+        "ref": "رنا تنتظر بالبصرة ساعة",
+        "text": "اللهجة العراقية تتبيب باسره",
+        "ms": 283.4268749993498,
+        "cost": 0,
+        "condition": "synthetic-transfer",
+        "seconds": 2.3334375,
+        "sha256": "76939a9f7f304b30453137d98361be94749ec2ab7553c654f9700b67327de1d2",
+        "entity": "رنا"
+      },
+      {
+        "ref": "هذا رقم سبعة مو رقم تسعة",
+        "text": "حباباب مست موباب مست",
+        "ms": 254.18954199994914,
+        "cost": 0,
+        "condition": "synthetic-transfer",
+        "seconds": 2.7384375,
+        "sha256": "6a37dc1e305ccd4148fa359bf3ee9136fb1d6c2e4695ad5969be226116492b72",
+        "entity": ""
+      },
+      {
+        "ref": "اتصل بمريم بعد المحاضرة",
+        "text": "يتسالم بيمبة محادرة",
+        "ms": 246.3478749996284,
+        "cost": 0,
+        "condition": "synthetic-transfer",
+        "seconds": 2.869625,
+        "sha256": "5eeec0bba5286d1fc45cf7ef6354a2b5a646d1dae90c66356eb4d6e22b0412f2",
+        "entity": "مريم"
+      },
+      {
+        "ref": "أريد ثلاثة دفاتر من السوق",
+        "text": "بين ثلاثة فاتح بين السوگ",
+        "ms": 286.3069169998198,
+        "cost": 0,
+        "condition": "synthetic-transfer",
+        "seconds": 2.831125,
+        "sha256": "9c5fb40467c801d0529d1902a75fce27a867c5c98803cf52677f72503469110f",
+        "entity": ""
+      },
+      {
+        "ref": "المبلغ ألف دينار عراقي",
+        "text": "المابع الافريع بيحيييي",
+        "ms": 275.4775840003276,
+        "cost": 0,
+        "condition": "synthetic-transfer",
+        "seconds": 2.7314375,
+        "sha256": "11a0a2f889349bf81e04db03cbf3a11a4c57f5932e9f47022778953da5eebf09",
+        "entity": ""
+      },
+      {
+        "ref": "وصل حسن إلى الموصل صباحا",
+        "text": "وصل حاساً إياه موسي السفاحة.",
+        "ms": 302.48712499997055,
+        "cost": 0,
+        "condition": "synthetic-transfer",
+        "seconds": 3.4099375,
+        "sha256": "78e4b61b354ba6f44774dba60964ec118c819a016be17ede994d6aaa8ee94da3",
+        "entity": "حسن"
+      },
+      {
+        "ref": "الساعة عشرة راح تبدي المحاضرة",
+        "text": "اسار يعيش عراح بيه محادرة",
+        "ms": 285.67562500029453,
+        "cost": 0,
+        "condition": "synthetic-transfer",
+        "seconds": 3.4763125,
+        "sha256": "c47490c6d9cb8ad3d668990ebed32db4ce6679a7920472478c7339237b8b3c0f",
+        "entity": ""
+      }
+    ]
+  },
+  "non_speech": {
+    "silence": "",
+    "noise": ""
+  }
+}

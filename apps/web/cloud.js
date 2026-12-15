@@ -64,6 +64,7 @@ const reasons={
   ledger_unavailable:['تعذّر التحقق من حد الإنفاق','Could not verify spending limit'],
   local_preferred:['اختار صدى المسار المحلي','SADA chose local processing'],
   fallback:['استُخدم البديل المحلي','Local fallback used'],
+  zero_cost:['وضع التكلفة الصفرية','Zero Cost Mode'],
   local_review:['الاقتراح بحاجة إلى مراجعة','Proposal held for review'],
   speech_changed:['تغيّر النص أثناء توليد الصوت','Generated speech differed from the input'],
   bad_response:['تعذّر قبول نتيجة المزود','Provider result could not be accepted'],
@@ -197,8 +198,19 @@ export function renderEngines(panel,t){
     if(!panel.isConnected) return
     refresh.disabled=false
     status.replaceChildren(el('h2',t('حالة المحركات','Engine status')))
+    if(data?.zero_cost){
+      current='local'
+      select.replaceChildren(new Option(t(...labels.local),'local',true,true))
+      select.disabled=true
+      reset.hidden=true
+      intro.textContent=t('وضع التكلفة الصفرية يعمل دائماً في هذا الإصدار. لا يرسل صدى مواد إلى خدمات خارجية.',
+         'Zero Cost Mode is enforced in this release. SADA sends no material to external providers.')
+      status.append(el('p',t('النطق العربي المحلي','Local Arabic voice')+' · '+(data.local_voice?t('جاهز','Ready'):t('حسب صوت النظام المثبت','Depends on installed system voice'))))
+      status.append(el('p',t('تكامل OpenAI وGemini محفوظ في المصدر ومعطّل في هذا الإصدار.',
+        'OpenAI and Gemini integration is preserved in source and disabled for this release.')))
+    }
     status.append(el('p',t('Whisper المحلي','Local Whisper')+' · '+(data?.local_ready?t('جاهز','Ready'):t('الصوت غير متاح','Audio unavailable'))))
-    for(const p of ['openai','gemini']){
+    for(const p of data?.zero_cost?[]:['openai','gemini']){
       const a=data?.providers?.[p]
       const line=el('p',name(p)+' · '+(!a?.configured?t('المفتاح غير معدّ','Key not configured'):
         !data?.enabled?t('الإرسال معطّل','Cloud disabled'):

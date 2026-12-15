@@ -3,7 +3,6 @@
 import asyncio
 import json
 import os
-import platform
 import re
 import threading
 from collections import deque
@@ -17,27 +16,24 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from ai import awareness
+from ai import awareness, local_voice
+from ai.cost_policy import ZERO_COST
 from ai.dialect import analyze, examples
 from ai.hybrid.budget import Ledger
-from ai.hybrid.config import load_settings
+from ai.hybrid.config import Limits, Settings
 from ai.hybrid.engine import Hybrid, Policy
-from ai.hybrid.providers import Providers
+from ai.hybrid.providers import ProviderError, Providers
 from ai.integrity import verify
+from ai.local_engine import LocalText, interpret, speech_backend
 from ai.review import eligible, glossary, suggest
-from ai.speech import MAX_BYTES, AudioError, Engine, decode
+from ai.speech import MAX_BYTES, AudioError, decode
 from benchmarks.hybrid import read_comparison
 
-app = FastAPI(title="SADA AI", version="0.4.0", docs_url=None, redoc_url=None)
+app = FastAPI(title="SADA AI", version="0.5.0", docs_url=None, redoc_url=None)
 
 
 def build_engine():
-    name = os.getenv("SADA_MODEL", "small")
-    auto = platform.system() == "Darwin" and platform.machine() == "arm64" and name == "small"
-    device = os.getenv("SADA_DEVICE", "mps" if auto else "cpu")
-    runtime = Engine(name, device)
-    runtime.profile = "balanced" if device == "mps" else "legacy"
-    return runtime
+    return speech_backend()
 
 
 engine = build_engine()
@@ -56,7 +52,8 @@ def available(now):
 slot = threading.Lock()
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "apps" / "web"
-settings = load_settings()
+settings = Settings(limits=Limits(daily=0, chat=0, daily_calls=0, chat_calls=0))
+local_text = LocalText(enabled=os.getenv("SADA_LOCAL_TEXT") == "1")
 hybrid = Hybrid(
     settings, Providers(settings), Ledger(ROOT / "private" / "hybrid" / "usage.db", settings.limits)
 )
@@ -160,7 +157,18 @@ async def translate(request: Request):
         phrase = Phrase.model_validate_json(await bounded(request, "application/json", 4096))
     except ValidationError:
         raise HTTPException(422, "أدخل عبارة من ١ إلى ٤٠٠ محرف.") from None
-    return await hybrid.text(phrase.text, phrase.context, policy(request))
+    options = policy(request)
+    if local_text.enabled and not hybrid.settings.enabled:
+        result = await run_in_threadpool(interpret, local_text, phrase.text, phrase.context)
+        return {
+            **result,
+            "routing": {
+                "mode": options.mode,
+                "selected": "local",
+                "reason": "zero_cost" if options.mode != "local" else None,
+            },
+        }
+    return await hybrid.text(phrase.text, phrase.context, options)
 
 
 class Review(Phrase):
@@ -172,6 +180,9 @@ async def engines(request: Request):
     return {
         **await hybrid.status(policy(request).session),
         "local_ready": engine.ready and not engine.failed,
+        "zero_cost": ZERO_COST and not hybrid.settings.enabled,
+        "local_voice": local_voice.ready(),
+        "local_reviewer": local_text.enabled,
         "comparison": await run_in_threadpool(read_comparison),
     }
 
@@ -186,8 +197,15 @@ async def tts(request: Request):
     try:
         spoken = Spoken.model_validate_json(await bounded(request, "application/json", 2048))
     except ValidationError:
-        raise HTTPException(422, "أدخل نصاً لا يتجاوز ١٤٠ محرفاً للنطق السحابي.") from None
-    audio, route = await hybrid.tts(spoken.text, policy(request))
+        raise HTTPException(422, "أدخل نصاً لا يتجاوز ١٤٠ محرفاً للنطق.") from None
+    options = policy(request)
+    if not hybrid.settings.enabled:
+        try:
+            audio = await run_in_threadpool(local_voice.speak, spoken.text)
+        except ProviderError as error:
+            return JSONResponse({"status": str(error)}, status_code=503)
+        return Response(audio, media_type="audio/wav", headers={"X-Sada-Provider": local_voice.SOURCE})
+    audio, route = await hybrid.tts(spoken.text, options)
     if audio is None:
         return JSONResponse({"status": route}, status_code=503)
     return Response(audio, media_type="audio/wav", headers={"X-Sada-Provider": route})
@@ -234,6 +252,9 @@ def results():
             if path.stem == "transfer":
                 for value in data[path.stem].values():
                     value.pop("rows", None)
+    local = root / "v5" / "summary.json"
+    if local.is_file():
+        data["local_v5"] = json.loads(local.read_text())
     return data
 
 
@@ -256,8 +277,8 @@ def infer(samples, final):
     try:
         try:
             text, ms = engine.transcribe(samples)
-        except RuntimeError:
-            if engine.device != "mps":
+        except (RuntimeError, OSError, ValueError):
+            if engine.device not in ("mps", "mlx"):
                 raise
             engine.fallback()
             text, ms = engine.transcribe(samples)

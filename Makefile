@@ -72,3 +72,22 @@ validation-local:
 .PHONY: validation-e2e
 validation-e2e:
 	$(PY) -m scripts.browser_validation
+
+.PHONY: zero-e2e mlx-setup mlx-models
+zero-e2e:
+	$(PY) -m scripts.browser_zero
+
+mlx-setup:
+	uv sync --locked --group mlx
+
+mlx-models:
+	$(PY) -m scripts.fetch mlx-turbo-q4
+	$(PY) -m scripts.fetch mlx-qwen15-q4
+
+.PHONY: text-lora sign-synthetic
+text-lora:
+	/usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound)' $(PY) -m benchmarks.local_text --prepare private/v5-text-data
+	/usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound)' .venv/bin/mlx_lm.lora --model "$(CURDIR)/models/mlx-qwen15-q4" --train --data "$(CURDIR)/private/v5-text-data" --adapter-path "$(CURDIR)/private/v5-adapter" --mask-prompt --num-layers 4 --iters 24 --batch-size 1 --max-seq-length 160 --learning-rate 2e-5 --seed 17 --steps-per-report 6 --steps-per-eval 12 --val-batches 8 --save-every 24
+
+sign-synthetic:
+	/usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound)' $(PY) -m signlab.tcn

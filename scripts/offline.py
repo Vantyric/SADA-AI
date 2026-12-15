@@ -23,4 +23,11 @@ with TestClient(app, base_url="http://localhost", headers={"X-Sada": "1"}) as cl
     assert response.status_code == 200, response.status_code
     assert response.json()["simplified"] == "هل هناك أخبار جديدة؟"
     assert client.post("/api/analyze", json={"text": "ما أگدر أجي"}).json()["safe"]
-    print("Outbound connection denied, synthetic audio and text passed:", engine.device)
+    status = client.get("/api/v3/engines").json()
+    assert status["zero_cost"] and not status["enabled"]
+    voice = client.post(
+        "/api/v3/tts", json={"text": "الساعة الثالثة"}, headers={"X-Sada-Mode": "gemini"}
+    )
+    assert voice.status_code == 200 and voice.headers["X-Sada-Provider"] == "espeak-ng-ar"
+    assert voice.content.startswith(b"RIFF")
+    print("Outbound connection denied. Local ASR, dialect text and Arabic TTS passed:", engine.device)

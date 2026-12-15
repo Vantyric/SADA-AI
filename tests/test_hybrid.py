@@ -134,10 +134,11 @@ def test_no_implicit_cloud(client, monkeypatch, tmp_path, mode, allowed, enabled
     assert result.json()["simplified"] == "لا أستطيع الحضور."
     assert result.json()["routing"]["selected"] == "local"
     assert not mocked.ledger.path.exists()
-    assert (
-        client.post("/api/v3/tts", json={"text": "مرحبا"}, headers=headers(mode, allowed)).status_code
-        == 503
-    )
+    voice = client.post("/api/v3/tts", json={"text": "مرحبا"}, headers=headers(mode, allowed))
+    if enabled:
+        assert voice.status_code == 503
+    else:
+        assert voice.status_code == 200 and voice.headers["X-Sada-Provider"] == "espeak-ng-ar"
 
 
 def test_openai_text_preserves_source_and_accounting(client, monkeypatch, tmp_path):

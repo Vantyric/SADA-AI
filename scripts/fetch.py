@@ -38,6 +38,7 @@ def fetch(model):
         subprocess.run(
             [
                 "curl",
+                "-q",
                 "-fsSL",
                 "--proto",
                 "=https",

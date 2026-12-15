@@ -31,6 +31,14 @@ export async function renderDashboard(panel,ar){
       }
     }
   }
+  if(data.local_v5){
+    const box=section(t('الاستدلال المحلي في v0.5.0','Local inference in v0.5.0'))
+    add(box,'p',t('تطابق الصوت بين المحركات. اختُبر WER بمنهجية الإصدار السابق على 36 مقطعاً و12 عبارة أطول. الذاكرة هي ذروة العملية.','Each model used the same PCM. Legacy WER on 36 clips and 12 longer phrases. Memory is process peak.'))
+    grid(box,[t('المحرك والإعداد','Model and profile'),'WER (36)','CER (36)','WER (12)','P50 ms','P95 ms','MiB'],data.local_v5.asr.map(d=>[
+      d.label,pct(d.paired.wer),pct(d.paired.cer),pct(d.transfer.wer),d.paired.p50_ms,d.paired.p95_ms,d.rss_peak_mib
+    ]))
+    add(box,'p',t('النماذج المعروضة للتجربة تعمل على الجهاز. تكلفة طلبات الاستدلال الخارجية في هذا الإصدار 0.00 دولار.','All compared models ran on the device. Release external inference cost was USD 0.00.'))
+  }
   if(intro){
     const box=section(t('التفريغ الصوتي','Speech recognition'))
     add(box,'p',intro.date+'   /   v'+intro.version+'   /   '+intro.n+t(' مقطعًا لكل إعداد. احتُسبت الأزمنة بالمللي ثانية بعد التهيئة.',' clips per profile. Warm inference in milliseconds.'))

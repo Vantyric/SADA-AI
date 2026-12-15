@@ -1,0 +1,252 @@
+{
+  "scope": "authored probes; excludes exact keys from examples and seeded variants",
+  "holdout": 30,
+  "base_rules_match": 30,
+  "model_raw_match": 1,
+  "model_guard_allowed": 1,
+  "model_guarded_match": 30,
+  "rss_peak_mib": 1263.6,
+  "rows": [
+    {
+      "phrase": "شلونك يا زينب؟",
+      "expected": "كيف حالك يا زينب؟",
+      "proposal": "كيف حالك، زينب؟",
+      "guard_allowed": false,
+      "baseline": "كيف حالك يا زينب؟",
+      "ms": 211.55
+    },
+    {
+      "phrase": "عيني اليسرى توجعني!",
+      "expected": "أشعر بألم في عيني اليسرى!",
+      "proposal": "أعتذر، لكني لا أستطيع فهم السياق.",
+      "guard_allowed": false,
+      "baseline": "أشعر بألم في عيني اليسرى!",
+      "ms": 143.14
+    },
+    {
+      "phrase": "ما أقدر أجي باجر",
+      "expected": "لا أستطيع الحضور غداً.",
+      "proposal": "أقدر أجي باجر يعني أقدر أمشي.",
+      "guard_allowed": false,
+      "baseline": "لا أستطيع الحضور غداً.",
+      "ms": 181.81
+    },
+    {
+      "phrase": "باجر ما أكدر أجي",
+      "expected": "لا أستطيع الحضور غداً.",
+      "proposal": "بأفضل ما أكدر أجي.",
+      "guard_allowed": false,
+      "baseline": "لا أستطيع الحضور غداً.",
+      "ms": 118.7
+    },
+    {
+      "phrase": "عندي ثلاثة آلاف دينار",
+      "expected": "لدي ثلاثة آلاف دينار.",
+      "proposal": "أنت بحاجة إلى تبسيط هذا النص.",
+      "guard_allowed": false,
+      "baseline": "لدي ثلاثة آلاف دينار.",
+      "ms": 132.33
+    },
+    {
+      "phrase": "عندي سبعة آلاف دينار",
+      "expected": "لدي سبعة آلاف دينار.",
+      "proposal": "أنت拥有七千个迪拉姆。",
+      "guard_allowed": false,
+      "baseline": "لدي سبعة آلاف دينار.",
+      "ms": 117.7
+    },
+    {
+      "phrase": "عندي ألفين دينار",
+      "expected": "لدي ألفين دينار.",
+      "proposal": "ألف دينار.",
+      "guard_allowed": false,
+      "baseline": "لدي ألفين دينار.",
+      "ms": 97.84
+    },
+    {
+      "phrase": "عندي ٤٢٥٠ دينار",
+      "expected": "لدي ٤٢٥٠ دينار.",
+      "proposal": "أنت拥有 4250 دينار.",
+      "guard_allowed": false,
+      "baseline": "لدي ٤٢٥٠ دينار.",
+      "ms": 127.94
+    },
+    {
+      "phrase": "ثمنها ٥٢٬٤١٠ دينار",
+      "expected": "ثمنها ٥٢٬٤١٠ دينار.",
+      "proposal": "ثمنها ٥٢٤١٠ دينار.",
+      "guard_allowed": false,
+      "baseline": "ثمنها ٥٢٬٤١٠ دينار.",
+      "ms": 172.5
+    },
+    {
+      "phrase": "سعرها ٤٢٠٠٠ دينار",
+      "expected": "ثمنها ٤٢٠٠٠ دينار.",
+      "proposal": "سعرها ٤٢٠٠٠ دينار.",
+      "guard_allowed": false,
+      "baseline": "ثمنها ٤٢٠٠٠ دينار.",
+      "ms": 152.42
+    },
+    {
+      "phrase": "دز لي ملف CSV",
+      "expected": "أرسل لي ملف CSV.",
+      "proposal": "دز لي ملف CSV.",
+      "guard_allowed": false,
+      "baseline": "أرسل لي ملف CSV.",
+      "ms": 98.23
+    },
+    {
+      "phrase": "دزلي رابط Teams",
+      "expected": "أرسل لي رابط Teams.",
+      "proposal": "أرسل لي رابط Teams.",
+      "guard_allowed": true,
+      "baseline": "أرسل لي رابط Teams.",
+      "ms": 108.36
+    },
+    {
+      "phrase": "عندي ميتنغ Zoom الساعة ١١:٤٦",
+      "expected": "لدي اجتماع عبر Zoom الساعة ١١:٤٦.",
+      "proposal": "متى: 11:47.",
+      "guard_allowed": false,
+      "baseline": "لدي اجتماع عبر Zoom الساعة ١١:٤٦.",
+      "ms": 133.33
+    },
+    {
+      "phrase": "عندي اجتماع Teams الساعة ١٥:١٧",
+      "expected": "لدي اجتماع عبر Teams الساعة ١٥:١٧.",
+      "proposal": "عندي اجتماع Teams الساعة ١٥:١٧.",
+      "guard_allowed": false,
+      "baseline": "لدي اجتماع عبر Teams الساعة ١٥:١٧.",
+      "ms": 153.41
+    },
+    {
+      "phrase": "آني بخير!",
+      "expected": "أنا بخير!",
+      "proposal": "آني بخير.",
+      "guard_allowed": false,
+      "baseline": "أنا بخير!",
+      "ms": 92.53
+    },
+    {
+      "phrase": "شكد سعر هاي؟",
+      "expected": "كم سعر هذا الشيء؟",
+      "proposal": "كم سعر هذا؟",
+      "guard_allowed": false,
+      "baseline": "كم سعر هذا الشيء؟",
+      "ms": 93.16
+    },
+    {
+      "phrase": "احجي شوي شوي!",
+      "expected": "تحدث ببطء!",
+      "proposal": "أوجي شوي شوي.",
+      "guard_allowed": false,
+      "baseline": "تحدث ببطء!",
+      "ms": 107.87
+    },
+    {
+      "phrase": "ماكو إنترنت!",
+      "expected": "لا يوجد اتصال بالإنترنت!",
+      "proposal": "ماكو إنترنت!",
+      "guard_allowed": false,
+      "baseline": "لا يوجد اتصال بالإنترنت!",
+      "ms": 92.86
+    },
+    {
+      "phrase": "أريد أروح للمطار",
+      "expected": "أريد الذهاب إلى المطار.",
+      "proposal": "أريد أن أذهب إلى المطار.",
+      "guard_allowed": false,
+      "baseline": "أريد الذهاب إلى المطار.",
+      "ms": 113.25
+    },
+    {
+      "phrase": "أريد أروح لكربلاء",
+      "expected": "أريد الذهاب إلى كربلاء.",
+      "proposal": "أريد أن أذهب إلى كربلاء.",
+      "guard_allowed": false,
+      "baseline": "أريد الذهاب إلى كربلاء.",
+      "ms": 122.61
+    },
+    {
+      "phrase": "عيد الحجي. ما فهمت الكلام.",
+      "expected": "أعد الكلام. لم أفهم الكلام.",
+      "proposal": "أعتذر على الوضوح. \"عيد الحجي\" هو يوم عيد الفطر المبارك.",
+      "guard_allowed": false,
+      "baseline": "أعد الكلام. لم أفهم الكلام.",
+      "ms": 181.34
+    },
+    {
+      "phrase": "دزلي رسالة. ماكو نت.",
+      "expected": "أرسل لي رسالة. لا يوجد اتصال بالإنترنت.",
+      "proposal": "أرسلت رسالة. ماكو نت.",
+      "guard_allowed": false,
+      "baseline": "أرسل لي رسالة. لا يوجد اتصال بالإنترنت.",
+      "ms": 118.74
+    },
+    {
+      "phrase": "أكو مي لو لا؟",
+      "expected": "ABSTAIN",
+      "proposal": "أكو مي لو لا؟",
+      "guard_allowed": false,
+      "baseline": "ABSTAIN",
+      "ms": 105.17
+    },
+    {
+      "phrase": "الساعة ٣٠:٦١ موعدي",
+      "expected": "ABSTAIN",
+      "proposal": "الساعة ٣٠:٦١ موعدي.",
+      "guard_allowed": false,
+      "baseline": "ABSTAIN",
+      "ms": 153.4
+    },
+    {
+      "phrase": "عندي ١٢٠ أو ١٤٠ دينار",
+      "expected": "ABSTAIN",
+      "proposal": "أنت بحاجة إلى ١٢٠ أو ١٤٠ دينار.",
+      "guard_allowed": false,
+      "baseline": "ABSTAIN",
+      "ms": 214.26
+    },
+    {
+      "phrase": "ما أگدر أجي إلا إذا وافق سامر",
+      "expected": "ABSTAIN",
+      "proposal": "ما أُجِدُ إلا إذا وافق سامر.",
+      "guard_allowed": false,
+      "baseline": "ABSTAIN",
+      "ms": 139.08
+    },
+    {
+      "phrase": "عندي ألف دينار مو ألفين",
+      "expected": "ABSTAIN",
+      "proposal": "ألف دينار.",
+      "guard_allowed": false,
+      "baseline": "ABSTAIN",
+      "ms": 98.81
+    },
+    {
+      "phrase": "ما أريد ماي إلا بالليل",
+      "expected": "ABSTAIN",
+      "proposal": "ما أريد أن أقوله في الليل.",
+      "guard_allowed": false,
+      "baseline": "ABSTAIN",
+      "ms": 124.19
+    },
+    {
+      "phrase": "لا مو ما راح أروح",
+      "expected": "ABSTAIN",
+      "proposal": "لا أستطيع رؤية أو سماع النص المقدم.",
+      "guard_allowed": false,
+      "baseline": "ABSTAIN",
+      "ms": 138.78
+    },
+    {
+      "phrase": "تدري شنو قصدي؟",
+      "expected": "ABSTAIN",
+      "proposal": "ماذا تقصدي؟",
+      "guard_allowed": false,
+      "baseline": "ABSTAIN",
+      "ms": 93.08
+    }
+  ],
+  "median_ms": 123.4
+}

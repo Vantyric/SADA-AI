@@ -13,6 +13,7 @@ from pathlib import Path
 from time import perf_counter
 from uuid import uuid4
 
+from ai.cost_policy import ZERO_COST
 from ai.dialect import analyze
 from ai.hybrid.budget import Ledger
 from ai.hybrid.config import ROOT, load_settings
@@ -255,6 +256,8 @@ def main():
     parser.add_argument("--approved-micro-usd", type=int)
     parser.add_argument("--compare-on-conflict", action="store_true")
     args = parser.parse_args()
+    if ZERO_COST and args.execute:
+        parser.error("Paid or free-tier inference is disabled in v0.5.0")
     settings = load_settings()
     providers = Providers(settings)
     models = {p: providers.model(p, "asr") for p in CLOUD}

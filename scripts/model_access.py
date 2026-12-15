@@ -7,6 +7,7 @@ from time import time
 
 import httpx
 
+from ai.cost_policy import CLOUD_BLOCK, ZERO_COST
 from ai.hybrid.config import load_settings
 from ai.hybrid.engine import CLOUD
 from ai.hybrid.providers import GOOGLE, OPENAI, ProviderError, Providers
@@ -75,6 +76,8 @@ if __name__ == "__main__":
         help="Check OpenAI read-only cost endpoint access without logging amounts",
     )
     args = parser.parse_args()
+    if ZERO_COST and args.check_account:
+        parser.exit(1, CLOUD_BLOCK + ": remote metadata queries disabled in this edition.\n")
     if args.check_cost_access and not args.check_account:
         parser.error("--check-cost-access requires --check-account")
     asyncio.run(main(args.check_account, args.check_cost_access))

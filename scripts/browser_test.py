@@ -118,6 +118,9 @@ def run(url):
         ):
             nav(key)
             scan(key + "-ar")
+        nav("dashboard")
+        expect(page.get_by_role("heading", name="الاستدلال المحلي في v0.5.0")).to_be_visible()
+        expect(page.get_by_role("cell", name="Small / MPS", exact=True)).to_be_visible()
         passed("navigation and live report tables")
         nav("speech")
         if engine.ready and DEMO.is_file():

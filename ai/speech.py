@@ -56,9 +56,8 @@ def decode(body: bytes, *, allow_silence=False) -> np.ndarray:
 class Engine:
     def __init__(self, name="small", device="cpu"):
         if (
-            name == "yamnet"
-            or (device == "mps" and name != "small")
-            or name not in MANIFEST
+            name not in {"base", "small", "medium", "turbo", "cpp"}
+            or (device == "mps" and name not in {"small", "medium"})
             or device not in ("cpu", "mps")
         ):
             raise ValueError("Invalid speech runtime")

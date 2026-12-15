@@ -44,5 +44,74 @@
       "yamnet.onnx": "844ee869ca5426d12c6aa1876280c40099487bda74827da1ccbeeaffbe7143dd",
       "yamnet_class_map.csv": "9c07d818a6fba1a31c2950732c2fe49a16687c5a"
     }
+  },
+  "mlx-turbo-q4": {
+    "repo": "mlx-community/whisper-large-v3-turbo-q4",
+    "revision": "660c343bbf4e52ac257f0b7d952e5388e6f93bef",
+    "license": "MIT upstream (OpenAI Whisper)",
+    "files": {
+      "config.json": "b67282924af74d2515aa5b9776b2f2bbf251f06f",
+      "weights.npz": "862bbc832b05f3f4ec19dd632b701d61a6d3f5c7906360a10d72a79870642a80"
+    }
+  },
+  "mlx-qwen15-q4": {
+    "repo": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "license": "Apache-2.0",
+    "files": {
+      "added_tokens.json": "482ced4679301bf287ebb310bdd1790eb4514232",
+      "config.json": "d2741b5d6d48fa6f2ada841a2d6deb8a20137e5f",
+      "merges.txt": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "model.safetensors": "0979f33d1bc58afcf696d13f57977644e7b11a6f0eec3e631d8e9463d18c0717",
+      "model.safetensors.index.json": "87eb58d416654c6c0ef987be30f6981a3176ffae",
+      "special_tokens_map.json": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "tokenizer.json": "d24314ef7f0afd1b678c2e24c767e19f24f86b0e",
+      "tokenizer_config.json": "482ccbc1096b0e9400e86e33f189681c2aebdab9",
+      "vocab.json": "4783fe10ac3adce15ac8f358ef5462739852c569"
+    }
+  },
+  "iraqi-small-weights": {
+    "repo": "otozz/whisper-small-finetune_iraqi",
+    "license": "Apache-2.0 (published); base Whisper MIT",
+    "revision": "83fa582d50c4afb18230cbe44c5a07ea76db60b6",
+    "files": {
+      "config.json": "3c01dbbee30ce63ac63b8007cc39eaee9c581cc9",
+      "generation_config.json": "0573948f273e5edc081fb6704c271e42508098c1",
+      "model.safetensors": "69f4434d97f8f893d196321ee1331cbcb1e302e5307af1d762c2d347fbd2144a",
+      "preprocessor_config.json": "91876762a536a746d268353c5cba57286e76b058"
+    }
+  },
+  "small-tokenizer": {
+    "repo": "openai/whisper-small",
+    "license": "MIT",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "files": {
+      "added_tokens.json": "e3d256c988462aa153dcabe2aa38b8e9b436c06f",
+      "merges.txt": "6038932a2a1f09a66991b1c2adae0d14066fa29e",
+      "normalizer.json": "dd6ae819ad738ac1a546e9f9282ef325c33b9ea0",
+      "special_tokens_map.json": "bf69932dca4b3719b59fdd8f6cc1978109509f6c",
+      "tokenizer.json": "1e95340ff836fad1b5932e800fb7b8c5e6d78a74",
+      "tokenizer_config.json": "d13b786c04765fb1a06492b53587752cd67665ea",
+      "vocab.json": "d7016e21da8776c8a9d577d0f559600f09a240eb"
+    }
+  },
+  "medium": {
+    "revision": "08e178d48790749d25932bbc082711ddcfdfbc4f",
+    "license": "MIT",
+    "files": {
+      "config.json": "242aa06a480a7b5509375c645097e87af5136774",
+      "model.bin": "9b45e1009dcc4ab601eff815b61d80e60ce3fd8c74c1a14f4a282258286b51ae",
+      "tokenizer.json": "7818adb6de9fa3064d3ff81226fdd675be1f6344",
+      "vocabulary.txt": "c9074644d9d1205686f16d411564729461324b75"
+    }
+  },
+  "mlx-large-q4": {
+    "repo": "mlx-community/whisper-large-v3-mlx-4bit",
+    "revision": "d12b5d0043a6fe0c59af321617fba041d4e8e0c8",
+    "license": "MIT upstream (OpenAI Whisper)",
+    "files": {
+      "config.json": "e9fb1cfc0ae0d581935a94ad43d26eb4064732a7",
+      "weights.npz": "3bfa3c4e42344ea87a5b81a73992a867088ae076d377042e384b657adea81db9"
+    }
   }
 }

@@ -1,0 +1,51 @@
+{
+  "labels": [
+    "SYNTH_X",
+    "SYNTH_Y",
+    "UNKNOWN"
+  ],
+  "confusion": [
+    [
+      20,
+      0,
+      0
+    ],
+    [
+      0,
+      20,
+      0
+    ],
+    [
+      0,
+      0,
+      20
+    ]
+  ],
+  "precision": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "recall": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "f1": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "macro_f1_known": 1.0,
+  "unknown_rejection": 1.0,
+  "threshold": 0.9996716678142548,
+  "cpu": true,
+  "epochs": 24,
+  "loss_first": 0.6228034615516662,
+  "loss_last": 6.005085985805181e-07,
+  "counts": {
+    "train": 80,
+    "dev": 60,
+    "test": 60
+  }
+}

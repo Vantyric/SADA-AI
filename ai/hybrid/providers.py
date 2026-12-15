@@ -15,6 +15,7 @@ import httpx
 from websockets.asyncio.client import connect
 from websockets.exceptions import InvalidStatus, WebSocketException
 
+from ai.cost_policy import CLOUD_BLOCK, ZERO_COST
 from ai.hybrid.errors import ProviderError, classify
 
 OPENAI = "https://api.openai.com/v1"
@@ -155,7 +156,9 @@ class Providers:
         return {"x-goog-api-key": key, "Api-Revision": GEMINI_REVISION}
 
     async def _request(self, provider, url, method="POST", limit=64_000, **kwargs):
-        # Fixed origins, no environment proxy, no redirects, no automatic retries.
+        if ZERO_COST and not isinstance(self.transport, httpx.MockTransport):
+            raise ProviderError(CLOUD_BLOCK)
+        # MockTransport stays in-process. Real transports belong to the archived edition.
         async with (
             asyncio.timeout(16),
             httpx.AsyncClient(
@@ -285,6 +288,8 @@ class Providers:
         return proposal(parts[0]["text"], cost)
 
     async def _realtime(self, model, text):
+        if ZERO_COST and self.socket_connect is connect:
+            raise ProviderError(CLOUD_BLOCK)
         pcm = bytearray()
         transcript = None
         async with (

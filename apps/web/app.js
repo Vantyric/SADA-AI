@@ -127,7 +127,7 @@ function shell() {
       ${button('closeMenu','close',t('إغلاق','Close'),'mobile')}</div>
       <nav id="nav" aria-label="${t('التنقّل','Navigation')}">${nav}</nav>
       <footer>${icon('lock',19)}<div><strong>${t('التواصل حق للجميع','Communication for all')}</strong>
-      <span>${t('يبدأ صدى بالمعالجة المحلية','SADA starts with local processing')}</span></div></footer>
+      <span>${t('معالجة محلية دون رسوم API','Local inference without API fees')}</span></div></footer>
     </aside>
     <div id="shade" hidden></div>
     <main id="main">
@@ -609,15 +609,16 @@ function stopVoice(){
 async function read(value){
   stopVoice()
   const hasVoice=window.speechSynthesis?.getVoices().some(v=>v.localService && /^ar([-_]|$)/i.test(v.lang))
-  if(currentMode()==='local' || (currentMode()==='hybrid' && hasVoice) || value.length>140 || offline()){
+  const mode=currentMode()
+  if((mode==='local' && hasVoice) || (mode==='hybrid' && hasVoice) || value.length>140 || offline()){
     return readLocal(value)
   }
   const request=new AbortController()
   voiceRequest=request
   const fallback=()=>{if(!request.signal.aborted) readLocal(value)}
   try {
-    const headers=await consentHeaders('tts',t,request.signal)
-    if(!headers['X-Sada-Cloud']) return fallback()
+    const headers=mode==='local'?{}:await consentHeaders('tts',t,request.signal)
+    if(mode!=='local' && !headers['X-Sada-Cloud']) return fallback()
     const audio=await cloudAudio(value,headers,request.signal)
     if(request.signal.aborted) return
     const source=URL.createObjectURL(audio)
@@ -631,7 +632,8 @@ async function read(value){
     player.addEventListener('ended',cleanup,{once:true})
     player.addEventListener('error',cleanup,{once:true})
     try {
-      notify(t('هذا الصوت مولّد بالذكاء الاصطناعي.','This voice is AI-generated.'))
+      notify(mode==='local'?t('صوت عربي اصطناعي محلي.','Local synthetic Arabic voice.'):
+        t('هذا الصوت مولّد بالذكاء الاصطناعي.','This voice is AI-generated.'))
       await player.play()
     } catch { cleanup(); fallback() }
   } catch { fallback() }
