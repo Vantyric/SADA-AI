@@ -48,7 +48,6 @@ def main():
         "[التفاصيل وحالات الإخفاق](dialect.md) · [نتائج تغيير التشكيل في المولّد](vocalized.json)",
     ]
     content = "\n".join(rows) + "\n"
-    (folder / "SUMMARY.md").write_text(content)
     print(content)
 
 

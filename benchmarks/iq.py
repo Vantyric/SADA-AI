@@ -136,7 +136,7 @@ def run(mode):
 if __name__ == "__main__":
     mode = sys.argv[1]
     result = run(mode)
-    Path("reports/v2/asr-" + mode + ".json").write_text(
+    Path(sys.argv[2] if len(sys.argv) > 2 else "reports/v2/asr-" + mode + ".json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + "\n"
     )
     print(

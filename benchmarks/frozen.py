@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
 
 from ai.dialect import examples
@@ -55,7 +56,9 @@ def evaluate():
 
 if __name__ == "__main__":
     r = evaluate()
-    Path("reports/v2/frozen.json").write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n")
+    Path(sys.argv[1] if len(sys.argv) > 1 else "reports/v2/frozen.json").write_text(
+        json.dumps(r, ensure_ascii=False, indent=2) + "\n"
+    )
     print(
         r["evaluated"],
         r["excluded"],
