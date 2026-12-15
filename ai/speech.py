@@ -23,7 +23,7 @@ class AudioError(ValueError):
     pass
 
 
-def decode(body: bytes) -> np.ndarray:
+def decode(body: bytes, *, allow_silence=False) -> np.ndarray:
     try:
         if (
             len(body) > MAX_BYTES
@@ -48,21 +48,31 @@ def decode(body: bytes) -> np.ndarray:
     except (wave.Error, EOFError, struct.error, RuntimeError, OverflowError) as exc:
         raise AudioError("تعذّر قراءة الملف الصوتي.") from exc
     x = np.frombuffer(data, dtype="<i2").astype("float32") / 32768
-    if np.max(np.abs(x)) < 0.003 or np.std(x) < 0.0005:
+    if not allow_silence and (np.max(np.abs(x)) < 0.003 or np.std(x) < 0.0005):
         raise AudioError("الصوت خافت أو صامت. أعد المحاولة.")
     return x
 
 
 class Engine:
     def __init__(self, name="small", device="cpu"):
-        if name not in MANIFEST or device not in ("cpu", "mps"):
+        if (
+            name == "yamnet"
+            or (device == "mps" and name != "small")
+            or name not in MANIFEST
+            or device not in ("cpu", "mps")
+        ):
             raise ValueError("Invalid speech runtime")
         self.name = name
+        self.profile = "legacy"
+        self.failed = False
         self.device = device
         self.path = ROOT / name
         self.model = None
         self.ready = all(matches(self.path / p, h) for p, h in MANIFEST[name]["files"].items())
         self.precision = "q5_1" if name == "cpp" else ("int8" if device == "cpu" else "float32")
+
+    def fallback(self):
+        self.device, self.profile, self.precision, self.model = "cpu", "legacy", "int8", None
 
     def load(self):
         if not self.ready:
@@ -97,6 +107,11 @@ class Engine:
     def transcribe(self, samples, *, hints=None):
         start = perf_counter()
         self.load()
+        if self.profile == "balanced" and not hints:
+            from ai.decoding import transcribe
+
+            text = transcribe(self.model, samples, self.profile)
+            return text, round((perf_counter() - start) * 1000, 2)
         if self.name == "cpp":
             segments = self.model.transcribe(
                 samples, no_context=True, temperature=0.0, temperature_inc=0.0

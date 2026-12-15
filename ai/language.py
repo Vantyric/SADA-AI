@@ -225,8 +225,16 @@ def candidate(text, context="", *, retrieval=True):
             return _match(text, "context." + tag, output, method="previous_turn")
     if ". " in body:
         pieces = body.split(". ")
-        if 2 <= len(pieces) <= 3 and not any("؟" in p or "?" in p for p in pieces):
+        if not mark and 2 <= len(pieces) <= 3 and not any("؟" in p or "?" in p for p in pieces):
             parts = [candidate(p, retrieval=retrieval) for p in pieces]
+            for a in parts:
+                for b in parts:
+                    if (
+                        a["negated"]
+                        and not b["negated"]
+                        and re.sub(r"^لا\s+", "", a["simplified"]) == b["simplified"]
+                    ):
+                        return base
             if all(p["status"] == "matched" and p["method"] != "retrieval" for p in parts):
                 return _match(
                     text,

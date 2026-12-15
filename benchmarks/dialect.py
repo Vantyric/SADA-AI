@@ -10,7 +10,8 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from ai.dialect import analyze_legacy as analyze, examples
+from ai.dialect import analyze_legacy as analyze
+from ai.dialect import examples
 
 _ROOT = Path(__file__).resolve().parents[1]
 _DATA = _ROOT / "datasets/sada-iq/challenge.tsv"

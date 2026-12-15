@@ -80,6 +80,7 @@ def test_no_inference_on_invalid(client, kind):
 
 
 def test_failure_recovery(client, monkeypatch):
+    monkeypatch.setattr(api.engine, "failed", False)
     payload = wav(np.sin(np.arange(16000) * 0.1))
 
     def missing(_):
@@ -167,6 +168,10 @@ def test_real_second_pass(client):
     result = send(client, audio.content).json()
     assert result["needs_confirmation"]
     # Different CPU kernels may already resolve this on the first pass.
-    if result["rule"] != "greeting.news":
+    if api.engine.profile == "balanced" and result["rule"] != "greeting.news":
+        # A possible negation must not be overridden by a vocabulary hint.
+        assert result["negated"] and result["suggestion"] is None
+        assert result["status"] != "matched"
+    elif result["rule"] != "greeting.news":
         assert result["suggestion"] and api.analyze(result["suggestion"])["rule"] == "greeting.news"
         assert result["original"] == result["simplified"]

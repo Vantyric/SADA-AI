@@ -82,7 +82,7 @@ def verify(source: str, proposed: str, context: str = "") -> dict:
         fragments = [source.strip()[:100]] if source.strip() else []
     # Candidate lookup and polarity comparison are independent. The fixed
     # idiom شكو ماكو is a question about news despite its apparent polarity.
-    if supported and frame["rule"] not in {"sequence", "greeting.news"}:
+    if supported and frame["rule"] not in {"sequence", "greeting.news", "social.ask"}:
         if len(negs) != len(POLARITY.findall(new)):
             flags.append("negation")
     if known != new:

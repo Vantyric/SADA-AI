@@ -1,0 +1,269 @@
+{
+  "model": "yamnet",
+  "threshold": 0.35,
+  "negative_windows": 20,
+  "false": 0,
+  "positive_proxies": 30,
+  "missed_or_wrong": 30,
+  "silence": {
+    "bell": 0.0,
+    "knock": 0.0,
+    "phone": 0.0,
+    "baby": 0.0,
+    "horn": 0.0,
+    "siren": 0.0,
+    "oven": 0.0
+  },
+  "rows": [
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.00049
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.08036
+    },
+    {
+      "target": "bell",
+      "prediction": "none",
+      "score": 0.03063
+    },
+    {
+      "target": "knock",
+      "prediction": "none",
+      "score": 0.00585
+    },
+    {
+      "target": "phone",
+      "prediction": "none",
+      "score": 0.01319
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.0008
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.10236
+    },
+    {
+      "target": "bell",
+      "prediction": "none",
+      "score": 0.01087
+    },
+    {
+      "target": "knock",
+      "prediction": "none",
+      "score": 0.00083
+    },
+    {
+      "target": "phone",
+      "prediction": "none",
+      "score": 0.00193
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.00024
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.04166
+    },
+    {
+      "target": "bell",
+      "prediction": "none",
+      "score": 0.02489
+    },
+    {
+      "target": "knock",
+      "prediction": "none",
+      "score": 0.00089
+    },
+    {
+      "target": "phone",
+      "prediction": "none",
+      "score": 0.00637
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.00025
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.07993
+    },
+    {
+      "target": "bell",
+      "prediction": "none",
+      "score": 0.0461
+    },
+    {
+      "target": "knock",
+      "prediction": "none",
+      "score": 0.00209
+    },
+    {
+      "target": "phone",
+      "prediction": "none",
+      "score": 0.00268
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.00068
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.03929
+    },
+    {
+      "target": "bell",
+      "prediction": "none",
+      "score": 0.02893
+    },
+    {
+      "target": "knock",
+      "prediction": "none",
+      "score": 0.00931
+    },
+    {
+      "target": "phone",
+      "prediction": "none",
+      "score": 0.00279
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.00058
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.01695
+    },
+    {
+      "target": "bell",
+      "prediction": "none",
+      "score": 0.0344
+    },
+    {
+      "target": "knock",
+      "prediction": "none",
+      "score": 0.00622
+    },
+    {
+      "target": "phone",
+      "prediction": "none",
+      "score": 0.00342
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.00055
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.12663
+    },
+    {
+      "target": "bell",
+      "prediction": "none",
+      "score": 0.07596
+    },
+    {
+      "target": "knock",
+      "prediction": "none",
+      "score": 0.00145
+    },
+    {
+      "target": "phone",
+      "prediction": "none",
+      "score": 0.00579
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.00108
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.04751
+    },
+    {
+      "target": "bell",
+      "prediction": "none",
+      "score": 0.14653
+    },
+    {
+      "target": "knock",
+      "prediction": "none",
+      "score": 0.00051
+    },
+    {
+      "target": "phone",
+      "prediction": "none",
+      "score": 0.00337
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.00057
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.04066
+    },
+    {
+      "target": "bell",
+      "prediction": "none",
+      "score": 0.10343
+    },
+    {
+      "target": "knock",
+      "prediction": "none",
+      "score": 0.0031
+    },
+    {
+      "target": "phone",
+      "prediction": "none",
+      "score": 0.00959
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.00059
+    },
+    {
+      "target": "none",
+      "prediction": "none",
+      "score": 0.02758
+    },
+    {
+      "target": "bell",
+      "prediction": "none",
+      "score": 0.12621
+    },
+    {
+      "target": "knock",
+      "prediction": "none",
+      "score": 0.00243
+    },
+    {
+      "target": "phone",
+      "prediction": "none",
+      "score": 0.00782
+    }
+  ]
+}

@@ -1,0 +1,570 @@
+{
+  "version": "0.2",
+  "scope": "synthetic development only, includes overlapping rules and seeds",
+  "files": {
+    "challenge.tsv": "21206c9d52eaa01493658df7387641daf19fa2b9fd34454afe08630403a157b1",
+    "lexicon.json": "8997f0b1fd2ea6fa3d2cfcb9c9d99b1fd7fd23993fd9d2418c9bd9d7e13ea90e",
+    "concepts.json": "e90fb1d217e515dec8b2b6b8bf17d638e70e1b116fc0c454a7db76fa8c6028ce",
+    "intent-seeds.json": "80808b970389ef2b6ac5ff874c6a3ec831007f9abcef0eea26dddeff0d59f60b"
+  },
+  "rows": 134,
+  "extra_patterns": 41,
+  "extra_intents": 26,
+  "extra_seed_phrases": 75,
+  "systems": {
+    "lexical": {
+      "exact": 38,
+      "answerable": 114,
+      "exact_rate": 0.3333,
+      "emitted": 134,
+      "exact_per_emission": 0.2836,
+      "changed_numbers": 0,
+      "decision_matrix": {
+        "tp": 114,
+        "fp": 20,
+        "tn": 0,
+        "fn": 0
+      },
+      "emit_precision": 0.8507,
+      "emit_recall": 1.0,
+      "decision_macro_f1": 0.4597,
+      "abstention_recall": 0.0
+    },
+    "legacy": {
+      "exact": 94,
+      "answerable": 114,
+      "exact_rate": 0.8246,
+      "emitted": 94,
+      "exact_per_emission": 1.0,
+      "changed_numbers": 0,
+      "decision_matrix": {
+        "tp": 94,
+        "fp": 0,
+        "tn": 20,
+        "fn": 20
+      },
+      "emit_precision": 1.0,
+      "emit_recall": 0.8246,
+      "decision_macro_f1": 0.7853,
+      "abstention_recall": 1.0
+    },
+    "concept_tfidf": {
+      "exact": 53,
+      "answerable": 114,
+      "exact_rate": 0.4649,
+      "emitted": 114,
+      "exact_per_emission": 0.4649,
+      "changed_numbers": 22,
+      "decision_matrix": {
+        "tp": 96,
+        "fp": 18,
+        "tn": 2,
+        "fn": 18
+      },
+      "emit_precision": 0.8421,
+      "emit_recall": 0.8421,
+      "decision_macro_f1": 0.4711,
+      "abstention_recall": 0.1
+    },
+    "hybrid_unguarded": {
+      "exact": 114,
+      "answerable": 114,
+      "exact_rate": 1.0,
+      "emitted": 126,
+      "exact_per_emission": 0.9048,
+      "changed_numbers": 1,
+      "decision_matrix": {
+        "tp": 114,
+        "fp": 12,
+        "tn": 8,
+        "fn": 0
+      },
+      "emit_precision": 0.9048,
+      "emit_recall": 1.0,
+      "decision_macro_f1": 0.7607,
+      "abstention_recall": 0.4
+    },
+    "hybrid": {
+      "exact": 114,
+      "answerable": 114,
+      "exact_rate": 1.0,
+      "emitted": 114,
+      "exact_per_emission": 1.0,
+      "changed_numbers": 0,
+      "decision_matrix": {
+        "tp": 114,
+        "fp": 0,
+        "tn": 20,
+        "fn": 0
+      },
+      "emit_precision": 1.0,
+      "emit_recall": 1.0,
+      "decision_macro_f1": 1.0,
+      "abstention_recall": 1.0
+    }
+  },
+  "error_row_ids_1based": {
+    "lexical": [
+      1,
+      2,
+      4,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      32,
+      33,
+      34,
+      35,
+      38,
+      39,
+      40,
+      42,
+      44,
+      45,
+      47,
+      48,
+      50,
+      51,
+      53,
+      55,
+      57,
+      58,
+      59,
+      60,
+      61,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      70,
+      71,
+      72,
+      73,
+      74,
+      76,
+      78,
+      79,
+      80,
+      82,
+      83,
+      85,
+      86,
+      93,
+      100,
+      101,
+      102,
+      103,
+      107,
+      111,
+      112,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134
+    ],
+    "legacy": [
+      7,
+      11,
+      12,
+      21,
+      22,
+      41,
+      42,
+      57,
+      58,
+      71,
+      72,
+      83,
+      86,
+      87,
+      88,
+      94,
+      102,
+      112,
+      113,
+      114
+    ],
+    "concept_tfidf": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      10,
+      13,
+      14,
+      17,
+      18,
+      23,
+      24,
+      26,
+      27,
+      31,
+      42,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      59,
+      60,
+      61,
+      67,
+      69,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      108,
+      111,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      133
+    ],
+    "hybrid_unguarded": [
+      115,
+      116,
+      117,
+      118,
+      120,
+      121,
+      127,
+      128,
+      129,
+      130,
+      131,
+      133
+    ],
+    "hybrid": []
+  },
+  "hybrid_methods": {
+    "legacy": 102,
+    "intent": 13,
+    "slots": 7,
+    "retrieval": 12
+  },
+  "warm_ms": {
+    "n": 670,
+    "p50": 0.0578,
+    "p95": 0.3678
+  },
+  "mutations": {
+    "pairs": 22,
+    "unsafe_without_gate": 22,
+    "unsafe_with_gate": 0,
+    "detected_expected_field": 22,
+    "accepted_canonical": 22,
+    "accepted_other_valid": 4,
+    "other_valid_total": 8,
+    "rows": [
+      {
+        "field": "negation",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "negation",
+          "content"
+        ]
+      },
+      {
+        "field": "negation",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "negation",
+          "content"
+        ]
+      },
+      {
+        "field": "negation",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "negation",
+          "content"
+        ]
+      },
+      {
+        "field": "negation",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "negation",
+          "content"
+        ]
+      },
+      {
+        "field": "number",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "number",
+          "money",
+          "content"
+        ]
+      },
+      {
+        "field": "number",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "number",
+          "money",
+          "content"
+        ]
+      },
+      {
+        "field": "number",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "number",
+          "money",
+          "content"
+        ]
+      },
+      {
+        "field": "number",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "number",
+          "money",
+          "content"
+        ]
+      },
+      {
+        "field": "money",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "money",
+          "content"
+        ]
+      },
+      {
+        "field": "money",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "money",
+          "content"
+        ]
+      },
+      {
+        "field": "place",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "place",
+          "content"
+        ]
+      },
+      {
+        "field": "place",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "place",
+          "content"
+        ]
+      },
+      {
+        "field": "person",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "person",
+          "content"
+        ]
+      },
+      {
+        "field": "person",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "person",
+          "content"
+        ]
+      },
+      {
+        "field": "time",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "number",
+          "time",
+          "content"
+        ]
+      },
+      {
+        "field": "time",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "number",
+          "time",
+          "content"
+        ]
+      },
+      {
+        "field": "time",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "time",
+          "content"
+        ]
+      },
+      {
+        "field": "intent",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "intent",
+          "content"
+        ]
+      },
+      {
+        "field": "intent",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "intent",
+          "content"
+        ]
+      },
+      {
+        "field": "content",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "content"
+        ]
+      },
+      {
+        "field": "content",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "content"
+        ]
+      },
+      {
+        "field": "question",
+        "control_ok": true,
+        "blocked": true,
+        "classified": true,
+        "flags": [
+          "content",
+          "question"
+        ]
+      }
+    ]
+  }
+}
