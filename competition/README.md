@@ -13,7 +13,7 @@ Private research presentation kit for the UoITC AI Developer Competition and Exc
 
 SADA lets two people review a message on one device and reply by typing or using a local Arabic voice when available. On 20 deliberately ambiguous development prompts, a consistency check reduced unwanted answers from 12 to zero. It also rejected one valid answer among 114 written references before a correction to question handling. The speech recognizer can lose negation. Demonstrate text review and a clearly marked synthetic audio sample. Everyday use requires evidence from Iraqi speakers and Deaf reviewers.
 
-[تفاصيل المقارنة قبل التصحيح / Frozen comparison](../reports/v2/pre-fix-language.json) · [إعادة اختبار التطوير / Development rerun](../reports/v2/language-final.json) · [اختبار الصوت / Speech transfer](../reports/v2/transfer.json)
+[تفاصيل المقارنة قبل التصحيح / Frozen comparison](../reports/language.json) · [إعادة اختبار التطوير / Development rerun](../reports/v2/language-final.json) · [اختبار الصوت / Speech transfer](../reports/v2/transfer.json)
 
 ## Scientific abstract
 
