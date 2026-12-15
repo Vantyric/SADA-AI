@@ -1,3 +1,4 @@
+import {clearCloudSession, cloudAudio, cloudReady, consentHeaders, currentMode, refreshEngines, renderEngines, routeLabel} from './cloud.js'
 import {chat,quick,append,needsCheck,review,wipeSession} from './communication.js'
 import { icon, wave } from './icons.js'
 import { capture, readWav, encode } from './audio.js'
@@ -15,7 +16,7 @@ const el = (name,str,cls='') => {
 }
 let arabic=true, page='speech', dark=false, zoom=100
 let draft='', analysis=null, samples=[], health=null, busy=null
-let utterance=null, announcement, timing=null
+let utterance=null, announcement, timing=null, voiceRequest=null, cloudPlayback=null
 let releaseSound=null, healthVersion=0, context='', syntheticDraft=false
 const offline=()=>health?.offline===true
 const pages = () => ({
@@ -27,6 +28,7 @@ const pages = () => ({
   signs:['hand',t('لغة الإشارة','Sign language')],
   sound:['bell',t('تنبيهات الأصوات','Sound awareness')],
   dashboard:['chart',t('نتائج التجارب','Benchmarks')],
+  engines:['monitor',t('محركات الذكاء الاصطناعي','AI Engines')],
   diagnostics:['monitor',t('فحص النظام','Diagnostics')],
   access:['access',t('إعدادات الوصول','Accessibility')],
   privacy:['protect',t('الخصوصية','Privacy')],
@@ -60,10 +62,10 @@ function notify(text) {
   announcement = setTimeout(()=>set('notice',''), 6500)
 }
 
-async function api(path,body,signal,final=false) {
+async function api(path,body,signal,final=false,routing={}) {
   const options = body === undefined ? {} : {method:'POST',body,headers:{
     'Content-Type': body instanceof ArrayBuffer ? 'audio/wav' : 'application/json',
-    'X-Sada':'1', 'X-Sada-Review': final?'1':'0'
+    'X-Sada':'1', 'X-Sada-Review': final?'1':'0', ...routing
   }}
   const controller = new AbortController()
   const abort=()=>controller.abort()
@@ -92,6 +94,9 @@ async function checkHealth() {
   try {result=await api('health')} catch {result={ready:false,offline:true}}
   if(version!==healthVersion) return
   health=result
+  if(!offline() && currentMode()!=='local') {
+    refreshEngines().then(()=>{if(page==='speech' && !busy) enable()})
+  }
   $('local').classList.toggle('offline',!health.ready)
   set('localLabel',offline()?t('دون خادم','Server offline'):health.ready?t('النموذج جاهز محليًا','Local model ready'):t('الصوت غير متاح','Speech unavailable'))
   $('local').title=health.model||''
@@ -122,7 +127,7 @@ function shell() {
       ${button('closeMenu','close',t('إغلاق','Close'),'mobile')}</div>
       <nav id="nav" aria-label="${t('التنقّل','Navigation')}">${nav}</nav>
       <footer>${icon('lock',19)}<div><strong>${t('التواصل حق للجميع','Communication for all')}</strong>
-      <span>${t('لا نحفظ التسجيلات الصوتية','Recordings are never saved')}</span></div></footer>
+      <span>${t('يبدأ صدى بالمعالجة المحلية','SADA starts with local processing')}</span></div></footer>
     </aside>
     <div id="shade" hidden></div>
     <main id="main">
@@ -176,7 +181,7 @@ function navigate(next,focus=true) {
   if(busy) return
   if(!$('shade').hidden) menu(false)
   stopSound()
-  if(utterance) speechSynthesis.cancel()
+  stopVoice()
   page=next
   for(const b of document.querySelectorAll('[data-page]')) {
     if(b.dataset.page===next) b.setAttribute('aria-current','page')
@@ -191,6 +196,10 @@ function navigate(next,focus=true) {
   else if(next==='quick') quick({t,navigate})
   else if(next==='home') home()
   else if(next==='diagnostics') diagnostics()
+  else if(next==='engines') {
+    $('view').replaceChildren()
+    renderEngines($('view'),t)
+  }
   else if(next==='dashboard'||next==='sound') loadPanel(next)
   else info()
   if(focus) { $('title').focus(); window.scrollTo(0,0) }
@@ -239,6 +248,8 @@ function speech() {
         <div dir="rtl" lang="ar" id="result" role="status" aria-atomic="true"></div>
         <div id="warnings" role="status" dir="auto"></div>
         <div id="fragments"></div>
+        <p id="sourceEngine" role="status"></p>
+        <div id="cloudAlternatives"></div>
         <div class="row"><span id="state" role="status"></span>
         <button id="add" class="secondary">${icon('chat',18)}${t('تأكيد وإرسال للمحادثة','Confirm and add to chat')}</button></div>
       </div>
@@ -405,6 +416,26 @@ function update() {
   const demoLabel=analysis?.synthetic?t('صوت اختباري اصطناعي. ','Synthetic test audio. '):''
   const risk=analysis?.risk==='high'?t('تعارض محتمل. ','Potential conflict. '):''
   set('warnings',demoLabel+risk+warningText)
+  set('sourceEngine',done?routeLabel(analysis.routing,t):'')
+  const list=$('cloudAlternatives')
+  list.replaceChildren()
+  if(!busy) for(const item of analysis?.alternatives||[]){
+    const box=el('article')
+    const label=el('strong', (item.provider==='openai'?'OpenAI':'Google Gemini')+' · '+
+      (item.task==='asr'?t('تفريغ آخر للمقارنة','Alternate transcript'):t('اقتراح ينتظر المراجعة','Proposal awaiting review')))
+    const value=el('p',item.text)
+    value.dir='auto'
+    const edit=el('button',t('انسخ إلى المحرّر للمراجعة','Copy to editor for review'),'secondary')
+    edit.onclick=()=>{
+      draft=item.text
+      analysis=null
+      $('phrase').value=draft
+      $('phrase').focus()
+      update()
+    }
+    box.append(label,value,edit)
+    list.append(box)
+  }
 }
 
 function lock(value) {
@@ -421,8 +452,9 @@ function enable() {
   $('record').classList.remove('live')
   $('record').innerHTML=icon('mic',40)
   click('record',start)
-  const ready=!!health?.ready
-  $('record').disabled=$('import').disabled=$('upload').disabled=$('sample').disabled=!ready
+  const ready=!!health?.ready || (!offline() && cloudReady())
+  $('record').disabled=$('import').disabled=$('upload').disabled=!ready
+  $('sample').disabled=!health?.ready
   $('unavailable').hidden=!health || ready
   set('modelHint',offline()?t('الخادم المحلي غير متصل. يمكنك الكتابة واستخدام العبارات السريعة.','Local server unavailable. Typed chat and quick phrases still work.'):t('يتطلب الصوت ملفات النموذج. يمكنك تبسيط النص المكتوب.','Speech needs model files. Text simplification is available.'))
   for(const b of document.querySelectorAll('#examples button')) b.disabled=offline()
@@ -460,7 +492,8 @@ async function simplify(input) {
   try {
     const payload={text:draft.trim()}
     if(context.trim()) payload.context=context.trim()
-    const reply=await api('analyze',JSON.stringify(payload),controller.signal)
+    const routing=typeof input==='string'?{}:await consentHeaders('text',t,controller.signal)
+    const reply=await api('analyze',JSON.stringify(payload),controller.signal,false,routing)
     if(!controller.signal.aborted) analysis={...reply,synthetic:syntheticDraft}
   } catch(error) {
     if(!controller.signal.aborted) showError(error)
@@ -488,13 +521,16 @@ async function transcribe(promise,controller=new AbortController(),synthetic=fal
   set('recText',t('جارٍ تحويل الصوت إلى نص…','Transcribing…'))
   set('recSub',synthetic?t('صوت اختباري اصطناعي','Synthetic test audio'):t('تجري المعالجة على جهازك','Processing on this device'))
   try {
-    const reply=await api('transcribe',await promise,controller.signal,true)
+    const audio=await promise
+    const routing=synthetic?{}:await consentHeaders('asr',t,controller.signal)
+    if(routing['X-Sada-Cloud']) set('recSub',t('قد يُرسل المقطع إلى المزود الذي وافقت عليه','The approved provider may receive this clip'))
+    const reply=await api('transcribe',audio,controller.signal,true,routing)
     if(controller.signal.aborted) return
     resetDraft()
     draft=reply.original
     syntheticDraft=synthetic
     analysis={...reply,synthetic}
-    timing={model:health?.model,asr:reply.asr_ms,total:reply.total_ms,synthetic}
+    timing={model:reply.routing?.selected==='local'?health?.model:reply.routing?.selected,asr:reply.asr_ms,total:reply.total_ms,synthetic}
   } catch(error) {
     if(!controller.signal.aborted) showError(error)
   } finally {
@@ -504,7 +540,7 @@ async function transcribe(promise,controller=new AbortController(),synthetic=fal
 
 async function start() {
   if(busy) return
-  if(utterance) speechSynthesis.cancel()
+  stopVoice()
   const controller=new AbortController()
   const {signal}=controller
   lock(controller)
@@ -559,10 +595,50 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden && busy && 
 window.addEventListener('pagehide',()=>{
   stopSound()
   if(busy) cancel()
-  if(utterance) speechSynthesis.cancel()
+  stopVoice()
 })
 
-function read(value) {
+function stopVoice(){
+  voiceRequest?.abort()
+  voiceRequest=null
+  cloudPlayback?.()
+  cloudPlayback=null
+  if(utterance) speechSynthesis.cancel()
+}
+
+async function read(value){
+  stopVoice()
+  const hasVoice=window.speechSynthesis?.getVoices().some(v=>v.localService && /^ar([-_]|$)/i.test(v.lang))
+  if(currentMode()==='local' || (currentMode()==='hybrid' && hasVoice) || value.length>140 || offline()){
+    return readLocal(value)
+  }
+  const request=new AbortController()
+  voiceRequest=request
+  const fallback=()=>{if(!request.signal.aborted) readLocal(value)}
+  try {
+    const headers=await consentHeaders('tts',t,request.signal)
+    if(!headers['X-Sada-Cloud']) return fallback()
+    const audio=await cloudAudio(value,headers,request.signal)
+    if(request.signal.aborted) return
+    const source=URL.createObjectURL(audio)
+    const player=new Audio(source)
+    const cleanup=()=>{
+      player.pause()
+      URL.revokeObjectURL(source)
+      if(cloudPlayback===cleanup) cloudPlayback=null
+    }
+    cloudPlayback=cleanup
+    player.addEventListener('ended',cleanup,{once:true})
+    player.addEventListener('error',cleanup,{once:true})
+    try {
+      notify(t('هذا الصوت مولّد بالذكاء الاصطناعي.','This voice is AI-generated.'))
+      await player.play()
+    } catch { cleanup(); fallback() }
+  } catch { fallback() }
+  finally { if(voiceRequest===request) voiceRequest=null }
+}
+
+function readLocal(value) {
   const engine=window.speechSynthesis
   const voices=engine?.getVoices().filter(v=>v.localService && /^ar([-_]|$)/i.test(v.lang)) || []
   const voice=voices.find(v=>/^ar[-_]IQ/i.test(v.lang))||voices[0]
@@ -612,15 +688,15 @@ function drawDictionary() {
 function info() {
   const sections={
     privacy:[
-      [t('المعالجة على جهازك','Local processing'),t('يستخدم صدى خادمًا محليًا لتحويل الصوت وتحليل العبارات. لا يحتاج إلى خدمة سحابية. لا تشاركه على شبكة عامة.','Speech and dialect processing run on the local server. Keep it off public networks.')],
-      [t('الميكروفون والكاميرا','Microphone and camera'),t('نطلب الميكروفون عند الضغط للتسجيل فقط، ويتوقف بعد صمت أو عند بلوغ 30 ثانية. لا نطلب الكاميرا. الإلغاء يوقف التسجيل ويهمل النتيجة، وقد يُكمل الخادم طلبًا بدأ بالفعل.','Microphone access starts on request, ends on silence or after 30 seconds. The camera is never requested. Cancel discards results, though an in-flight request may finish locally.')],
+      [t('المعالجة على جهازك','Local processing'),t('صدى محلي افتراضيًا. إذا اخترت مزودًا سحابيًا، تُحدّد البيانات والمزود عند الموافقة لكل عملية. احتفظ بالخادم على هذا الجهاز.','SADA defaults to local processing. When cloud is selected, confirm the data and destination for each operation. Keep the server on this device.')],
+      [t('الميكروفون والكاميرا','Microphone and camera'),t('نطلب الميكروفون عند الضغط للتسجيل فقط، ويتوقف بعد صمت أو عند بلوغ 30 ثانية. لا نطلب الكاميرا. الإلغاء يوقف التسجيل ويهمل النتيجة، وقد يكتمل طلب محلي أو سحابي بدأ بالفعل.','Microphone access starts on request, ends on silence or after 30 seconds. The camera is never requested. Cancel discards results, though an in-flight local or cloud request may still finish.')],
       [t('الوضع دون خادم','Without the server'),t('قد يخزّن المتصفح ملفات الواجهة فقط لتفعيل الكتابة والعبارات السريعة دون خادم. لا تُخزّن الاستجابات أو المحادثات بهذا الأسلوب. تبقى أي نسخة صدّرتها في ملف منفصل.','A browser may cache interface files for typed chat and quick phrases without the server. This cache excludes API data and conversations. Exported files remain separate.')],
-      [t('محو البيانات','Clear session'),t('نحتفظ بالرسائل في ذاكرة الصفحة فقط. قد يحتفظ جهازك بنسخة مما تنسخه إلى الحافظة.','Chat stays in page memory. Your clipboard may retain text you copy.')]
+      [t('محو البيانات','Clear session'),t('تبقى الرسائل في ذاكرة الصفحة. يبقى في الخادم سجلّ التكلفة والأعداد فقط. قد يحتفظ الجهاز بنسخة مما تنسخه إلى الحافظة.','Chat stays in page memory. The server retains usage counts and cost estimates. Your clipboard may retain copied text.')]
     ],
     access:[
       [t('حجم النص','Text size'),t('تُطبَّق الإعدادات خلال الجلسة الحالية فقط.','Settings apply to the current session.')],
       [t('التباين والحركة','Contrast and motion'),t('استخدم زر المظهر أعلى الصفحة لتبديل الوضع الليلي. نحترم إعداد تقليل الحركة في جهازك.','Use the theme button at the top to switch to dark mode. Reduced motion follows your system setting.')],
-      [t('لوحة المفاتيح والنطق','Keyboard and speech'),t('استخدم Tab للتنقّل. في محرّر النص اضغط Ctrl أو ⌘ مع Enter لتبسيط العبارة. يستخدم النطق صوتًا عربيًا محليًا إن توفر.','Tab moves through controls. In the editor use Ctrl or ⌘ with Enter to simplify text. Playback requires a local Arabic voice.')]
+      [t('لوحة المفاتيح والنطق','Keyboard and speech'),t('استخدم Tab للتنقّل. في محرّر النص اضغط Ctrl أو ⌘ مع Enter لتبسيط العبارة. يستخدم النطق صوتًا عربيًا محليًا إن توفر، أو نطقًا سحابيًا بموافقة لكل رسالة.','Tab moves through controls. In the editor use Ctrl or ⌘ with Enter to simplify text. Playback uses a local Arabic voice if installed, or a cloud voice with per-message consent.')]
     ],
     signs:[
       [t('القاموس والتعليم','Dictionary and learning'),t('مركز تعليم الإشارات والتقييم بالكاميرا متوقفان حتى تتوفر مواد مرخّصة ومراجعة. أدوات جمع بيانات البحث منفصلة عن هذه الواجهة.','Sign lessons and camera evaluation await reviewed, licensed materials. Research data collection is separate from this interface.')],
@@ -629,7 +705,7 @@ function info() {
     ],
     research:[
       [t('التواصل حق للجميع','Communication is a right for everyone'),t('صدى مشروع بحثي عراقي لإتاحة التواصل بين الصم وضعاف السمع والأشخاص غير الناطقين وعائلاتهم. هذه نسخة مبكرة للاختبار.','SADA is an Iraqi accessibility research project for Deaf, hard-of-hearing and nonspeaking people and their families. This is an early test release.')],
-      [t('مسار الصوت','Speech pipeline'),t('نحوّل الصوت إلى نص محليًا، ثم نطبّق قواعد لغوية على عبارات عراقية محددة. في التسجيل الطويل قد يظهر نص أولي يتغير بعد انتهاء الكلام.','Local transcription feeds a rule engine covering selected Iraqi expressions. Drafts in longer recordings can change after you stop.')],
+      [t('مسار الصوت','Speech pipeline'),t('نحوّل الصوت إلى نص محليًا أو بمزود وافقت عليه، ثم نطبّق قواعد صدى على عبارات عراقية محددة. في التسجيل الطويل قد يظهر نص أولي يتغير بعد انتهاء الكلام.','Local or approved cloud transcription feeds SADA’s rules for selected Iraqi expressions. Drafts in longer recordings can change after you stop.')],
       [t('حدود التجربة','Limitations'),t('مطابقة عبارة للقاموس لا تثبت صحة التفريغ أو المعنى. تأكّد من الأسماء والنفي والأرقام، وصحّح النص قبل تأكيد الرسالة.','A rule match cannot guarantee transcription or meaning. Check names, negation and numbers and edit the text before confirming.')]
     ]
   }
@@ -674,6 +750,7 @@ function info() {
     $('infoBox').insertAdjacentHTML('beforeend',`<button class="secondary" id="wipe">${icon('trash')}${t('مسح النص والمحادثة','Clear draft and chat')}</button>`)
     click('wipe',()=>{
       wipeSession()
+      clearCloudSession()
       timing=null
       resetDraft()
       notify(t('تم مسح الجلسة','Session cleared'))

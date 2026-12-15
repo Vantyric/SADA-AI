@@ -69,7 +69,10 @@ def run(url):
         page.goto(url)
         ui = page.locator
         expect(ui("#examples button").first).to_be_visible()
-        page.wait_for_function("!!navigator.serviceWorker.controller", timeout=12000)
+        deadline = time.monotonic() + 12
+        while not page.evaluate("() => !!navigator.serviceWorker.controller"):
+            assert time.monotonic() < deadline, "Service worker did not claim the page"
+            page.wait_for_timeout(100)
         passed("service worker controls the page")
         if AXE.is_file():
             page.evaluate(AXE.read_text() + "\n;void 0;")

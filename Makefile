@@ -47,3 +47,17 @@ report:
 
 release:
 	$(PY) -m scripts.release
+
+.PHONY: hybrid-e2e secret-scan model-status hybrid-price-plan
+hybrid-e2e:
+	$(PY) -m scripts.browser_hybrid
+
+secret-scan:
+	git check-ignore -q .env
+	$(PY) -m scripts.check_secrets
+
+model-status:
+	$(PY) -m scripts.model_access
+
+hybrid-price-plan:
+	$(PY) -m benchmarks.hybrid --example

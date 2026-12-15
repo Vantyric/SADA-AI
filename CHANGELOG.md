@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.0
+
+- Added optional OpenAI and Gemini adapters with a local-first router, per-call consent, a spend ledger and paired evaluation tools.
+- Retained the Iraqi dialect and meaning guard, offline Whisper and the separate sign lab.
+- Added model status, consent-scoped audio playback, and simulated browser and provider tests.
+
 ## v0.2.0 · 2026-12-15
 
 - Local Small Metal profile, paired synthetic ASR comparison and consent-gated evaluation runner.

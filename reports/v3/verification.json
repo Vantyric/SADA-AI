@@ -1,0 +1,143 @@
+{
+  "version": "0.3.0",
+  "date": "2026-12-15",
+  "test_count": 188,
+  "new_hybrid_tests": 27,
+  "coverage_scope": [
+    "ai.hybrid",
+    "services"
+  ],
+  "line_coverage_percent": 91,
+  "audited_packages": 53,
+  "known_dependency_advisories": 0,
+  "outbound_denied_local_inference": true,
+  "offline_pwa": true,
+  "browser_mock_consent": true,
+  "live_provider_requests": 0,
+  "test_api_cost_usd": 0,
+  "local_data": "same 36 generated eSpeak NG clips",
+  "local": {
+    "legacy": {
+      "model": "small",
+      "profile": "legacy",
+      "n": 36,
+      "scores": {
+        "legacy": {
+          "wer": 0.96296,
+          "cer": 0.59394,
+          "words": 81,
+          "word_edits": 78,
+          "characters": 330,
+          "character_edits": 196
+        },
+        "raw": {
+          "wer": 0.96296,
+          "cer": 0.59394,
+          "words": 81,
+          "word_edits": 78,
+          "characters": 330,
+          "character_edits": 196
+        },
+        "normalized": {
+          "wer": 0.96296,
+          "cer": 0.58182,
+          "words": 81,
+          "word_edits": 78,
+          "characters": 330,
+          "character_edits": 192
+        },
+        "sensitivity": {
+          "wer": 0.96296,
+          "cer": 0.57576,
+          "words": 81,
+          "word_edits": 78,
+          "characters": 330,
+          "character_edits": 190
+        }
+      },
+      "rtf": 0.4954,
+      "p50": 610.77,
+      "p95": 779.73,
+      "peak_mib": 969.3,
+      "intent": [
+        0,
+        18
+      ],
+      "negation": [
+        0,
+        3
+      ],
+      "non_speech": {
+        "silence": "",
+        "noise": ""
+      }
+    },
+    "balanced": {
+      "model": "small",
+      "profile": "balanced",
+      "n": 36,
+      "scores": {
+        "legacy": {
+          "wer": 0.87654,
+          "cer": 0.54848,
+          "words": 81,
+          "word_edits": 71,
+          "characters": 330,
+          "character_edits": 181
+        },
+        "raw": {
+          "wer": 0.92593,
+          "cer": 0.59697,
+          "words": 81,
+          "word_edits": 75,
+          "characters": 330,
+          "character_edits": 197
+        },
+        "normalized": {
+          "wer": 0.87654,
+          "cer": 0.53636,
+          "words": 81,
+          "word_edits": 71,
+          "characters": 330,
+          "character_edits": 177
+        },
+        "sensitivity": {
+          "wer": 0.87654,
+          "cer": 0.5303,
+          "words": 81,
+          "word_edits": 71,
+          "characters": 330,
+          "character_edits": 175
+        }
+      },
+      "rtf": 0.1665,
+      "p50": 215.95,
+      "p95": 246.14,
+      "peak_mib": 1611.7,
+      "intent": [
+        0,
+        18
+      ],
+      "negation": [
+        0,
+        3
+      ],
+      "non_speech": {
+        "silence": "",
+        "noise": ""
+      }
+    }
+  },
+  "example_budget": {
+    "clips": 36,
+    "duration_seconds": 180,
+    "requests": 72,
+    "reserve_by_provider_micro_usd": {
+      "openai": 13500,
+      "gemini": 202176
+    },
+    "total_reserve_micro_usd": 215676,
+    "hybrid_extra_provider_requests": 0
+  },
+  "natural_comparison": "awaiting data, confirmed account access and authorization"
+}

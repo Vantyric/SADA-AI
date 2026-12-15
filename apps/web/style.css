@@ -438,3 +438,30 @@ html[dir="ltr"] #metrics tr>:first-child {left:0}
   #metrics th,#metrics td {padding:11px 12px}
   #metrics tr>:first-child {min-width:28vw;max-width:30vw}
 }
+
+#cloudConsent label,
+#engineStats small {
+  display: block;
+  margin-block: .65rem;
+}
+
+#cloudConsent input {
+  margin-inline-end: .55rem;
+}
+
+#engineMode {
+  display: block;
+  margin-block: .6rem;
+}
+
+#cloudAlternatives article {
+  margin-block: .6rem;
+  padding: .65rem;
+  border: 1px solid currentColor;
+  border-radius: .65rem;
+}
+
+#cloudAlternatives p,
+#engineStats p {
+  overflow-wrap: anywhere;
+}
