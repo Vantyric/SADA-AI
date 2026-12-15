@@ -5,10 +5,9 @@ import asyncio
 import hashlib
 import json
 import os
-import re
 import statistics
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
 from time import perf_counter
@@ -19,8 +18,7 @@ from ai.hybrid.budget import Ledger
 from ai.hybrid.config import ROOT, load_settings
 from ai.hybrid.engine import CLOUD, Hybrid, Policy
 from ai.hybrid.providers import Providers, estimate
-from ai.integrity import _FIELDS
-from ai.language import norm
+from ai.quantities import polarity_count, quantities
 from ai.speech import MAX_BYTES, decode
 from benchmarks.iq import normalize, score
 from datasets.validate_manifest import _parse, _read, validate
@@ -99,17 +97,6 @@ def plan(durations, models):
     }
 
 
-def fields(text, name):
-    # Keep signed and punctuated quantities as complete units in addition to number words.
-    text = norm(text)
-    text = "".join(str(int(c)) if c.isdecimal() else c for c in text)
-    terms = _FIELDS[name].findall(text)
-    if name == "number":
-        terms = [x for x in terms if not x.isdecimal()]
-        terms += re.findall(r"[+-]?\d+(?:[.,٫٬:/\-]\d+)*", text)
-    return terms
-
-
 def evaluate(rows, provider):
     pairs = [(r["ref"], r["text"]) for r in rows]
     out = score(pairs, "normalized")
@@ -138,8 +125,10 @@ def evaluate(rows, provider):
         review_required=sum(bool(r.get("review")) for r in rows),
         timing="measured_requests_replayed_in_sequence" if provider == "hybrid" else "measured",
     )
-    for field in ("number", "negation"):
-        checks = [fields(hyp, field) == fields(ref, field) for ref, hyp in pairs if fields(ref, field)]
+    for field, signal in (("number", quantities), ("negation", polarity_count)):
+        partitions = [(signal(ref), signal(hyp)) for ref, hyp in pairs]
+        checks = [gold == parsed for gold, parsed in partitions if gold]
+        out[field + "_introduced"] = sum(not gold and bool(parsed) for gold, parsed in partitions)
         out[field + "_match"] = sum(checks)
         out[field + "_total"] = len(checks)
         out[field + "_preservation"] = sum(checks) / len(checks) if checks else None
@@ -151,7 +140,7 @@ class OfflineReplay(Hybrid):
         super().__init__(settings, providers, self)
         self.observations = observations
 
-    def last(self):
+    def last(self, task=None):
         return {}
 
     async def _call(self, policy, provider, task, attempts, **_kwargs):
@@ -304,6 +293,11 @@ def main():
             or quote["requests"] + used[0] > settings.limits.daily_calls
         ):
             raise ValueError("Configured spending limits are below this plan")
+        # Bind the study session independently to the authorized quote.
+        ledger = Ledger(
+            OUTPUT.parent / "usage.db",
+            replace(settings.limits, chat=min(settings.limits.chat, args.approved_micro_usd)),
+        )
         engine.load()
 
         async def local(audio):

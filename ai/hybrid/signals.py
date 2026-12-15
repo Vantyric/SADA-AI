@@ -4,6 +4,7 @@ import re
 
 from ai.integrity import _FIELDS, _question
 from ai.language import norm
+from ai.quantities import quantities
 
 SENSITIVE = re.compile(r"\b(?:بطاق[ةه]|جواز|هوية|كلمة السر|كلمه السر|تشخيص|جرعة|جرعه|رمز التحقق)\b")
 
@@ -20,9 +21,11 @@ def materially_different(a, b):
 def details(a, b):
     fields = [
         k
-        for k in ("negation", "number", "money", "person", "place", "time")
+        for k in ("negation", "money", "person", "place", "time")
         if _FIELDS[k].findall(norm(a)) != _FIELDS[k].findall(norm(b))
     ]
+    if quantities(a) != quantities(b):
+        fields.append("number")
     if _question(a) != _question(b):
         fields.append("question")
     if materially_different(a, b):

@@ -81,7 +81,7 @@ class Ledger:
                 "session": self._totals(con, "session", session) if session else zero,
             }
 
-    def last(self):
+    def last(self, task=None):
         if not self.path.exists():
             return {}
         with closing(self._connect()) as con:
@@ -89,6 +89,8 @@ class Ledger:
                 provider: {"outcome": outcome, "task": task, "ms": ms}
                 for provider, outcome, task, ms in con.execute(
                     """SELECT provider, outcome, task, ms FROM usage WHERE id IN
-                       (SELECT MAX(id) FROM usage WHERE outcome <> 'pending' GROUP BY provider)"""
+                       (SELECT MAX(id) FROM usage WHERE outcome <> 'pending' AND (? IS NULL OR task = ?)
+                        GROUP BY provider)""",
+                    (task, task),
                 )
             }

@@ -4,6 +4,7 @@ import re
 from difflib import SequenceMatcher
 
 from ai.language import AMOUNT, CURRENCY, DAY, NAME, PLACE, POLARITY, TIME, candidate, norm
+from ai.quantities import quantities
 
 MESSAGES = {
     "negation": "تغيّر النفي أو الإثبات. راجع المقصود.",
@@ -87,7 +88,11 @@ def verify(source: str, proposed: str, context: str = "") -> dict:
             flags.append("negation")
     if known != new:
         for label, pattern in _FIELDS.items():
-            if pattern.findall(known) != pattern.findall(new) and label not in flags:
+            if label == "number":
+                changed = quantities(known) != quantities(new)
+            else:
+                changed = pattern.findall(known) != pattern.findall(new)
+            if changed and label not in flags:
                 flags.append(label)
         flags.append("content")
         if supported:

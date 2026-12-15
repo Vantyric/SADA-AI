@@ -2,6 +2,7 @@
 
 import hashlib
 import time
+from collections import Counter
 
 import numpy as np
 
@@ -122,25 +123,77 @@ def metrics(pairs, classes):
     }
 
 
-def benchmark(con):
+def _study(con):
     data = {s: [] for s in ("train", "dev", "test")}
     counts = {s: set() for s in data}
     fingerprints = {}
     vocabulary = {}
+    conflicts = set()
+    duplicate_split = 0
+    unusable = Counter()
     for s, m, frames in approved_rows(con):
         sequence = features(frames)
-        if sequence is not None:
+        label = m["label"]
+        counts[s].add(m["signer"])
+        if sequence is None:
+            unusable[s] += 1
+        else:
             digest = hashlib.sha256(sequence.tobytes()).digest()
             if fingerprints.setdefault(digest, s) != s:
-                raise ValueError("Duplicate features across dataset splits")
-        if m["label"] != UNKNOWN and vocabulary.setdefault(m["label"], m["meaning"]) != m["meaning"]:
-            raise ValueError("Conflict in reviewed meanings")
-        data[s].append((m["label"], sequence))
-        counts[s].add(m["signer"])
-    result = {
+                duplicate_split += 1
+        if label != UNKNOWN and vocabulary.setdefault(label, m["meaning"]) != m["meaning"]:
+            conflicts.add(label)
+        data[s].append((label, sequence))
+    trained = {k for k, x in data["train"] if x is not None}
+    pending = con.execute(
+        "SELECT COUNT(*) FROM clips WHERE rejected = 0 AND (reviewer IS NULL OR specialist IS NULL)"
+    ).fetchone()[0]
+    gaps = {}
+    for s in ("dev", "test"):
+        observed = {k for k, x in data[s] if x is not None or k == UNKNOWN}
+        gaps[s] = {
+            "missing_known": len(trained - observed),
+            "extra_known": len(observed - trained - {UNKNOWN}),
+            "unknown_examples": sum(k == UNKNOWN for k, _ in data[s]),
+            "unusable_known": sum(k != UNKNOWN and x is None for k, x in data[s]),
+        }
+    ready = (
+        len(trained) >= 2
+        and unusable["train"] == 0
+        and not duplicate_split
+        and not conflicts
+        and all(
+            g["missing_known"] == g["extra_known"] == g["unusable_known"] == 0
+            and g["unknown_examples"] > 0
+            for g in gaps.values()
+        )
+    )
+    return data, {
         "samples": {k: len(v) for k, v in data.items()},
         "signers": {k: len(v) for k, v in counts.items()},
+        "unusable_features": {k: unusable[k] for k in data},
+        "known_train_classes": len(trained),
+        "pending_review": pending,
+        "cross_split_duplicates": duplicate_split,
+        "conflicting_meanings": len(conflicts),
+        "coverage_gaps": gaps,
+        "ready_for_comparison": ready,
     }
+
+
+def preflight(con):
+    """Report study readiness using counts only. Never open a camera or fit a model."""
+    return _study(con)[1]
+
+
+def benchmark(con):
+    data, result = _study(con)
+    if result["cross_split_duplicates"]:
+        raise ValueError("Duplicate features across dataset splits")
+    if result["conflicting_meanings"]:
+        raise ValueError("Conflict in reviewed meanings")
+    if not result["ready_for_comparison"]:
+        raise ValueError("Study is not ready. Inspect signlab preflight.")
     for method in ("centroid", "dtw"):
         bank = Bank(data["train"], method)
         if {k for k, x in data["dev"]} != set(bank.groups) | {UNKNOWN}:

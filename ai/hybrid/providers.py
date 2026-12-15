@@ -13,7 +13,9 @@ from decimal import Decimal
 
 import httpx
 from websockets.asyncio.client import connect
-from websockets.exceptions import WebSocketException
+from websockets.exceptions import InvalidStatus, WebSocketException
+
+from ai.hybrid.errors import ProviderError, classify
 
 OPENAI = "https://api.openai.com/v1"
 GOOGLE = "https://generativelanguage.googleapis.com"
@@ -47,10 +49,6 @@ SCHEMA = {
 }
 _WIRE_LOGGER = logging.Logger("sada.private.websocket")
 _WIRE_LOGGER.disabled = True
-
-
-class ProviderError(Exception):
-    """Only an allowlisted error code, never an upstream body or request."""
 
 
 @dataclass(frozen=True)
@@ -169,14 +167,14 @@ class Providers:
         ):
             async with client.stream(method, url, headers=self.auth(provider), **kwargs) as response:
                 if not response.is_success:
-                    raise ProviderError(
-                        {
-                            401: "credentials",
-                            403: "credentials",
-                            404: "model_unavailable",
-                            408: "timeout",
-                            429: "rate_limited",
-                        }.get(response.status_code, "unavailable")
+                    raw = bytearray()
+                    if 400 <= response.status_code < 500:
+                        async for chunk in response.aiter_bytes(chunk_size=4096):
+                            raw.extend(chunk)
+                            if len(raw) >= 16_384:
+                                break
+                    raise classify(
+                        provider, response.status_code, raw, response.headers.get("Retry-After")
                     )
                 body = bytearray()
                 async for chunk in response.aiter_bytes():
@@ -331,7 +329,23 @@ class Providers:
             async for raw in ws:
                 event = json.loads(raw)
                 if event["type"] == "error":
-                    raise ProviderError("unavailable")
+                    error = event.get("error", {})
+                    error_code = error.get("code")
+                    status = (
+                        429
+                        if error_code
+                        in (
+                            "insufficient_quota",
+                            "credit_balance_exhausted",
+                            "rate_limit_exceeded",
+                            "project_spend_limit_exceeded",
+                            "organization_spend_limit_exceeded",
+                            "organization_usage_limit_exceeded",
+                            "api_key_spend_limit_exceeded",
+                        )
+                        else 400
+                    )
+                    raise classify("openai", status, raw.encode() if isinstance(raw, str) else raw)
                 if event["type"] == "response.output_audio.delta":
                     pcm.extend(base64.b64decode(event["delta"], validate=True))
                     if len(pcm) > MAX_AUDIO_OUT:
@@ -365,6 +379,10 @@ class Providers:
             return await self._gemini(task, model, text, context, audio)
         except (httpx.TimeoutException, TimeoutError):
             raise ProviderError("timeout") from None
+        except InvalidStatus as exc:
+            raise classify(
+                "openai", exc.response.status_code, b"", exc.response.headers.get("Retry-After")
+            ) from None
         except (httpx.TransportError, WebSocketException, OSError):
             raise ProviderError("unavailable") from None
         except (KeyError, ValueError, TypeError, AttributeError, EOFError, wave.Error, RecursionError):

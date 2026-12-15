@@ -192,3 +192,25 @@ def test_conflicting_gloss_rejected(con):
         review(con, clip, "specialist", token(32), True)
     with pytest.raises(ValueError, match="Conflict"):
         benchmark(con)
+
+
+def test_preflight_data_readiness_is_aggregate(con):
+    from signlab.temporal import preflight
+
+    empty = preflight(con)
+    assert empty["samples"] == {"train": 0, "dev": 0, "test": 0}
+    assert not empty["ready_for_comparison"]
+    pending = save(con, metadata(), frames())
+    result = preflight(con)
+    assert result["pending_review"] == 1 and pending not in json.dumps(result)
+    assert metadata()["signer"] not in json.dumps(result)
+    review(con, pending, "deaf", token(41), True)
+    review(con, pending, "specialist", token(42), True)
+    result = preflight(con)
+    assert result["known_train_classes"] == result["coverage_gaps"]["dev"]["missing_known"] == 1
+    cross_split = save(con, metadata(8), frames())
+    review(con, cross_split, "deaf", token(41), True)
+    review(con, cross_split, "specialist", token(42), True)
+    assert preflight(con)["cross_split_duplicates"] == 1
+    with pytest.raises(ValueError, match="Duplicate features"):
+        benchmark(con)

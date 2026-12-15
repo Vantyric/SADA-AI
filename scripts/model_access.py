@@ -3,6 +3,7 @@
 import argparse
 import asyncio
 import json
+from time import time
 
 import httpx
 
@@ -23,7 +24,25 @@ async def metadata(providers, provider, model):
         return "metadata_unavailable"
 
 
-async def main(check):
+async def openai_cost_access(clients):
+    if not clients.settings.keys.get("openai"):
+        return "key_missing"
+    end = int(time())
+    try:
+        data = await clients._request(
+            "openai",
+            f"{OPENAI}/organization/costs",
+            method="GET",
+            params={"start_time": end - 86400, "end_time": end, "limit": 1},
+        )
+        return "readable" if isinstance(data.get("data"), list) else "unexpected_metadata"
+    except ProviderError as exc:
+        return str(exc)
+    except (httpx.HTTPError, TimeoutError, OSError, ValueError):
+        return "metadata_unavailable"
+
+
+async def main(check, costs=False):
     settings = load_settings()
     clients = Providers(settings)
     report = {}
@@ -35,11 +54,14 @@ async def main(check):
                 await metadata(clients, provider, model) if configured and check else "not_checked"
             )
         report[provider] = {"key_configured": configured, "models": models}
-    print(
-        json.dumps(
-            {"settings_issue": settings.issue, "inference_requests": 0, "providers": report}, indent=2
-        )
-    )
+    account = {"settings_issue": settings.issue, "inference_requests": 0, "providers": report}
+    if costs:
+        account["account_limits"] = {
+            "openai_admin_cost_access": await openai_cost_access(clients),
+            "gemini_billing": "oauth_project_permission_required",
+            "remaining_quotas": "not_disclosed_by_model_metadata",
+        }
+    print(json.dumps(account, indent=2))
 
 
 if __name__ == "__main__":
@@ -47,4 +69,12 @@ if __name__ == "__main__":
     parser.add_argument(
         "--check-account", action="store_true", help="Send authentication and model IDs only"
     )
-    asyncio.run(main(parser.parse_args().check_account))
+    parser.add_argument(
+        "--check-cost-access",
+        action="store_true",
+        help="Check OpenAI read-only cost endpoint access without logging amounts",
+    )
+    args = parser.parse_args()
+    if args.check_cost_access and not args.check_account:
+        parser.error("--check-cost-access requires --check-account")
+    asyncio.run(main(args.check_account, args.check_cost_access))

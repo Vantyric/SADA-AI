@@ -4,11 +4,12 @@ import asyncio
 import re
 import sqlite3
 from dataclasses import asdict, dataclass
-from time import perf_counter
+from time import monotonic, perf_counter
 
 from ai.dialect import analyze
 from ai.hybrid.budget import BudgetDenied
-from ai.hybrid.providers import ProviderError, estimate
+from ai.hybrid.errors import ProviderError
+from ai.hybrid.providers import estimate
 from ai.hybrid.signals import SENSITIVE, ambiguous, details
 from ai.integrity import MESSAGES, verify
 
@@ -89,6 +90,7 @@ class Hybrid:
         self.settings = settings
         self.providers = providers
         self.ledger = ledger
+        self._pause_until = {}
 
     def _gemini_allowed(self, policy, provider):
         return provider != "gemini" or policy.gemini_nonpersonal or self.settings.gemini_paid_project
@@ -122,7 +124,7 @@ class Hybrid:
         if len(ready) < 2:
             return ready
         try:
-            last = await asyncio.to_thread(self.ledger.last)
+            last = await asyncio.to_thread(self.ledger.last, task)
         except (sqlite3.Error, OSError):
             last = {}
 
@@ -133,6 +135,7 @@ class Hybrid:
             asr_fit = task == "asr" and provider != "openai"
             price = self._reserve_cost(provider, task, text, context, seconds)
             return (
+                self._pause_until.get(provider, 0) > monotonic(),
                 status.get("outcome") not in (None, "ok"),
                 asr_fit,
                 price // 100,
@@ -152,6 +155,9 @@ class Hybrid:
             or not self.settings.keys.get(provider)
             or not self._gemini_allowed(policy, provider)
         ):
+            return None
+        if self._pause_until.get(provider, 0) > monotonic():
+            attempts.append({"provider": provider, "status": "cooldown"})
             return None
         reserved = self._reserve_cost(provider, task, text, context, seconds)
         if any(key and (key in text or key in context) for key in self.settings.keys.values()):
@@ -185,6 +191,10 @@ class Hybrid:
                 outcome = "ok"
         except ProviderError as exc:
             outcome = str(exc)
+            if outcome == "rate_limited":
+                self._pause_until[provider] = monotonic() + (exc.retry_after or 15)
+            elif outcome == "unavailable" and exc.retry_after:
+                self._pause_until[provider] = monotonic() + exc.retry_after
         finally:
             ms = round((perf_counter() - start) * 1000)
             try:

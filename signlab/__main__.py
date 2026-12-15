@@ -7,7 +7,7 @@ from contextlib import closing
 from pathlib import Path
 
 from .store import review, split, vault, withdraw
-from .temporal import benchmark
+from .temporal import benchmark, preflight
 from .vision import capture, preview
 
 
@@ -20,6 +20,7 @@ def main():
     actions.add_parser("smoke")
     actions.add_parser("list")
     actions.add_parser("benchmark")
+    actions.add_parser("preflight")
     record = actions.add_parser("capture")
     record.add_argument("metadata", type=Path)
     record.add_argument("--allow-video", action="store_true")
@@ -73,6 +74,8 @@ def main():
         elif args.operation == "withdraw":
             if input("Permanently remove this signer's clips and reviews? Type DELETE: ") == "DELETE":
                 print("Removed:", withdraw(con, args.signer))
+        elif args.operation == "preflight":
+            print(json.dumps(preflight(con), indent=2, allow_nan=False))
         elif args.operation == "benchmark":
             print(json.dumps(benchmark(con), indent=2, allow_nan=False))
 

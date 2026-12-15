@@ -49,6 +49,7 @@ SLOTS = {
     "place": PLACE,
     "article": ARTICLE,
     "day": DAY,
+    "weekday": r"(?:سبت|احد|اثنين|ثلاثاء|اربعاء|خميس|جمعة)",
     "time": TIME,
     "date": _SLOTS["date"],
     "amount": AMOUNT,
@@ -116,6 +117,18 @@ EXTRA = [
     ("visit.day", r"{day} تعال يمي(?: الساعة {time})?", "تعال إليّ {day}{at}."),
     ("visit.no.day", r"{day} ما ?ا?[گكق]در اجي(?: الساعة {time})?", "لا أستطيع الحضور {day}{at}."),
     ("visit.dont", r"لا تجي {day}(?: الساعة {time})?", "لا تأتِ {day}{at}."),
+    ("visit.late", r"(?:اني )?راح اتاخر (?:عن )?الموعد(?: {day})?", "سأتأخر عن الموعد{when}."),
+    ("visit.miss", r"(?:اني )?ما راح الح[كگق] الموعد(?: {day})?", "لن أتمكن من اللحاق بالموعد{when}."),
+    (
+        "appointment.change",
+        r"(?:تاجل موعدي|اجلوا موعدي) (?:ل|الى ){day}(?: الساعة {time})?",
+        "تأجل موعدي إلى {day}{at}.",
+    ),
+    (
+        "appointment.change",
+        r"(?:تاجل موعدي|اجلوا موعدي) لل{weekday}(?: الساعة {time})?",
+        "تأجل موعدي إلى {day}{at}.",
+    ),
     ("send.format", r"دز ?لي ملف {format}", "أرسل لي ملف {format}."),
     ("send.link", r"دز ?لي (?:الرابط|ال ?link|لنك|اللينك)", "أرسل لي الرابط."),
     ("send.person", r"دز ?لي (?:رقم|نمرة) {name}", "أرسل لي رقم {name}."),
@@ -259,6 +272,8 @@ def candidate(text, context="", *, retrieval=True):
         slots = dict(values)
         if "otherday" in slots:
             slots["day"] = slots["otherday"]
+        if "weekday" in slots:
+            slots["day"] = "ال" + slots["weekday"]
         if "day" in slots:
             slots["day"] = DAYS.get(norm(slots["day"]), slots["day"])
         slots["at"] = " الساعة " + slots["time"] if "time" in slots else ""
