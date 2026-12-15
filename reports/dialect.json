@@ -1,0 +1,271 @@
+{
+  "dataset": "SADA-IQ synthetic text regression v0.1",
+  "rows": 134,
+  "sha256": "21206c9d52eaa01493658df7387641daf19fa2b9fd34454afe08630403a157b1",
+  "retrieval_seed_size": 62,
+  "systems": {
+    "lexical": {
+      "exact": 38,
+      "answerable": 114,
+      "exact_rate": 0.3333,
+      "emitted": 134,
+      "exact_per_emission": 0.2836,
+      "changed_numbers": 0,
+      "decision_matrix": {
+        "tp": 114,
+        "fp": 20,
+        "tn": 0,
+        "fn": 0
+      },
+      "emit_precision": 0.8507,
+      "emit_recall": 1.0,
+      "decision_macro_f1": 0.4597,
+      "abstention_recall": 0.0
+    },
+    "trigram_1nn": {
+      "exact": 43,
+      "answerable": 114,
+      "exact_rate": 0.3772,
+      "emitted": 100,
+      "exact_per_emission": 0.43,
+      "changed_numbers": 19,
+      "decision_matrix": {
+        "tp": 83,
+        "fp": 17,
+        "tn": 3,
+        "fn": 31
+      },
+      "emit_precision": 0.83,
+      "emit_recall": 0.7281,
+      "decision_macro_f1": 0.4434,
+      "abstention_recall": 0.15
+    },
+    "contextual": {
+      "exact": 94,
+      "answerable": 114,
+      "exact_rate": 0.8246,
+      "emitted": 94,
+      "exact_per_emission": 1.0,
+      "changed_numbers": 0,
+      "decision_matrix": {
+        "tp": 94,
+        "fp": 0,
+        "tn": 20,
+        "fn": 20
+      },
+      "emit_precision": 1.0,
+      "emit_recall": 0.8246,
+      "decision_macro_f1": 0.7853,
+      "abstention_recall": 1.0
+    }
+  },
+  "groups": {
+    "abstain": {
+      "exact": 0,
+      "answerable": 0,
+      "exact_rate": null,
+      "emitted": 0,
+      "exact_per_emission": null,
+      "changed_numbers": 0,
+      "decision_matrix": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 20,
+        "fn": 0
+      },
+      "emit_precision": null,
+      "emit_recall": null,
+      "decision_macro_f1": null,
+      "abstention_recall": 1.0
+    },
+    "context": {
+      "exact": 10,
+      "answerable": 12,
+      "exact_rate": 0.8333,
+      "emitted": 10,
+      "exact_per_emission": 1.0,
+      "changed_numbers": 0,
+      "decision_matrix": {
+        "tp": 10,
+        "fp": 0,
+        "tn": 0,
+        "fn": 2
+      },
+      "emit_precision": 1.0,
+      "emit_recall": 0.8333,
+      "decision_macro_f1": null,
+      "abstention_recall": null
+    },
+    "daily": {
+      "exact": 9,
+      "answerable": 12,
+      "exact_rate": 0.75,
+      "emitted": 9,
+      "exact_per_emission": 1.0,
+      "changed_numbers": 0,
+      "decision_matrix": {
+        "tp": 9,
+        "fp": 0,
+        "tn": 0,
+        "fn": 3
+      },
+      "emit_precision": 1.0,
+      "emit_recall": 0.75,
+      "decision_macro_f1": null,
+      "abstention_recall": null
+    },
+    "entity": {
+      "exact": 12,
+      "answerable": 16,
+      "exact_rate": 0.75,
+      "emitted": 12,
+      "exact_per_emission": 1.0,
+      "changed_numbers": 0,
+      "decision_matrix": {
+        "tp": 12,
+        "fp": 0,
+        "tn": 0,
+        "fn": 4
+      },
+      "emit_precision": 1.0,
+      "emit_recall": 0.75,
+      "decision_macro_f1": null,
+      "abstention_recall": null
+    },
+    "mixed": {
+      "exact": 7,
+      "answerable": 8,
+      "exact_rate": 0.875,
+      "emitted": 7,
+      "exact_per_emission": 1.0,
+      "changed_numbers": 0,
+      "decision_matrix": {
+        "tp": 7,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1
+      },
+      "emit_precision": 1.0,
+      "emit_recall": 0.875,
+      "decision_macro_f1": null,
+      "abstention_recall": null
+    },
+    "money": {
+      "exact": 5,
+      "answerable": 6,
+      "exact_rate": 0.8333,
+      "emitted": 5,
+      "exact_per_emission": 1.0,
+      "changed_numbers": 0,
+      "decision_matrix": {
+        "tp": 5,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1
+      },
+      "emit_precision": 1.0,
+      "emit_recall": 0.8333,
+      "decision_macro_f1": null,
+      "abstention_recall": null
+    },
+    "negation": {
+      "exact": 16,
+      "answerable": 18,
+      "exact_rate": 0.8889,
+      "emitted": 16,
+      "exact_per_emission": 1.0,
+      "changed_numbers": 0,
+      "decision_matrix": {
+        "tp": 16,
+        "fp": 0,
+        "tn": 0,
+        "fn": 2
+      },
+      "emit_precision": 1.0,
+      "emit_recall": 0.8889,
+      "decision_macro_f1": null,
+      "abstention_recall": null
+    },
+    "question": {
+      "exact": 12,
+      "answerable": 14,
+      "exact_rate": 0.8571,
+      "emitted": 12,
+      "exact_per_emission": 1.0,
+      "changed_numbers": 0,
+      "decision_matrix": {
+        "tp": 12,
+        "fp": 0,
+        "tn": 0,
+        "fn": 2
+      },
+      "emit_precision": 1.0,
+      "emit_recall": 0.8571,
+      "decision_macro_f1": null,
+      "abstention_recall": null
+    },
+    "social": {
+      "exact": 9,
+      "answerable": 12,
+      "exact_rate": 0.75,
+      "emitted": 9,
+      "exact_per_emission": 1.0,
+      "changed_numbers": 0,
+      "decision_matrix": {
+        "tp": 9,
+        "fp": 0,
+        "tn": 0,
+        "fn": 3
+      },
+      "emit_precision": 1.0,
+      "emit_recall": 0.75,
+      "decision_macro_f1": null,
+      "abstention_recall": null
+    },
+    "time": {
+      "exact": 14,
+      "answerable": 16,
+      "exact_rate": 0.875,
+      "emitted": 14,
+      "exact_per_emission": 1.0,
+      "changed_numbers": 0,
+      "decision_matrix": {
+        "tp": 14,
+        "fp": 0,
+        "tn": 0,
+        "fn": 2
+      },
+      "emit_precision": 1.0,
+      "emit_recall": 0.875,
+      "decision_macro_f1": null,
+      "abstention_recall": null
+    }
+  },
+  "misses": [
+    "شلونك حبيبي؟",
+    "تسلم إيدك",
+    "صباح الخير عيني",
+    "حسابي بالبنك مغلق",
+    "دير بالك على الكتب",
+    "ما أريد قهوة",
+    "مو باچر موعدي",
+    "موعدي بعد نص ساعة",
+    "تعال يمي عقب باچر",
+    "منو دگ الباب؟",
+    "شنو اسمك؟",
+    "اريد اروح للجامعة",
+    "أريد أروح للرمادي",
+    "وين صفاء؟",
+    "وين أم علي؟",
+    "عندي ألف دينار",
+    "دزلي الـ link",
+    "أريد أتعلم",
+    "احچي بصوت أعلى",
+    "أحچي وياي"
+  ],
+  "contextual_latency_ms": {
+    "calls": 1340,
+    "p50": 0.0173,
+    "p95": 0.0253
+  }
+}
