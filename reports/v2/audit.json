@@ -1,0 +1,78 @@
+{
+  "baseline": "a769b66",
+  "rerun": "2026-12-15",
+  "tests_passed": 83,
+  "all_speech_hashes_and_predictions_equal": true,
+  "small": {
+    "n": 36,
+    "word_errors": 78,
+    "ref_words": 81,
+    "wer": 0.963,
+    "char_errors": 196,
+    "ref_chars": 330,
+    "cer": 0.5939,
+    "p50_ms": 607.36,
+    "p95_ms": 671.67,
+    "empty": 5,
+    "exact": 2,
+    "supported_intent_hits": 0,
+    "supported_total": 18
+  },
+  "language": {
+    "lexical": {
+      "exact": 38,
+      "answerable": 114,
+      "exact_rate": 0.3333,
+      "emitted": 134,
+      "exact_per_emission": 0.2836,
+      "changed_numbers": 0,
+      "decision_matrix": {
+        "tp": 114,
+        "fp": 20,
+        "tn": 0,
+        "fn": 0
+      },
+      "emit_precision": 0.8507,
+      "emit_recall": 1.0,
+      "decision_macro_f1": 0.4597,
+      "abstention_recall": 0.0
+    },
+    "trigram_1nn": {
+      "exact": 43,
+      "answerable": 114,
+      "exact_rate": 0.3772,
+      "emitted": 100,
+      "exact_per_emission": 0.43,
+      "changed_numbers": 19,
+      "decision_matrix": {
+        "tp": 83,
+        "fp": 17,
+        "tn": 3,
+        "fn": 31
+      },
+      "emit_precision": 0.83,
+      "emit_recall": 0.7281,
+      "decision_macro_f1": 0.4434,
+      "abstention_recall": 0.15
+    },
+    "contextual": {
+      "exact": 94,
+      "answerable": 114,
+      "exact_rate": 0.8246,
+      "emitted": 94,
+      "exact_per_emission": 1.0,
+      "changed_numbers": 0,
+      "decision_matrix": {
+        "tp": 94,
+        "fp": 0,
+        "tn": 20,
+        "fn": 20
+      },
+      "emit_precision": 1.0,
+      "emit_recall": 0.8246,
+      "decision_macro_f1": 0.7853,
+      "abstention_recall": 1.0
+    }
+  },
+  "frozen_sha256": "aceefced6c3da1855d4549f6fccf96716b6195f4a0891d19c0c349d834e1a929"
+}
