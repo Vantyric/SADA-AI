@@ -11,7 +11,7 @@ from pathlib import Path
 from time import monotonic, perf_counter
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from starlette.concurrency import run_in_threadpool
@@ -19,11 +19,16 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from ai import awareness
 from ai.dialect import analyze, examples
+from ai.hybrid.budget import Ledger
+from ai.hybrid.config import load_settings
+from ai.hybrid.engine import Hybrid, Policy
+from ai.hybrid.providers import Providers
 from ai.integrity import verify
 from ai.review import eligible, glossary, suggest
 from ai.speech import MAX_BYTES, AudioError, Engine, decode
+from benchmarks.hybrid import read_comparison
 
-app = FastAPI(title="SADA AI", version="0.2.0", docs_url=None, redoc_url=None)
+app = FastAPI(title="SADA AI", version="0.3.0", docs_url=None, redoc_url=None)
 
 
 def build_engine():
@@ -49,7 +54,19 @@ def available(now):
 
 
 slot = threading.Lock()
-WEB = Path(__file__).resolve().parents[1] / "apps" / "web"
+ROOT = Path(__file__).resolve().parents[1]
+WEB = ROOT / "apps" / "web"
+settings = load_settings()
+hybrid = Hybrid(
+    settings, Providers(settings), Ledger(ROOT / "private" / "hybrid" / "usage.db", settings.limits)
+)
+
+
+def policy(request):
+    try:
+        return Policy.from_headers(request.headers)
+    except ValueError:
+        raise HTTPException(422, "إعداد المحرك غير صالح.") from None
 
 
 class Phrase(BaseModel):
@@ -79,7 +96,7 @@ async def local_only(req: Request, call_next):
             "Referrer-Policy": "no-referrer",
             "X-Content-Type-Options": "nosniff",
             "Permissions-Policy": "camera=(), microphone=(self), geolocation=()",
-            "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+            "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
         }
     )
     return res
@@ -111,7 +128,7 @@ async def health():
     return {
         "ready": engine.ready and not engine.failed,
         "sound": awareness.ready(),
-        "version": "0.2.0",
+        "version": app.version,
         "device": engine.device,
         "loaded": engine.model is not None,
         "profile": engine.profile,
@@ -143,11 +160,37 @@ async def translate(request: Request):
         phrase = Phrase.model_validate_json(await bounded(request, "application/json", 4096))
     except ValidationError:
         raise HTTPException(422, "أدخل عبارة من ١ إلى ٤٠٠ محرف.") from None
-    return analyze(phrase.text, phrase.context)
+    return await hybrid.text(phrase.text, phrase.context, policy(request))
 
 
 class Review(Phrase):
     proposed: str = Field(min_length=1, max_length=400)
+
+
+@app.get("/api/v3/engines")
+async def engines(request: Request):
+    return {
+        **await hybrid.status(policy(request).session),
+        "local_ready": engine.ready and not engine.failed,
+        "comparison": await run_in_threadpool(read_comparison),
+    }
+
+
+class Spoken(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    text: str = Field(min_length=1, max_length=140)
+
+
+@app.post("/api/v3/tts")
+async def tts(request: Request):
+    try:
+        spoken = Spoken.model_validate_json(await bounded(request, "application/json", 2048))
+    except ValidationError:
+        raise HTTPException(422, "أدخل نصاً لا يتجاوز ١٤٠ محرفاً للنطق السحابي.") from None
+    audio, route = await hybrid.tts(spoken.text, policy(request))
+    if audio is None:
+        return JSONResponse({"status": route}, status_code=503)
+    return Response(audio, media_type="audio/wav", headers={"X-Sada-Provider": route})
 
 
 @app.post("/api/v2/verify")
@@ -250,21 +293,32 @@ async def speech(request: Request):
     """PCM16 mono 16 kHz, 0.25–30 seconds. Review the ASR text before reuse."""
     start = perf_counter()
     try:
-        samples = decode(await bounded(request, "audio/wav", MAX_BYTES))
+        audio = await bounded(request, "audio/wav", MAX_BYTES)
+        samples = decode(audio)
     except AudioError as err:
         raise HTTPException(422, str(err)) from None
-    text, ms, suggestion = await run_in_threadpool(
-        infer, samples, request.headers.get("X-Sada-Review") == "1"
-    )
-    if not text or len(text) > 400 or re.search(r"(.)\1{9,}", text):
+    choices = policy(request)
+    local_failure = None
+
+    async def local():
+        nonlocal local_failure
+        try:
+            text, ms, suggestion = await run_in_threadpool(
+                infer, samples, request.headers.get("X-Sada-Review") == "1"
+            )
+            if not text or len(text) > 400 or re.search(r"(.)\1{9,}", text):
+                return None
+            return {**analyze(text), "asr_ms": ms, "suggestion": suggestion, "needs_confirmation": True}
+        except HTTPException as exc:
+            local_failure = exc
+            return None
+
+    result = await hybrid.speech(audio, len(samples) / 16_000, choices, local)
+    if result is None:
+        if local_failure is not None:
+            raise local_failure
         raise HTTPException(422, "لم نحصل على عبارة واضحة. حاول مرة ثانية أو اكتب النص.")
-    return {
-        **analyze(text),
-        "asr_ms": ms,
-        "suggestion": suggestion,
-        "total_ms": round(1000 * (perf_counter() - start), 2),
-        "needs_confirmation": True,
-    }
+    return {**result, "total_ms": round(1000 * (perf_counter() - start), 2), "needs_confirmation": True}
 
 
 @app.get("/api/sample.wav", response_class=FileResponse)

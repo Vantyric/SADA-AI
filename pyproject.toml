@@ -1,9 +1,18 @@
 [project]
 name = "sada-ai"
-version = "0.2.0"
+version = "0.3.0"
 description = "Local Iraqi Arabic speech and meaning workbench"
 requires-python = ">=3.12,<3.13"
-dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "faster-whisper>=1.1,<2", "numpy>=2,<3", "huggingface-hub>=0.30,<2"]
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "faster-whisper>=1.1,<2",
+    "numpy>=2,<3",
+    "huggingface-hub>=0.30,<2",
+    "httpx>=0.28,<1",
+    "websockets>=16,<17",
+    "python-dotenv>=1,<2",
+]
 [dependency-groups]
 comparison = [
     "pywhispercpp>=1.5.1",

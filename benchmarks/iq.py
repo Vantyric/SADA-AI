@@ -6,6 +6,7 @@ import re
 import resource
 import sys
 import time
+import tomllib
 import unicodedata as ud
 from pathlib import Path
 
@@ -109,7 +110,7 @@ def run(mode):
     return dict(
         model=name,
         profile=mode,
-        version="0.2.0",
+        version=tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"],
         data="synthetic eSpeak NG, paired development",
         seed=SEED,
         date=time.strftime("%Y-%m-%d"),
