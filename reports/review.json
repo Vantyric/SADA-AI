@@ -1,0 +1,27 @@
+{
+  "paired": 36,
+  "proposals": 3,
+  "cases": [
+    {
+      "ref": "شكو ماكو",
+      "first": "شاكو ماكوووو",
+      "proposal": "شكو ماكو",
+      "condition": "clean",
+      "same_rule": true
+    },
+    {
+      "ref": "شكو ماكو",
+      "first": "شاك الماك",
+      "proposal": "شكو ماكو",
+      "condition": "white10dB",
+      "same_rule": true
+    },
+    {
+      "ref": "دير بالك",
+      "first": "ايبالكا",
+      "proposal": "دير بالك",
+      "condition": "clean",
+      "same_rule": true
+    }
+  ]
+}

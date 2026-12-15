@@ -150,7 +150,7 @@ def run():
         result["systems"][name] = _metrics(triples)
         if name == "contextual":
             result["groups"] = {
-                group: _metrics([t for r, t in zip(rows, triples) if r["group"] == group])
+                group: _metrics([t for r, t in zip(rows, triples, strict=True) if r["group"] == group])
                 for group in sorted({row["group"] for row in rows})
             }
             result["misses"] = [s for s, r, p in triples if normalized(r) != normalized(p)]

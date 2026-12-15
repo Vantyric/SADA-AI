@@ -1,0 +1,377 @@
+{
+  "engine": "cpp",
+  "precision": "q5_1",
+  "seed": 24122026,
+  "platform": "Darwin arm64",
+  "python": "3.12.16",
+  "speech": "eSpeak NG ar synthetic only",
+  "load_ms": 188.6,
+  "first_ms": 371.73,
+  "separate_warmup": {
+    "ref": "شْكُو مَاكُو",
+    "hyp": "شكوماكو",
+    "analysis": {
+      "original": "شكوماكو",
+      "simplified": "هل هناك أخبار جديدة؟",
+      "status": "matched",
+      "warnings": [],
+      "rule": "greeting.news",
+      "entities": {},
+      "negated": false,
+      "question": true
+    }
+  },
+  "peak_process_mib": 449.23,
+  "overall": {
+    "n": 36,
+    "word_errors": 81,
+    "ref_words": 81,
+    "wer": 1.0,
+    "char_errors": 616,
+    "ref_chars": 330,
+    "cer": 1.8667,
+    "p50_ms": 364.56,
+    "p95_ms": 519.25,
+    "empty": 0,
+    "exact": 2,
+    "supported_intent_hits": 0,
+    "supported_total": 18
+  },
+  "conditions": {
+    "clean": {
+      "n": 12,
+      "word_errors": 25,
+      "ref_words": 27,
+      "wer": 0.9259,
+      "char_errors": 269,
+      "ref_chars": 110,
+      "cer": 2.4455,
+      "p50_ms": 367.31,
+      "p95_ms": 619.73,
+      "empty": 0,
+      "exact": 1,
+      "supported_intent_hits": 0,
+      "supported_total": 6
+    },
+    "white10dB": {
+      "n": 12,
+      "word_errors": 31,
+      "ref_words": 27,
+      "wer": 1.1481,
+      "char_errors": 294,
+      "ref_chars": 110,
+      "cer": 2.6727,
+      "p50_ms": 364.22,
+      "p95_ms": 623.94,
+      "empty": 0,
+      "exact": 0,
+      "supported_intent_hits": 0,
+      "supported_total": 6
+    },
+    "fast": {
+      "n": 12,
+      "word_errors": 25,
+      "ref_words": 27,
+      "wer": 0.9259,
+      "char_errors": 53,
+      "ref_chars": 110,
+      "cer": 0.4818,
+      "p50_ms": 361.82,
+      "p95_ms": 367.63,
+      "empty": 0,
+      "exact": 1,
+      "supported_intent_hits": 0,
+      "supported_total": 6
+    }
+  },
+  "rows": [
+    {
+      "condition": "clean",
+      "ref": "شلونك عيني",
+      "hyp": "شلوكا ريلي",
+      "ms": 367.38,
+      "sha256": "e540bb3d112b6a118f29246d3f844cdeb56723e3053c4a0bb903cc907e9351c8",
+      "same_rule": false
+    },
+    {
+      "condition": "white10dB",
+      "ref": "شلونك عيني",
+      "hyp": "شلوكة دايلي",
+      "ms": 368.8,
+      "sha256": "fc1f99a01940b801cdcdd82fec166963462052060395971687800876a5f9af96",
+      "same_rule": false
+    },
+    {
+      "condition": "fast",
+      "ref": "شلونك عيني",
+      "hyp": "شوكا ريالي",
+      "ms": 367.48,
+      "sha256": "666ef975eef2c758d6849e9dc39a5fa4e36663365a90382cd97b037ce8a2fc5a",
+      "same_rule": false
+    },
+    {
+      "condition": "clean",
+      "ref": "شكو ماكو",
+      "hyp": "شاكوا ماكوا",
+      "ms": 368.75,
+      "sha256": "dc77aa672a86285aa222b6ab7ac075f375874cd059de750b83dcf11d1930d2b0",
+      "same_rule": false
+    },
+    {
+      "condition": "white10dB",
+      "ref": "شكو ماكو",
+      "hyp": "شاك ماك",
+      "ms": 364.18,
+      "sha256": "7700e5db6f58e79b557f5273a16a888ab66bfe5e38d7a985236a4b1562db90a2",
+      "same_rule": false
+    },
+    {
+      "condition": "fast",
+      "ref": "شكو ماكو",
+      "hyp": "شاكوا ماكوا",
+      "ms": 367.15,
+      "sha256": "de1cbb0aaa79334f40bf711176b4ccdcea2b62b50d6de17e89fe0d689928421d",
+      "same_rule": false
+    },
+    {
+      "condition": "clean",
+      "ref": "باچر تعال يمي",
+      "hyp": "باقشار تارالي مي",
+      "ms": 375.73,
+      "sha256": "89d443124e1db4fded737c01a93786a63aa4a2807a637191045789c8102a44b1",
+      "same_rule": false
+    },
+    {
+      "condition": "white10dB",
+      "ref": "باچر تعال يمي",
+      "hyp": "باقشاقاقاقاقاقاقي",
+      "ms": 388.38,
+      "sha256": "9b0ba1d11c701c611fd4b5467edff14a16eac8a0d267c1ef592d5b5cb6406c0f",
+      "same_rule": false
+    },
+    {
+      "condition": "fast",
+      "ref": "باچر تعال يمي",
+      "hyp": "بحارة لأمي",
+      "ms": 367.43,
+      "sha256": "49a1a0d0f5bd566ab6cebb105ed7780f3b8e8c79c8fdf1d5f07a814d2e8c2938",
+      "same_rule": false
+    },
+    {
+      "condition": "clean",
+      "ref": "شكد حساب هاي",
+      "hyp": "شكت هي سابحايا",
+      "ms": 373.28,
+      "sha256": "26bdad305fff4792724f0aa1ce757035627c33749e2bd1d2ad114c49be9c426c",
+      "same_rule": false
+    },
+    {
+      "condition": "white10dB",
+      "ref": "شكد حساب هاي",
+      "hyp": "شوطي سامحايا",
+      "ms": 369.43,
+      "sha256": "a97434a983a7c2962f6b5e0a57dc1a5df2dcab4a4884119d6e6c8a1294a296bb",
+      "same_rule": false
+    },
+    {
+      "condition": "fast",
+      "ref": "شكد حساب هاي",
+      "hyp": "شكت في سامحي",
+      "ms": 367.39,
+      "sha256": "a53b9fd2de2665c489613b33e351071e8fc70ccd3a418455cdbe675437fced00",
+      "same_rule": false
+    },
+    {
+      "condition": "clean",
+      "ref": "دير بالك",
+      "hyp": "أعطيك بلقا",
+      "ms": 371.54,
+      "sha256": "7d7cea06be4c701e80e9e1b170251d20afce6afc0f446f494ccd309eb30557e9",
+      "same_rule": false
+    },
+    {
+      "condition": "white10dB",
+      "ref": "دير بالك",
+      "hyp": "تايت بااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااا",
+      "ms": 911.85,
+      "sha256": "8059278fc059fb7fde7244dcb35e20421b61038c691abc5a6b0e584c1d71a937",
+      "same_rule": false
+    },
+    {
+      "condition": "fast",
+      "ref": "دير بالك",
+      "hyp": "باي باوكا",
+      "ms": 367.82,
+      "sha256": "49939fd5c7d0f22685093bba5ba4c49ca2bfa7ff5a44e2ecfad8828dfd97ad31",
+      "same_rule": false
+    },
+    {
+      "condition": "clean",
+      "ref": "ما أگدر أجي",
+      "hyp": "ماكتكيييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييي",
+      "ms": 917.96,
+      "sha256": "24128c438e018057b5312bcaeed5b2f752b8123f874364cf99135b49ed35e38d",
+      "same_rule": false
+    },
+    {
+      "condition": "white10dB",
+      "ref": "ما أگدر أجي",
+      "hyp": "ماك",
+      "ms": 355.56,
+      "sha256": "f5fad7fa350c1d7864b96a609234f43cc1a055bac6b23541f7bc899f72d83e32",
+      "same_rule": false
+    },
+    {
+      "condition": "fast",
+      "ref": "ما أگدر أجي",
+      "hyp": "ماتكي",
+      "ms": 359.21,
+      "sha256": "8e1b08c3929de61537a94a030a8d3fa51dd4a15da9fe40c7db2c038147e873ac",
+      "same_rule": false
+    },
+    {
+      "condition": "clean",
+      "ref": "السلام عليكم",
+      "hyp": "السلام عليكم",
+      "ms": 359.84,
+      "sha256": "c40dd08b801e28483c4312c7cd49cab75c30fdb7db901007aef03e8b869fcb5b",
+      "same_rule": null
+    },
+    {
+      "condition": "white10dB",
+      "ref": "السلام عليكم",
+      "hyp": "أسلام",
+      "ms": 359.82,
+      "sha256": "d58dfa18c389fd42c6792543a4c1f530c8d3ca96abcacc16fbf58f4604c414d2",
+      "same_rule": null
+    },
+    {
+      "condition": "fast",
+      "ref": "السلام عليكم",
+      "hyp": "السلام عليكم",
+      "ms": 361.36,
+      "sha256": "ab6792ffb28d06cc27799779a765e605025a84b9a31cda310ebef02d99789b2f",
+      "same_rule": null
+    },
+    {
+      "condition": "clean",
+      "ref": "شكرا جزيلا",
+      "hyp": "تراجبي لأ",
+      "ms": 367.24,
+      "sha256": "5687f740203b07377e07f39a47b33033b4990117eb10e9f7f88468e7cbf6ed2c",
+      "same_rule": null
+    },
+    {
+      "condition": "white10dB",
+      "ref": "شكرا جزيلا",
+      "hyp": "لا دي لا",
+      "ms": 362.23,
+      "sha256": "ddab81d7335db62a91e471fad0e1da7f1623baf966e38f6a8cb136ac8d8b8299",
+      "same_rule": null
+    },
+    {
+      "condition": "fast",
+      "ref": "شكرا جزيلا",
+      "hyp": "كرا جيلا",
+      "ms": 361.72,
+      "sha256": "9bab70bc3d45d041292716a3bff53a6487c28959d95fb587473ca008104799d8",
+      "same_rule": null
+    },
+    {
+      "condition": "clean",
+      "ref": "صباح الخير",
+      "hyp": "سمح",
+      "ms": 356.59,
+      "sha256": "f1b4280840769cace1130fda5ae280d55de5df1d62b4d6e40be157793d0035a0",
+      "same_rule": null
+    },
+    {
+      "condition": "white10dB",
+      "ref": "صباح الخير",
+      "hyp": "أمى",
+      "ms": 364.25,
+      "sha256": "b9cfcf5758d68444d75d8b0146f3ba5648baa0b5dac5adc2fff5832304ad74bb",
+      "same_rule": null
+    },
+    {
+      "condition": "fast",
+      "ref": "صباح الخير",
+      "hyp": "سباحة",
+      "ms": 361.15,
+      "sha256": "59313737dba8fd2568d73d645688f9ec62f67baf843a40d5dc38364e87f5a4a4",
+      "same_rule": null
+    },
+    {
+      "condition": "clean",
+      "ref": "أريد ماء",
+      "hyp": "بي با",
+      "ms": 358.26,
+      "sha256": "7cad39db143f4b3f39f07c05bd4d1843d2c4b5d6eba338d0f51f65e8f192d2fd",
+      "same_rule": null
+    },
+    {
+      "condition": "white10dB",
+      "ref": "أريد ماء",
+      "hyp": "بي ما",
+      "ms": 359.43,
+      "sha256": "c2cce34dd2c9f5256dcafdd9e7dc6add80377df6f74e2f48cde269f99b28e90a",
+      "same_rule": null
+    },
+    {
+      "condition": "fast",
+      "ref": "أريد ماء",
+      "hyp": "بيضماء",
+      "ms": 361.26,
+      "sha256": "23892ddd82ae3fcbbf58dc2f8457d3b0ad5ec56bf1cc6c1550989829eab2c542",
+      "same_rule": null
+    },
+    {
+      "condition": "clean",
+      "ref": "الساعة خمسة",
+      "hyp": "أسارع",
+      "ms": 357.64,
+      "sha256": "5bda002e6bea672f1ee95010979a40f810e7fb9bf74dcf16c9f258b5090026fc",
+      "same_rule": null
+    },
+    {
+      "condition": "white10dB",
+      "ref": "الساعة خمسة",
+      "hyp": "أسأل",
+      "ms": 355.46,
+      "sha256": "5ae75f5f2376b69f070a47c77ed7f3fabb920658df25cb470d22c3bb08964ea6",
+      "same_rule": null
+    },
+    {
+      "condition": "fast",
+      "ref": "الساعة خمسة",
+      "hyp": "أسارة",
+      "ms": 356.02,
+      "sha256": "4b5bc88c573b77f174b434a3e39d4e8681356303957c63a708d64f698b87aad0",
+      "same_rule": null
+    },
+    {
+      "condition": "clean",
+      "ref": "أين المستشفى",
+      "hyp": "أعا مستشفا",
+      "ms": 364.86,
+      "sha256": "8598e4cc55e7788cd14a7372f9b5a53cabe2969f051786cf2f05690bfb087f75",
+      "same_rule": null
+    },
+    {
+      "condition": "white10dB",
+      "ref": "أين المستشفى",
+      "hyp": "اه اه اه موسطش اه",
+      "ms": 374.31,
+      "sha256": "34f679e70a1c4bfea301815498fa4a30b9305fc3b79c38f3d39d80ea8854d1b7",
+      "same_rule": null
+    },
+    {
+      "condition": "fast",
+      "ref": "أين المستشفى",
+      "hyp": "أنا مستشفا",
+      "ms": 361.92,
+      "sha256": "cbb1a2fce386522d0f8f29d0689a95e35678ec8aaf550de7c13296c41e0784bc",
+      "same_rule": null
+    }
+  ]
+}

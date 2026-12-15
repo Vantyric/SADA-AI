@@ -1,0 +1,104 @@
+{
+  "variant": "exploratory synthetic diacritics, includes demo phrase",
+  "overall": {
+    "n": 12,
+    "word_errors": 25,
+    "ref_words": 27,
+    "wer": 0.9259,
+    "char_errors": 47,
+    "ref_chars": 110,
+    "cer": 0.4273,
+    "p50_ms": 657.01,
+    "p95_ms": 725.58,
+    "empty": 0,
+    "exact": 1,
+    "supported_intent_hits": 1,
+    "supported_total": 6
+  },
+  "rows": [
+    {
+      "ref": "شلونك عيني",
+      "reading": "شْلُونَكْ عَيْنِي",
+      "hyp": "شلوك رايني",
+      "ms": 648.34,
+      "same_rule": false
+    },
+    {
+      "ref": "شكو ماكو",
+      "reading": "شْكُو مَاكُو",
+      "hyp": "شكوماكو",
+      "ms": 640.86,
+      "same_rule": true
+    },
+    {
+      "ref": "باچر تعال يمي",
+      "reading": "بَاچِرْ تَعَالْ يَمِّي",
+      "hyp": "باقشا يرسو كونتا را يامي",
+      "ms": 779.9,
+      "same_rule": false
+    },
+    {
+      "ref": "شكد حساب هاي",
+      "reading": "شْكَدْ حِسَابْ هَايْ",
+      "hyp": "شكاً هيساب هاي",
+      "ms": 676.12,
+      "same_rule": false
+    },
+    {
+      "ref": "دير بالك",
+      "reading": "دِيرْ بَالَكْ",
+      "hyp": "دي بلاك",
+      "ms": 628.98,
+      "same_rule": false
+    },
+    {
+      "ref": "ما أگدر أجي",
+      "reading": "مَا أَگْدَرْ أَجِي",
+      "hyp": "ماااااراكي",
+      "ms": 681.14,
+      "same_rule": false
+    },
+    {
+      "ref": "السلام عليكم",
+      "reading": "السَّلَامُ عَلَيْكُمْ",
+      "hyp": "السلام عليكم",
+      "ms": 611.2,
+      "same_rule": null
+    },
+    {
+      "ref": "شكرا جزيلا",
+      "reading": "شُكْرًا جَزِيلًا",
+      "hyp": "شكراً دا بيلاً",
+      "ms": 678.57,
+      "same_rule": null
+    },
+    {
+      "ref": "صباح الخير",
+      "reading": "صَبَاحُ الْخَيْرِ",
+      "hyp": "صباح مالخايري",
+      "ms": 663.49,
+      "same_rule": null
+    },
+    {
+      "ref": "أريد ماء",
+      "reading": "أُرِيدُ مَاءً",
+      "hyp": "قبي أمان",
+      "ms": 612.33,
+      "same_rule": null
+    },
+    {
+      "ref": "الساعة خمسة",
+      "reading": "السَّاعَةُ خَمْسَة",
+      "hyp": "أسارة أمسات",
+      "ms": 667.05,
+      "same_rule": null
+    },
+    {
+      "ref": "أين المستشفى",
+      "reading": "أَيْنَ الْمُسْتَشْفَى",
+      "hyp": "ايها مستشفى",
+      "ms": 650.53,
+      "same_rule": null
+    }
+  ]
+}

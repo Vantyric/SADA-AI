@@ -105,7 +105,7 @@ def examples() -> list[dict[str, str]]:
         "format": "PDF",
         "service": "Zoom",
     }
-    for rule, forms, output in _RULES:
+    for _rule, forms, output in _RULES:
         source = forms[0].format(**defaults)
         if output.endswith("؟"):
             source += "؟"
