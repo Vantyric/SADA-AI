@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "date": "2026-12-15",
+  "pytest_passed": 161,
+  "line_coverage_percent": 75,
+  "coverage_scope": ["ai", "services", "signlab"],
+  "outbound_denied_macos": true,
+  "offline_fixture_asr_mps": true,
+  "browser_offline_pwa": true,
+  "axe_scans": 13,
+  "browser_layout_cases": 24,
+  "uv_audit_packages": 51,
+  "uv_audit_known_advisories": 0,
+  "ar": "نجح 161 اختباراً برمجياً. تغطية السطور 75% ضمن ai وservices وsignlab. مرّ التفريغ الاصطناعي بعد حظر الاتصالات الصادرة. راجع نتائج axe الآلية وإعادة تحميل الواجهة دون خادم في browser.json.",
+  "en": "161 tests passed. Line coverage was 75% across ai, services and signlab. Synthetic speech inference passed with outbound connections denied. See browser.json for automatic axe checks and offline shell reload."
+}

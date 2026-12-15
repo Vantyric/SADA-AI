@@ -1,17 +1,46 @@
-# عرض محلي أولي • أربع دقائق
+# صدى v0.2.0 | Competition Edition
 
-**قبل العرض**. نفّذ make setup ثم make doctor test قبل مغادرة مكان الاتصال. أعد تشغيل make demo بعد فصل الشبكة في مكان تسمح فيه الصلاحيات، وجرّب العينتين. لا تعد الجمهور بميزة لم يتم التحقق منها.
+## Live demo
 
-- **0:00–0:35**. «إذا وصلت عبارة ما أگدر أجي من دون ما، يتغيّر قرار الطرف الآخر». اشرح أن الهدف مشاركة النص والمعنى ومراجعة ما سيسمعه الطرف الآخر.
-- **0:35–1:15**. استخدم «جرّب صوتًا اصطناعيًا»، واذكر أنها عينة منتقاة. أشر إلى التفريغ والمعنى وزمن الخادم في «عن المشروع».
-- **1:15–2:05**. جرّب عينة المراجعة الثانية. قد ترى «شاكو ماكوووو» واقتراح «شكو ماكو». اشرح خطر تخمين الأرقام. عند وجود الاقتراح انقله إلى المحرر ثم اختر تبسيط النص. إن اختلف التفريغ اترك الاختلاف ظاهراً وصححه صراحة.
-- **2:05–3:00**. اكتب «ما أگدر أجي». أكد بعد ظهور النفي، ثم اكتب جواب الشخص الثاني وجرّب تكبير الخط ومسح المحادثة. لا تُشغّل صوت شخص من الحضور دون إذنه.
-- **3:00–4:00**. اعرض جدول [المقارنة](../reports/SUMMARY.md). اشرح محدودية مجموعة التطوير، ضعف الصوت الاصطناعي وحاجة الإشارة إلى شراكة محلية. اختم بسؤال البحث عن أثر المراجعة على الخطأ النهائي وزمن المحادثة.
+| التوقيت | العرض |
+|---|---|
+| 0:00–0:35 | قدّم مشكلة سقوط النفي. افتح الصدى المحلي وبيّن أن التشغيل يجري على الجهاز. |
+| 0:35–1:25 | اضغط «جرّب صوتاً اصطناعياً». بيّن أن الملف مولّد وأن التفريغ يجري حياً. اعرض «شكو ماكو» وتفسيرها. |
+| 1:25–2:15 | اكتب «ما أگدر أجي باچر». أظهر معنى عدم الحضور، ثم شغّل طلب التحقق أدناه لعرض رفض معنى أزيل منه النفي. |
+| 2:15–3:05 | راجع العبارة، أكّدها وأرسلها، ودع الطرف الثاني يكتب رداً. اقلب الشاشة واعرض النص. جرّب النطق بصوت عربي محلي بعد التأكيد إن توفر. |
+| 3:05–4:00 | اعرض لوحة النتائج. تحدث عن المقاطع الاصطناعية الـ36 وفشل حفظ النفي الصوتي، ثم اعرض وضع الإشارات قيد البحث. |
 
-## Abstract
+Prepare using `make doctor` and `make demo`. Label the synthetic fixture as a generated file decoded live. A physical microphone test may be added only with the speaker's consent. If capture fails, use the in-app generated sample or upload `private/demo.wav`. If the ASR process fails, demonstrate typed input and show the backup slide containing the previous measured run. State which output you are replaying. Display the written reply when a local Arabic voice is unavailable. The full deck is optional for the live path.
 
-SADA AI explores local communication support for Iraqi Arabic speakers and Deaf, hard-of-hearing and nonspeaking participants. The prototype pairs an editable transcript with bounded phrase-level paraphrases. A glossary-assisted second pass can offer a correction for human review. On a development set, rules matched 94 of 114 written references and abstained on 20 additional ambiguous cases. The default speech configuration showed 96.3% word error on 36 synthetic clips. These measurements cannot establish natural speech accuracy, accessibility outcomes or sign-language performance. No Iraqi sign recognition or translation has been validated.
+اختبار التحقق الحي من الطرفية، والخادم المحلي يعمل.
 
-## الملخص العربي
+```sh
+curl -fsS http://127.0.0.1:8765/api/v2/verify \
+  -H 'Content-Type: application/json' -H 'X-Sada: 1' \
+  --data '{"text":"ما أگدر أجي باچر","proposed":"أستطيع الحضور غداً."}'
+```
 
-يختبر صدى أثر عرض الأصل والمعنى مع اقتراح تصحيح يختاره المستخدم في محادثة عراقية محلية. طابقت القواعد 94 من 114 مرجعاً كتابياً وامتنعت في 20 حالة ملتبسة إضافية. بلغ خطأ الكلمات في نموذج الصوت الافتراضي 96.3% على 36 مقطعاً اصطناعياً. يلزم تقييم مستقل للكلام الطبيعي والأثر على التواصل. تنتظر الإشارات العراقية موافقات ومراجعة لغوية.
+The result includes `safe: false` and a `negation` flag.
+
+## Video storyboard
+
+فيديو تعريفي مدته ٩٠ ثانية.
+
+| الزمن | اللقطة والنص |
+|---|---|
+| 0–15 | عنوان صدى وتعليق مكتوب «سقوط كلمة صغيرة قد يقلب المعنى». Show high-contrast captions. |
+| 15–40 | عرض جنباً إلى جنب للتفريغ والمقترح، مع شريط واضح «عينة صوت اصطناعية، معالجة محلية حية». |
+| 40–60 | اعرض تصحيح النفي والمحادثة واتجاهي الكتابة. Label any synthetic voice and use a textual fallback. |
+| 60–75 | اعرض تغير WER على المواد الاصطناعية وقيود العبارات الأطول. State that natural and sign accuracy remain unmeasured. |
+| 75–90 | شعار «التواصل حق للجميع»، والملخص ومكان الوصول لدليل التشغيل المخوّل. |
+
+## Jury questions
+
+| سؤال | الإجابة |
+|---|---|
+| لماذا لا يكفي انخفاض WER؟ | الـ36 مقطعاً اصطناعياً يشتركون في مصدر وقوالب. بقي قصد الصوت 0/18. نحتاج متحدثين جدد ومراجع مدققة. |
+| كيف نعرف أن الحارس يقلل الخطر؟ | حجب 22 تحريفاً مقصوداً، وامتنع عن أربع صيغ صحيحة أيضاً. المستخدم يصحح التفريغ بنفسه إذا فقد النفي قبل أن يصل إلى الحارس. |
+| هل الإشارات جاهزة؟ | اختبرنا المختبر على معالم وصور اصطناعية. تتوقف المرحلة الميدانية على اعتماد شركاء صم عراقيين ومواد مأذونة. |
+| Can this work offline? | The installed model inferred against an outbound connection deny rule. The cached browser shell supported written chat without the server. Initial installation needs package and model downloads. |
+| Why add sound detection? | It tests a possible future accessibility route. YAMNet missed or misclassified all 30 positive proxies. Keep it outside reliable alerts. |
+| What comes next? | Freeze a speaker-disjoint test, report regional uncertainty and critical errors, and evaluate assisted communication with the people who will use it. |

@@ -29,3 +29,21 @@ flowchart TD
 - في `ai/speech.py` محوّلان لمنصتين. يستخدم المسار الافتراضي VAD المضمّن في faster-whisper. للمقارنة يستخدم whisper.cpp فحص الطاقة الأولي فقط. يُمنع تمرير اسم مستودع إلى المشغّل. التنزيل مهمة منفصلة.
 - تعالج `ai/dialect.py` عبارة واحدة مع مواضع أسماء وأوقات محدودة. تفحص `ai/review.py` اقتراحاً مستقلاً من تمرير آخر لنفس النموذج. لا يجري دمج إشارة أو تذكّر أدوار سابقة في التحليل. المناقشة العلمية للإطار في [بروتوكول التحقق](research/VALIDATION.md).
 - يملك العميل المسودة والرسائل والإعدادات حتى حذفها أو إعادة تحميل الصفحة. لا حاجة لقاعدة بيانات أو حساب. طلبات HTTP مستقلة عن واجهة الويب ويمكن لاحقاً استدعاء المحركات من عميل محمول بتكييف حدود الثقة والصلاحيات. لا تفتح المنفذ على الشبكة.
+
+## تحديث v0.2.0 | Component and data flow
+
+```mermaid
+flowchart TD
+    A["Browser text or synthetic microphone"] --> B["Localhost API: bounded WAV or JSON"]
+    B --> C["Local Whisper Small on Metal or CPU"]
+    B --> D["Iraqi rules and concept retrieval"]
+    C --> D
+    D --> E["Meaning integrity check"]
+    E --> F["Side-by-side review and explicit confirmation"]
+    F --> G["In-memory shared-device chat"]
+    G --> H["Optional local voice and confirmed text export"]
+    I["Synthetic experiment reports"] --> J["Research dashboard"]
+    K["Separate consent-gated sign lab"] --> L["Private vault outside Git"]
+```
+
+YAMNet runs separately on short PCM segments only during an explicitly enabled sound session. The service worker caches the application shell. The browser chat remains usable if loopback fails. Offline classification still requires its local backend. [Operational guide](documentation/GUIDE.md)

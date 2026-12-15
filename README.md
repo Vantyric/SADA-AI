@@ -1,40 +1,41 @@
 <div align="center">
-
 <img src="apps/web/mark.svg" width="68" alt="صدى">
 
-# صدى • SADA AI
+# صدى | SADA AI
 
 **التواصل حق للجميع**
 
-Context-Aware Bidirectional Iraqi Arabic and Sign Language Communication System
-
+Competition Edition • v0.2.0
 </div>
 
-نسخة التأسيس 0.1 على جهاز واحد. تحدّث باللهجة العراقية أو اكتب رسالة، ثم راجع التفريغ والمعنى قبل إرسالهما إلى محادثة محلية لشخصين. الاسم العلمي يصف الهدف البعيد. **لا تتوفر ترجمة الإشارة أو الكاميرا في هذه النسخة** ولا ينبغي الاعتماد على التفريغ في القرارات المهمة.
+صدى نموذج بحثي لمحادثة شخصين على جهاز واحد باللغة العربية العراقية. اكتب أو سجّل مقطعاً قصيراً، راجع التفريغ والمعنى، ثم أرسل الرسالة إلى شاشة المحادثة. يمكن للطرف الآخر الرد كتابةً، وقراءة الرد صوتياً عند توفر صوت عربي محلي. تضم النسخة قوالب لستة مواقف وإعدادات للعرض ولوحة نتائج تستند إلى تجارب محفوظة.
 
-## التشغيل السريع على Apple Silicon
+## التشغيل | Run locally
 
-من Terminal مع Git وMake وcurl و[uv](https://docs.astral.sh/uv/getting-started/installation/) وPython 3.12 وصلاحية قراءة المستودع الخاص. يحتاج الإعداد الأول إلى الإنترنت، ويجلب نموذج Small بوزن نحو 484 ميغابايت إضافة للاعتماديات.
+يلزم Git وMake وcurl وuv وPython 3.12. يحتاج التنزيل الأول إلى الإنترنت وحساب مخوّل لقراءة المستودع الخاص. وزن Small نحو 484 MB. اختُبر مسار العرض على Apple Silicon.
 
 ```sh
 gh repo clone Vantyric/SADA-AI
 cd SADA-AI
+git switch --detach v0.2.0
 make setup
 make doctor test
 make demo
 ```
 
-افتح [صدى على جهازك](http://127.0.0.1:8765/). اضغط **جرّب صوتًا اصطناعيًا**. يرسل المتصفح WAV محليًا إلى النموذج فعليًا. في «عن المشروع» توجد تجربة أصعب توضّح اقتراح التصحيح. الزر «تأكيد وإرسال للمحادثة» يعرض العبارة على الجهاز نفسه. أوقف الخادم باستخدام Control+C. في التشغيل التالي يكفي `make demo`. لا يوجد موقع عام.
+افتح [واجهة صدى المحلية](http://127.0.0.1:8765/)، وجرّب المقطع الاصطناعي أو اكتب «ما أگدر أجي باچر». أوقف الخادم بـ Control+C. استخدم `SADA_DEVICE=cpu make demo` لاختيار CPU صراحةً. تشغيل `make sound-setup` اختياري ولاختبار الأصوات في المختبر.
 
-## أدلة الإصدار
+After setup, inference uses local weights. The browser can reopen a previously cached shell and offer written chat if the server is unavailable. Arabic playback depends on an installed local voice. The optional sign lab implements a consent and temporal-model workflow. Public sign recognition, translation and the sign-learning content are pending Iraqi Deaf community review and consent-cleared data.
 
-- [الجاهزية وحدود القبول](PROJECT-STATUS.md) و[التقرير التنفيذي](FINAL-REPORT.md)
-- [دليل المستخدم والمطوّر](documentation/GUIDE.md) و[الهندسة](ARCHITECTURE.md) و[القرارات](DECISIONS.md)
-- [مقارنة النماذج](reports/SUMMARY.md) و[المنهجية ومواطن الإخفاق](MODEL-CARD.md) و[تجربة النص](reports/dialect.md)
-- [بطاقة البيانات](DATASET-CARD.md) و[المراجعة البحثية](research/README.md) و[حقوق المصادر](research/DATA-SOURCES.md)
-- [الخصوصية](PRIVACY.md) و[الحماية](SECURITY.md) و[الاعتماديات](documentation/DEPENDENCIES.md)
-- [عرض التأسيس](competition/DEMO.md) و[حالة الموعد](research/COMPETITION.md) و[المراحل التالية](ROADMAP.md)
+## أدلة الإصدار | Release evidence
 
-## قراءة النتائج
+| وثيقة | محتواها |
+|---|---|
+| [التقرير النهائي](FINAL-REPORT.md) و[تقرير القياس](BENCHMARK-REPORT.md) | نتائج قابلة للتدقيق وحدودها |
+| [ورقة البحث](RESEARCH-REPORT.md) و[حزمة المسابقة](competition/README.md) | المنهجية والعرض والملصق والدليل |
+| [حالة الجاهزية](COMPETITION-READINESS.md) و[مصفوفة المتطلبات](REQUIREMENTS.md) | القبول والعوائق |
+| [المعمارية](ARCHITECTURE.md) و[دليل التشغيل](documentation/GUIDE.md) | تدفق البيانات، الاستعادة، والتطوير |
+| [البيانات](DATASET-CARD.md) و[النماذج](MODEL-CARD.md) | النطاق والحقوق ودقة القياس |
+| [الخصوصية](PRIVACY.md) و[الحماية](SECURITY.md) و[الإتاحة](documentation/ACCESSIBILITY.md) | ضوابط الإصدار وحدود التحقق |
 
-طابق المحرك النصي 94 من 114 صياغة مرجعية اصطناعية. اختُبرت 20 حالة أخرى تستلزم الامتناع. في الصوت الاصطناعي بلغ خطأ الكلمات للنموذج الافتراضي 96.30% على 36 مقطعًا. هذه نتيجة ضعيفة. نجاح عينة العرض المنتقاة لا يتنبأ بأداء لهجات العراق. لا توجد بيانات بشرية في هذه القياسات أو نماذج دُرّبت للمشروع.
+في 36 مقطعاً اصطناعياً انخفض WER من 96.30% إلى 87.65% وبقي التفريغ ضعيفاً. في 25 عبارة نصية اصطناعية إضافية طابق المحرك 17 من 17 جواباً متوقعاً وامتنع في الحالات الثماني المخصصة للامتناع. دقة الكلام العراقي الطبيعي والإشارات وجاهزية الاستخدام اليومي غير مثبتة. مصنّف الأصوات قيد البحث وتعذّر عليه تصنيف 30 محاكاة موجبة في اختبار التطوير.

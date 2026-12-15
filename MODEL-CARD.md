@@ -20,3 +20,18 @@
 ارتفع WER بالتوجيه إلى 112.35% رغم تطابق القاعدة في 9 من 18 محاولة مدعومة. من أمثلة الاختلاق ظهور «٩٠٠» عند «شكرا جزيلا». يُمنع الاعتماد التلقائي على القراءة الثانية. في الواجهة يُعرض اقتراح اختياري فقط للعبارات القصيرة غير المطابقة، إذا لم يُرصد نفي أو رقم أو أحرف لاتينية، ولم يحوِ البديل مواضع متغيرة، وطابق قاعدة كاملة وبلغ تشابه المحارف 0.62 باستخدام SequenceMatcher. هذه عتبة استكشافية اختيرت بعد الاطلاع على النتائج، وليست ثقة احتمالية. لا يكشف الحارس كل الأسماء أو الأرقام المكتوبة بالكلمات.
 
 عند [إعادة المقارنة](reports/review.json) على الأزواج ذات البصمات نفسها مرّت ثلاثة اقتراحات من 36 تخص عبارتين. وافقت الثلاثة قاعدة المرجع. لا نعدّها تصحيحات مستخدمين، ولا يعني غياب الاقتراح أن التفريغ صحيح. سجّل اختبار منفرد للمسار المزدوج نحو 1.70 ثانية شاملاً تحميل النموذج في عملية جديدة. يلزم قياس إضافي على بيانات مستقلة لتقدير كلفة المرور الثاني ومخاطر الاقتراح الخاطئ. راجع [خطة التحقق](research/VALIDATION.md).
+
+## v0.2.0
+
+المسار الافتراضي على Apple Silicon هو Whisper Small FP32 مع CTranslate2 Metal التجريبي وموجّه عربي عام. يعيد مسار CPU INT8 العمل عند فشل Metal في وقت التشغيل، ويمكن اختياره يدوياً. مقارنة Turbo INT8 تستهلك زمن استجابة أكبر من Small في هذا الجهاز. لم نضبط أوزان Whisper لهذا المشروع. يحتفظ بيان النماذج بالتجزئات والمراجعات، وينزل الباحث الوزن منفصلاً. [البيان](models/manifest.json) · [النتائج](BENCHMARK-REPORT.md)
+
+| Runtime | Source and rights | Scope |
+|---|---|---|
+| Whisper Small / base via faster-whisper | [Systran](https://huggingface.co/Systran/faster-whisper-small), MIT | Small runs by default, base is historical |
+| Small Q5_1 via whisper.cpp | [ggerganov models](https://huggingface.co/ggerganov/whisper.cpp), MIT | Historical comparison |
+| Large v3 Turbo INT8 | [Conversion](https://huggingface.co/mukowaty/faster-whisper-int8), MIT | CPU comparison |
+| YAMNet | [Google AudioSet](https://github.com/tensorflow/models/tree/master/research/audioset/yamnet) / [ONNX conversion](https://huggingface.co/mydubber-org/yamnet-onnx), Apache-2.0 | Household-sound experiment, high missed-event rate on synthetic positive proxies |
+| MediaPipe models plus DTW / centroid | [Sign references and rights](signlab/SOURCES.md) | Separate geometry and workflow tests, no validated Iraqi classes |
+| Concept TF-IDF and curated rules | Local project source | Hand-authored concepts and deterministic integrity checks |
+
+Metal runtime results do not certify ASR accuracy on Iraqi speakers. Neither a preprocessing ablation nor a different decoder should be chosen using the sealed natural test. Compare candidates on validation, freeze profile, normalization and slices, then run the test.

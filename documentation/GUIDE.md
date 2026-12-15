@@ -35,3 +35,21 @@ curl -sS http://127.0.0.1:8765/api/transcribe -H 'X-Sada: 1' -H 'X-Sada-Review: 
 ```
 
 GET /api/health يعيد جاهزية الملفات واسم النموذج. GET /api/examples يُرجع أمثلة القواعد. GET /api/sample.wav مع review=true اختيارياً يجلب ملفاً اصطناعياً ثابت المسار. يستقبل التحليل JSON حتى 4096 بايت و400 محرف. التفريغ يستقبل WAV أحادي PCM16 عند 16000 هرتز حتى 964096 بايت. الحقول الأصلية هي original وsimplified وstatus وwarnings وrule وentities وquestion وnegated. تضاف للصوت أزمنة asr_ms وtotal_ms وعلم needs_confirmation واقتراح suggestion قد يكون فارغاً. لطلب مرور ثانٍ اختياري استخدم X-Sada-Review في الطلب النهائي فقط. يشمل asr_ms زمن المرورين إن نُفذا. حالات الخطأ تشمل المصدر 403 والمهلة 408 والحجم 413 والنوع 415 والإدخال 422 والانشغال 429 وتعطل المحرك 503. يعرض العميل رسالة detail.
+
+## أوامر الإصدار v0.2.0
+
+| Command | Operation |
+|---|---|
+| `make setup` | ينشئ البيئة المقفلة ويحضر النموذج والعينة الاصطناعية |
+| `make doctor` | يفحص الأوزان ويجرب التفريغ المحلي |
+| `make dev` أو `make demo` | يبدأ الخادم محلياً، Control+C للإيقاف |
+| `SADA_DEVICE=cpu make demo` | يتجاوز Metal عند مشاكل التوافق أو الذاكرة |
+| `make e2e` | يبني فحوص متصفح محلية |
+| `make benchmark` و`make compare` | يعيدان كتابة نتائج قابلة للإنتاج في private/benchmark |
+| `make release` | يبني ZIP من المرجع الحالي بعد التحقق من نظافة Git |
+| `make sound-setup` | تنزيل اختياري لأوزان مصنف الصوت |
+| `make offline` | تطبيق عزل الصادر واختبار العينة على macOS |
+
+استرجع نسخة نظيفة باستخدام `gh repo clone Vantyric/SADA-AI` ثم `git switch --detach v0.2.0`. إذا أبلغ التشخيص عن وزن مفقود أو ملف تالف فأعد `make setup`. إذا توقف الخادم كلياً استخدم المحادثة المكتوبة بعد فتح الصفحة من ذاكرة PWA. جرّب `make demo` مجدداً لاستعادة واجهة التحليل. ارفع ملف WAV أحادي PCM16 ‏16 kHz عند تعذر التسجيل. إذا لم يتوفر صوت عربي مثبت، أبقِ الرد على الشاشة.
+
+للمطوّر، يتطلب `POST /api/v2/verify` حقلي text وproposed، ويقبل context اختياريًا. نتائج البحث من `GET /api/v2/results` ومصنف الأصوات من `POST /api/sound`. يظل المختبر الإشاري CLI منفصلاً عن هذه الخدمة. [مختبر الإشارات](../signlab/README.md)

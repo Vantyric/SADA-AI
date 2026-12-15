@@ -1,4 +1,12 @@
-# سجل الإصدار
+# Changelog
+
+## v0.2.0 · 2026-12-15
+
+- Local Small Metal profile, paired synthetic ASR comparison and consent-gated evaluation runner.
+- Hybrid Iraqi dialect analysis and conservative meaning validation.
+- Offline PWA shell, bilingual shared conversation, optional sound research and study dashboard.
+- Isolated sign consent and recognition lab checked on synthetic inputs.
+- Competition paper, presentation, poster, Arabic PDF and reproducible source bundle.
 
 ## 0.1.0 • 15 كانون الأول 2026
 
