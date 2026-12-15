@@ -28,7 +28,7 @@ from ai.review import eligible, glossary, suggest
 from ai.speech import MAX_BYTES, AudioError, Engine, decode
 from benchmarks.hybrid import read_comparison
 
-app = FastAPI(title="SADA AI", version="0.3.0", docs_url=None, redoc_url=None)
+app = FastAPI(title="SADA AI", version="0.4.0", docs_url=None, redoc_url=None)
 
 
 def build_engine():

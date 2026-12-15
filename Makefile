@@ -61,3 +61,14 @@ model-status:
 
 hybrid-price-plan:
 	$(PY) -m benchmarks.hybrid --example
+
+.PHONY: validation-plan validation-local
+validation-plan:
+	$(PY) -m scripts.validation_plan
+
+validation-local:
+	/usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound)' $(PY) -m scripts.validation_plan --local
+
+.PHONY: validation-e2e
+validation-e2e:
+	$(PY) -m scripts.browser_validation

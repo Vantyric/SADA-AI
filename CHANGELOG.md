@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.0
+
+- Verified catalog access through read-only provider metadata and documented billing and quota visibility.
+- Added a fixed synthetic price plan and local-only rehearsal covering both mocked cloud interfaces.
+- Separated provider billing and quota failures, honored retry cooldowns, checked ordered numeric quantities, and added sign-study readiness checks.
+- Paid inference and the natural-corpus comparison remain unexecuted.
+
 ## v0.3.0
 
 - Added optional OpenAI and Gemini adapters with a local-first router, per-call consent, a spend ledger and paired evaluation tools.

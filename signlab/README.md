@@ -58,3 +58,8 @@ CPU mode uses bundled palm detection and hand, face and pose landmark networks. 
 Each isolated sequence retains a hand-presence mask, normalized finger positions, wrist location, palm normals and upper-body joints. Frames without either hand drop out. If fewer than three or fewer than half are usable, the sample is unusable for training and rejected at prediction time. The temporal baseline uses nearest-example dynamic time warping, capped at 32 frames. A competing class centroid uses time-averaged features. Development data set a distance threshold by equally weighting known classification error and unknown false acceptance. Equal distances abstain. The held-out set reports a confusion matrix with true rows, per-class precision, recall, F1, known-class macro F1 and unknown rejection. Inference timing excludes extraction and setup. Distances are not probabilities.
 
 Require two or more reviewed known classes, every class in all splits, unseen people and unknowns in both development and test. Freeze the protocol before testing. The banks are built in memory each run. No weights, identifiable material, or training corpus are shipped. Neither continuous translation nor production sign-to-speech is enabled. The system does not authenticate reviewers, validate the legal basis, or replace independent linguistic review.
+
+
+## فحص الجاهزية قبل المقارنة | v0.4.0
+
+`python -m signlab --vault /absolute/private/folder preflight` يحصي المواد المراجعة والمعلقة، والتغطية بحسب التقسيم، والمعالم غير الصالحة، والتطابق عبر تقسيمين، وتعارض المعاني. التقرير مجمّع ولا يحتوي على أسماء الفئات أو معرفات المشاركين أو المعالم. الفحص لا يفتح الكاميرا ولا يدرب نموذجاً. لا يبدأ القياس إذا كانت فئات الاختبار غير ممثلة في التدريب أو غابت حالات المجهول عن التحقق والاختبار.

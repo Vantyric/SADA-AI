@@ -1,0 +1,245 @@
+{
+  "version": "0.4.0",
+  "date_utc": "2026-12-15",
+  "account_metadata": {
+    "openai": {
+      "gpt-6-luna": "listed",
+      "gpt-transcribe": "listed",
+      "gpt-realtime-2.1-mini": "listed",
+      "admin_cost_access": "credentials",
+      "remaining_quota": "unknown"
+    },
+    "gemini": {
+      "gemini-4-hydrogen": "listed",
+      "gemini-3.8-flash-tts": "listed",
+      "billing_info": "oauth_project_permission_required",
+      "remaining_quota": "unknown"
+    }
+  },
+  "cloud_inference_approved": false,
+  "cloud_inference_requests": 0,
+  "incurred_inference_cost_usd": 0,
+  "natural_speech": "no_provider_scoped_consent_material",
+  "tests": {
+    "pytest_passed": 216,
+    "axe_scans": 14,
+    "viewport_overflows": 0,
+    "known_dependency_advisories": 0,
+    "packages_audited": 53,
+    "outbound_denied_inference": true,
+    "browser_mock_operations": 6
+  },
+  "replayed_local_pairs": {
+    "legacy": {
+      "version": "0.4.0",
+      "n": 36,
+      "model": "small",
+      "profile": "legacy",
+      "p50": 626.88,
+      "p95": 757.55,
+      "rtf": 0.4971,
+      "peak_mib": 956.2,
+      "scores": {
+        "legacy": {
+          "wer": 0.96296,
+          "cer": 0.59394,
+          "words": 81,
+          "word_edits": 78,
+          "characters": 330,
+          "character_edits": 196
+        },
+        "raw": {
+          "wer": 0.96296,
+          "cer": 0.59394,
+          "words": 81,
+          "word_edits": 78,
+          "characters": 330,
+          "character_edits": 196
+        },
+        "normalized": {
+          "wer": 0.96296,
+          "cer": 0.58182,
+          "words": 81,
+          "word_edits": 78,
+          "characters": 330,
+          "character_edits": 192
+        },
+        "sensitivity": {
+          "wer": 0.96296,
+          "cer": 0.57576,
+          "words": 81,
+          "word_edits": 78,
+          "characters": 330,
+          "character_edits": 190
+        }
+      },
+      "intent": [
+        0,
+        18
+      ],
+      "negation": [
+        0,
+        3
+      ]
+    },
+    "balanced": {
+      "version": "0.4.0",
+      "n": 36,
+      "model": "small",
+      "profile": "balanced",
+      "p50": 222.93,
+      "p95": 281.17,
+      "rtf": 0.1764,
+      "peak_mib": 1611.3,
+      "scores": {
+        "legacy": {
+          "wer": 0.87654,
+          "cer": 0.54848,
+          "words": 81,
+          "word_edits": 71,
+          "characters": 330,
+          "character_edits": 181
+        },
+        "raw": {
+          "wer": 0.92593,
+          "cer": 0.59697,
+          "words": 81,
+          "word_edits": 75,
+          "characters": 330,
+          "character_edits": 197
+        },
+        "normalized": {
+          "wer": 0.87654,
+          "cer": 0.53636,
+          "words": 81,
+          "word_edits": 71,
+          "characters": 330,
+          "character_edits": 177
+        },
+        "sensitivity": {
+          "wer": 0.87654,
+          "cer": 0.5303,
+          "words": 81,
+          "word_edits": 71,
+          "characters": 330,
+          "character_edits": 175
+        }
+      },
+      "intent": [
+        0,
+        18
+      ],
+      "negation": [
+        0,
+        3
+      ]
+    }
+  },
+  "synthetic_preflight": {
+    "scope": "fixed synthetic fixture only",
+    "fixture_sha256": "8fef3f3e1ed452c1ff85ada74a5b3b10cda40a2bb6b4e8fc3451850b547a1b6f",
+    "duration_seconds": 4.483125,
+    "planned_requests": 6,
+    "retry_slots": 2,
+    "initial_reserve_micro_usd": 51341,
+    "worst_case_reserve_micro_usd": 92571,
+    "proposed_ceiling_micro_usd": 100000,
+    "fits_proposed_ceiling": true,
+    "line_items": [
+      {
+        "provider": "openai",
+        "task": "asr",
+        "model": "gpt-transcribe",
+        "reserve_micro_usd": 375
+      },
+      {
+        "provider": "openai",
+        "task": "text",
+        "model": "gpt-6-luna",
+        "reserve_micro_usd": 359
+      },
+      {
+        "provider": "openai",
+        "task": "tts",
+        "model": "gpt-realtime-2.1-mini",
+        "reserve_micro_usd": 20615
+      },
+      {
+        "provider": "gemini",
+        "task": "asr",
+        "model": "gemini-4-hydrogen",
+        "reserve_micro_usd": 5592
+      },
+      {
+        "provider": "gemini",
+        "task": "text",
+        "model": "gemini-4-hydrogen",
+        "reserve_micro_usd": 5376
+      },
+      {
+        "provider": "gemini",
+        "task": "tts",
+        "model": "gemini-3.8-flash-tts",
+        "reserve_micro_usd": 19024
+      }
+    ],
+    "live_inference_requests": 0,
+    "local_smoke": {
+      "profile": "balanced",
+      "sample_scope": "one generated eSpeak NG utterance",
+      "metrics": {
+        "wer": 1.0,
+        "cer": 0.48276,
+        "words": 7,
+        "word_edits": 7,
+        "characters": 29,
+        "character_edits": 14,
+        "clips": 1,
+        "raw_wer": 1.0,
+        "raw_cer": 0.51613,
+        "semantic_matches": 0,
+        "semantic_total": 1,
+        "semantic_accuracy": 0.0,
+        "p50_ms": 311.91,
+        "p95_ms": 311.91,
+        "cost_micro_usd": 0,
+        "failures": 0,
+        "failure_rate": 0.0,
+        "timing": "measured",
+        "number_introduced": 0,
+        "number_match": 0,
+        "number_total": 1,
+        "number_preservation": 0.0,
+        "negation_introduced": 0,
+        "negation_match": 0,
+        "negation_total": 1,
+        "negation_preservation": 0.0
+      },
+      "synthetic_transcript": "ماركي باقر موري أسار أسلاس.",
+      "local_text_result": "لا أستطيع الحضور غداً."
+    }
+  },
+  "quantity_regression": {
+    "type": "authored numeric contrast regression cases",
+    "pairs": 14,
+    "results": {
+      "0.3.0": {
+        "correct": 7,
+        "false_equivalence": 1,
+        "false_difference": 6
+      },
+      "0.4.0": {
+        "correct": 14,
+        "false_equivalence": 0,
+        "false_difference": 0
+      }
+    }
+  },
+  "text": {
+    "development_exact": 114,
+    "synthetic_unseen_exact": 17,
+    "synthetic_unseen_answerable": 17,
+    "mutation_pairs": 22,
+    "mutation_blocked": 22
+  }
+}
