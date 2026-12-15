@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite the exact release and distinguish synthetic development metrics from real-user evaluation."
+title: "SADA AI — Context-Aware Bidirectional Iraqi Arabic and Sign Language Communication System"
+authors:
+  - name: "SADA AI contributors"
+version: "0.1.0"
+date-released: 2026-12-15
+repository-code: "https://github.com/Vantyric/SADA-AI"
+license: MIT
