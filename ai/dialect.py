@@ -113,7 +113,7 @@ def examples() -> list[dict[str, str]]:
     return examples_list
 
 
-def analyze(text: str) -> dict[str, Any]:
+def analyze_legacy(text: str) -> dict[str, Any]:
     """Return original text on uncertainty. 'matched' is not calibrated confidence."""
     if not isinstance(text, str):
         raise TypeError("text must be a string")
@@ -190,3 +190,10 @@ def analyze(text: str) -> dict[str, Any]:
         return review("المعنى يعتمد على السياق. أضف تفاصيل أو صحّح العبارة.")
     result["warnings"] = ["هذه العبارة خارج القاموس الحالي. احتفظنا بالنص كما هو."]
     return result
+
+
+def analyze(text: str, context: str = "") -> dict[str, Any]:
+    """v0.2 guarded analysis. Context is one previous turn, never stored."""
+    from ai.language import guarded
+
+    return guarded(text, context)
