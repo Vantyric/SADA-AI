@@ -12,7 +12,7 @@ from time import perf_counter
 
 import numpy as np
 
-from ai.dialect import analyze
+from ai.dialect import analyze_legacy as analyze
 from ai.review import glossary
 from ai.speech import Engine, decode
 from benchmarks.synthesis import SENTENCES, synth, wav

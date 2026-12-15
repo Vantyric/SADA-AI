@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from ai.dialect import analyze
+from ai.dialect import analyze_legacy as analyze
 from ai.review import suggest
 
 

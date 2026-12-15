@@ -23,5 +23,26 @@
     "files": {
       "ggml-small-q5_1.bin": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb"
     }
+  },
+  "turbo": {
+    "repo": "mukowaty/faster-whisper-int8",
+    "prefix": "faster-whisper-large-v3-turbo-int8/",
+    "revision": "db1cdb5990df067cf53670d86241330c7ea454cf",
+    "files": {
+      "config.json": "0351d1d6870005e865747b781b5d7c23ea0459cd",
+      "model.bin": "2caaf13921eded3ac31420512b2a253941e3fdf95abcc71c2299a4c836e63862",
+      "preprocessor_config.json": "931c77a740890c46365c7ae0c9d350ba3cca908f",
+      "tokenizer.json": "17456db595adc78a973f97d69d8cb50bc87c0b1c",
+      "vocabulary.json": "0adcd01e7c237205d593b707e66dd5d7bc785d2d"
+    }
+  },
+  "yamnet": {
+    "repo": "mydubber-org/yamnet-onnx",
+    "revision": "fc1697c7001385c7aead5a7411cf0474a4812a5d",
+    "files": {
+      "LICENSE": "abd7fd66f359b65b3f65c9b495f24a5120e9b98e",
+      "yamnet.onnx": "844ee869ca5426d12c6aa1876280c40099487bda74827da1ccbeeaffbe7143dd",
+      "yamnet_class_map.csv": "9c07d818a6fba1a31c2950732c2fe49a16687c5a"
+    }
   }
 }

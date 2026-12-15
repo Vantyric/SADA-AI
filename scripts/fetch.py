@@ -33,7 +33,7 @@ def fetch(model):
             continue
         print(f"Fetching {model}/{name}", flush=True)
         repo = spec.get("repo", f"Systran/faster-whisper-{model}")
-        url = f"https://huggingface.co/{repo}/resolve/{spec['revision']}/{name}"
+        url = f"https://huggingface.co/{repo}/resolve/{spec['revision']}/{spec.get('prefix','')}{name}"
         part = path.with_suffix(".part")
         subprocess.run(
             [
