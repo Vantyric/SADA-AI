@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.0 — Zero Cost & Local Intelligence
+
+- يحظر الإصدار طلبات الاستدلال الحية إلى الخدمات الخارجية ويعمل دون مفاتيح.
+- يضيف نطقاً عربياً محلياً عبر eSpeak NG وتجربة محادثة ثنائية مع مراجعة التفريغ.
+- يقارن مسارات Whisper على مدخلات صوتية اصطناعية متطابقة، ويختبر نماذج مكمّمة بعتبة نشاط صوتي على Apple Silicon.
+- يجرب LoRA نصّياً ويختبر TCN على حركات اصطناعية، مع إبقاء النسخة العامة ضمن نطاق نتائجها الموثقة.
+- يسلّم [التقرير العربي](ZERO-COST-REPORT.md) و[حزمة العرض](competition/DEMO-v0.5.0.md) و[الدليل البحثي](research/LOCAL-INTELLIGENCE.md).
+
 ## v0.4.0
 
 - Verified catalog access through read-only provider metadata and documented billing and quota visibility.
