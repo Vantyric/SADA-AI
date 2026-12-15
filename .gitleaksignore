@@ -2,3 +2,12 @@
 f6cb3ecadd02d69b7b56eb429ba833a3c76ef12d:models/manifest.json:generic-api-key:35
 c6a7985f67bfcb4aac856e020ddcd57739df717d:models/manifest.json:generic-api-key:7
 c6a7985f67bfcb4aac856e020ddcd57739df717d:models/manifest.json:generic-api-key:16
+# v0.5 public model and tokenizer digests verified against upstream pinned revisions.
+abb6027003035cec995e2328f99920f697e90343:models/manifest.json:generic-api-key:62
+abb6027003035cec995e2328f99920f697e90343:models/manifest.json:generic-api-key:68
+abb6027003035cec995e2328f99920f697e90343:models/manifest.json:generic-api-key:69
+abb6027003035cec995e2328f99920f697e90343:models/manifest.json:generic-api-key:89
+abb6027003035cec995e2328f99920f697e90343:models/manifest.json:generic-api-key:92
+abb6027003035cec995e2328f99920f697e90343:models/manifest.json:generic-api-key:93
+abb6027003035cec995e2328f99920f697e90343:models/manifest.json:generic-api-key:94
+abb6027003035cec995e2328f99920f697e90343:models/manifest.json:generic-api-key:104
