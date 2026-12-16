@@ -3,7 +3,7 @@ message: "Cite the exact release and distinguish synthetic development metrics f
 title: "SADA AI — Context-Aware Bidirectional Iraqi Arabic and Sign Language Communication System"
 authors:
   - name: "SADA AI contributors"
-version: "0.5.0"
-date-released: 2026-12-15
+version: "0.6.0"
+date-released: 2026-12-16
 repository-code: "https://github.com/Vantyric/SADA-AI"
 license: MIT

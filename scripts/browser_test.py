@@ -68,6 +68,8 @@ def run(url):
         context.route("**/*", intercept)
         page.goto(url)
         ui = page.locator
+        expect(ui("#visualText")).to_be_visible()
+        ui("#speech").click()
         expect(ui("#examples button").first).to_be_visible()
         deadline = time.monotonic() + 12
         while not page.evaluate("() => !!navigator.serviceWorker.controller"):
@@ -254,6 +256,8 @@ def run(url):
         context.set_offline(True)
         page.reload(wait_until="domcontentloaded")
         expect(ui("#localLabel")).to_have_text("دون خادم", timeout=12000)
+        expect(ui("#visualText")).to_be_visible()
+        nav("speech")
         expect(ui("#record")).to_be_disabled()
         ui("#offlineChat").click()
         ui("#reply").fill("رسالة دون خادم")

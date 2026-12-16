@@ -122,9 +122,9 @@ export async function capture({onTick, onPartial, onFinish, signal}) {
         active += block.length / rate
         lastSound = elapsed
       }
-      onTick(elapsed,active > 0.15)
+      onTick(elapsed,active > 0.15, block)
       if (used === buffer.length || (active > 0.15 && elapsed-lastSound > 1.5)) finish()
-      else if (elapsed >= next && active > 0.15) {
+      else if (onPartial && elapsed >= next && active > 0.15) {
         next = next === 4 ? 12 : Infinity
         onPartial(buffer.slice(0,used), rate)
       }

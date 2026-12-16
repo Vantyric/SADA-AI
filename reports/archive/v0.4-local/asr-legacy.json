@@ -1,0 +1,388 @@
+{
+  "model": "small",
+  "profile": "legacy",
+  "version": "0.4.0",
+  "data": "synthetic eSpeak NG, paired development",
+  "seed": 24122026,
+  "date": "2026-12-15",
+  "n": 36,
+  "init_s": 0.452,
+  "scores": {
+    "legacy": {
+      "wer": 0.96296,
+      "cer": 0.59394,
+      "words": 81,
+      "word_edits": 78,
+      "characters": 330,
+      "character_edits": 196
+    },
+    "raw": {
+      "wer": 0.96296,
+      "cer": 0.59394,
+      "words": 81,
+      "word_edits": 78,
+      "characters": 330,
+      "character_edits": 196
+    },
+    "normalized": {
+      "wer": 0.96296,
+      "cer": 0.58182,
+      "words": 81,
+      "word_edits": 78,
+      "characters": 330,
+      "character_edits": 192
+    },
+    "sensitivity": {
+      "wer": 0.96296,
+      "cer": 0.57576,
+      "words": 81,
+      "word_edits": 78,
+      "characters": 330,
+      "character_edits": 190
+    }
+  },
+  "rtf": 0.4971,
+  "mean_cpu_cores": 6.18,
+  "peak_mib": 956.2,
+  "p50": 626.88,
+  "p95": 757.55,
+  "intent": [
+    0,
+    18
+  ],
+  "negation": [
+    0,
+    3
+  ],
+  "spurious_digit_clips": 0,
+  "non_speech": {
+    "silence": "",
+    "noise": ""
+  },
+  "rows": [
+    {
+      "ref": "شلونك عيني",
+      "hyp": "شلوكا رايلي",
+      "ms": 644.2,
+      "seconds": 1.424375,
+      "sha256": "e540bb3d112b6a118f29246d3f844cdeb56723e3053c4a0bb903cc907e9351c8",
+      "condition": "clean",
+      "same_rule": false
+    },
+    {
+      "ref": "شلونك عيني",
+      "hyp": "شلوكة دايلي",
+      "ms": 644.69,
+      "seconds": 1.424375,
+      "sha256": "fc1f99a01940b801cdcdd82fec166963462052060395971687800876a5f9af96",
+      "condition": "white10dB",
+      "same_rule": false
+    },
+    {
+      "ref": "شلونك عيني",
+      "hyp": "شعورة كرداني",
+      "ms": 643.66,
+      "seconds": 1.0449375,
+      "sha256": "666ef975eef2c758d6849e9dc39a5fa4e36663365a90382cd97b037ce8a2fc5a",
+      "condition": "fast",
+      "same_rule": false
+    },
+    {
+      "ref": "شكو ماكو",
+      "hyp": "شاكو ماكوووو",
+      "ms": 654.69,
+      "seconds": 1.260125,
+      "sha256": "dc77aa672a86285aa222b6ab7ac075f375874cd059de750b83dcf11d1930d2b0",
+      "condition": "clean",
+      "same_rule": false
+    },
+    {
+      "ref": "شكو ماكو",
+      "hyp": "شاك الماك",
+      "ms": 604.82,
+      "seconds": 1.260125,
+      "sha256": "7700e5db6f58e79b557f5273a16a888ab66bfe5e38d7a985236a4b1562db90a2",
+      "condition": "white10dB",
+      "same_rule": false
+    },
+    {
+      "ref": "شكو ماكو",
+      "hyp": "شاك ماكو",
+      "ms": 627.64,
+      "seconds": 0.9180625,
+      "sha256": "de1cbb0aaa79334f40bf711176b4ccdcea2b62b50d6de17e89fe0d689928421d",
+      "condition": "fast",
+      "same_rule": false
+    },
+    {
+      "ref": "باچر تعال يمي",
+      "hyp": "بحرطة لأي مي",
+      "ms": 654.85,
+      "seconds": 2.04,
+      "sha256": "89d443124e1db4fded737c01a93786a63aa4a2807a637191045789c8102a44b1",
+      "condition": "clean",
+      "same_rule": false
+    },
+    {
+      "ref": "باچر تعال يمي",
+      "hyp": "",
+      "ms": 726.59,
+      "seconds": 2.04,
+      "sha256": "9b0ba1d11c701c611fd4b5467edff14a16eac8a0d267c1ef592d5b5cb6406c0f",
+      "condition": "white10dB",
+      "same_rule": false
+    },
+    {
+      "ref": "باچر تعال يمي",
+      "hyp": "بحرطة لأمي",
+      "ms": 657.4,
+      "seconds": 1.4361875,
+      "sha256": "49a1a0d0f5bd566ab6cebb105ed7780f3b8e8c79c8fdf1d5f07a814d2e8c2938",
+      "condition": "fast",
+      "same_rule": false
+    },
+    {
+      "ref": "شكد حساب هاي",
+      "hyp": "شكراً لكم",
+      "ms": 605.8,
+      "seconds": 1.643625,
+      "sha256": "26bdad305fff4792724f0aa1ce757035627c33749e2bd1d2ad114c49be9c426c",
+      "condition": "clean",
+      "same_rule": false
+    },
+    {
+      "ref": "شكد حساب هاي",
+      "hyp": "",
+      "ms": 646.82,
+      "seconds": 1.643625,
+      "sha256": "a97434a983a7c2962f6b5e0a57dc1a5df2dcab4a4884119d6e6c8a1294a296bb",
+      "condition": "white10dB",
+      "same_rule": false
+    },
+    {
+      "ref": "شكد حساب هاي",
+      "hyp": "شكراً لكم",
+      "ms": 615.0,
+      "seconds": 1.1985625,
+      "sha256": "a53b9fd2de2665c489613b33e351071e8fc70ccd3a418455cdbe675437fced00",
+      "condition": "fast",
+      "same_rule": false
+    },
+    {
+      "ref": "دير بالك",
+      "hyp": "ايبالكا",
+      "ms": 605.63,
+      "seconds": 0.994625,
+      "sha256": "7d7cea06be4c701e80e9e1b170251d20afce6afc0f446f494ccd309eb30557e9",
+      "condition": "clean",
+      "same_rule": false
+    },
+    {
+      "ref": "دير بالك",
+      "hyp": "نايت باوكا",
+      "ms": 642.79,
+      "seconds": 0.994625,
+      "sha256": "8059278fc059fb7fde7244dcb35e20421b61038c691abc5a6b0e584c1d71a937",
+      "condition": "white10dB",
+      "same_rule": false
+    },
+    {
+      "ref": "دير بالك",
+      "hyp": "باي باوكا",
+      "ms": 626.13,
+      "seconds": 0.735375,
+      "sha256": "49939fd5c7d0f22685093bba5ba4c49ca2bfa7ff5a44e2ecfad8828dfd97ad31",
+      "condition": "fast",
+      "same_rule": false
+    },
+    {
+      "ref": "ما أگدر أجي",
+      "hyp": "ماتكي",
+      "ms": 590.66,
+      "seconds": 1.296625,
+      "sha256": "24128c438e018057b5312bcaeed5b2f752b8123f874364cf99135b49ed35e38d",
+      "condition": "clean",
+      "same_rule": false
+    },
+    {
+      "ref": "ما أگدر أجي",
+      "hyp": "",
+      "ms": 604.6,
+      "seconds": 1.296625,
+      "sha256": "f5fad7fa350c1d7864b96a609234f43cc1a055bac6b23541f7bc899f72d83e32",
+      "condition": "white10dB",
+      "same_rule": false
+    },
+    {
+      "ref": "ما أگدر أجي",
+      "hyp": "ماتكي",
+      "ms": 591.12,
+      "seconds": 0.9494375,
+      "sha256": "8e1b08c3929de61537a94a030a8d3fa51dd4a15da9fe40c7db2c038147e873ac",
+      "condition": "fast",
+      "same_rule": false
+    },
+    {
+      "ref": "السلام عليكم",
+      "hyp": "السلام عليكم",
+      "ms": 591.72,
+      "seconds": 1.667625,
+      "sha256": "c40dd08b801e28483c4312c7cd49cab75c30fdb7db901007aef03e8b869fcb5b",
+      "condition": "clean",
+      "same_rule": null
+    },
+    {
+      "ref": "السلام عليكم",
+      "hyp": "أسلام عليكم",
+      "ms": 595.26,
+      "seconds": 1.667625,
+      "sha256": "d58dfa18c389fd42c6792543a4c1f530c8d3ca96abcacc16fbf58f4604c414d2",
+      "condition": "white10dB",
+      "same_rule": null
+    },
+    {
+      "ref": "السلام عليكم",
+      "hyp": "السلام عليكم",
+      "ms": 591.26,
+      "seconds": 1.261,
+      "sha256": "ab6792ffb28d06cc27799779a765e605025a84b9a31cda310ebef02d99789b2f",
+      "condition": "fast",
+      "same_rule": null
+    },
+    {
+      "ref": "شكرا جزيلا",
+      "hyp": "ترجمي الى",
+      "ms": 608.8,
+      "seconds": 1.4324375,
+      "sha256": "5687f740203b07377e07f39a47b33033b4990117eb10e9f7f88468e7cbf6ed2c",
+      "condition": "clean",
+      "same_rule": null
+    },
+    {
+      "ref": "شكرا جزيلا",
+      "hyp": "",
+      "ms": 594.02,
+      "seconds": 1.4324375,
+      "sha256": "ddab81d7335db62a91e471fad0e1da7f1623baf966e38f6a8cb136ac8d8b8299",
+      "condition": "white10dB",
+      "same_rule": null
+    },
+    {
+      "ref": "شكرا جزيلا",
+      "hyp": "كرا جيبا",
+      "ms": 619.06,
+      "seconds": 1.0309375,
+      "sha256": "9bab70bc3d45d041292716a3bff53a6487c28959d95fb587473ca008104799d8",
+      "condition": "fast",
+      "same_rule": null
+    },
+    {
+      "ref": "صباح الخير",
+      "hyp": "سامة!",
+      "ms": 614.9,
+      "seconds": 1.42575,
+      "sha256": "f1b4280840769cace1130fda5ae280d55de5df1d62b4d6e40be157793d0035a0",
+      "condition": "clean",
+      "same_rule": null
+    },
+    {
+      "ref": "صباح الخير",
+      "hyp": "مرحب",
+      "ms": 746.76,
+      "seconds": 1.42575,
+      "sha256": "b9cfcf5758d68444d75d8b0146f3ba5648baa0b5dac5adc2fff5832304ad74bb",
+      "condition": "white10dB",
+      "same_rule": null
+    },
+    {
+      "ref": "صباح الخير",
+      "hyp": "سبا حقا",
+      "ms": 793.71,
+      "seconds": 1.0573125,
+      "sha256": "59313737dba8fd2568d73d645688f9ec62f67baf843a40d5dc38364e87f5a4a4",
+      "condition": "fast",
+      "same_rule": null
+    },
+    {
+      "ref": "أريد ماء",
+      "hyp": "ري ما",
+      "ms": 769.94,
+      "seconds": 1.0683125,
+      "sha256": "7cad39db143f4b3f39f07c05bd4d1843d2c4b5d6eba338d0f51f65e8f192d2fd",
+      "condition": "clean",
+      "same_rule": null
+    },
+    {
+      "ref": "أريد ماء",
+      "hyp": "ري ما",
+      "ms": 716.77,
+      "seconds": 1.0683125,
+      "sha256": "c2cce34dd2c9f5256dcafdd9e7dc6add80377df6f74e2f48cde269f99b28e90a",
+      "condition": "white10dB",
+      "same_rule": null
+    },
+    {
+      "ref": "أريد ماء",
+      "hyp": "بيما",
+      "ms": 593.37,
+      "seconds": 0.771375,
+      "sha256": "23892ddd82ae3fcbbf58dc2f8457d3b0ad5ec56bf1cc6c1550989829eab2c542",
+      "condition": "fast",
+      "same_rule": null
+    },
+    {
+      "ref": "الساعة خمسة",
+      "hyp": "أسارة",
+      "ms": 612.23,
+      "seconds": 1.2504375,
+      "sha256": "5bda002e6bea672f1ee95010979a40f810e7fb9bf74dcf16c9f258b5090026fc",
+      "condition": "clean",
+      "same_rule": null
+    },
+    {
+      "ref": "الساعة خمسة",
+      "hyp": "",
+      "ms": 686.67,
+      "seconds": 1.2504375,
+      "sha256": "5ae75f5f2376b69f070a47c77ed7f3fabb920658df25cb470d22c3bb08964ea6",
+      "condition": "white10dB",
+      "same_rule": null
+    },
+    {
+      "ref": "الساعة خمسة",
+      "hyp": "أساعدة",
+      "ms": 616.93,
+      "seconds": 0.97425,
+      "sha256": "4b5bc88c573b77f174b434a3e39d4e8681356303957c63a708d64f698b87aad0",
+      "condition": "fast",
+      "same_rule": null
+    },
+    {
+      "ref": "أين المستشفى",
+      "hyp": "أنا أمستشفا",
+      "ms": 631.85,
+      "seconds": 1.569875,
+      "sha256": "8598e4cc55e7788cd14a7372f9b5a53cabe2969f051786cf2f05690bfb087f75",
+      "condition": "clean",
+      "same_rule": null
+    },
+    {
+      "ref": "أين المستشفى",
+      "hyp": "اي اي اووووس تش اي",
+      "ms": 753.42,
+      "seconds": 1.569875,
+      "sha256": "34f679e70a1c4bfea301815498fa4a30b9305fc3b79c38f3d39d80ea8854d1b7",
+      "condition": "white10dB",
+      "same_rule": null
+    },
+    {
+      "ref": "أين المستشفى",
+      "hyp": "أنا مستشفى",
+      "ms": 664.9,
+      "seconds": 1.12075,
+      "sha256": "cbb1a2fce386522d0f8f29d0689a95e35678ec8aaf550de7c13296c41e0784bc",
+      "condition": "fast",
+      "same_rule": null
+    }
+  ]
+}

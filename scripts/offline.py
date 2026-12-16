@@ -1,10 +1,13 @@
 """Run under a per-process macOS sandbox denying outbound connections."""
 
+import os
 import socket
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from fastapi.testclient import TestClient
 
+from scripts.visual_fixture import make_library, make_video
 from services.api import app, engine
 
 try:
@@ -30,4 +33,25 @@ with TestClient(app, base_url="http://localhost", headers={"X-Sada": "1"}) as cl
     )
     assert voice.status_code == 200 and voice.headers["X-Sada-Provider"] == "espeak-ng-ar"
     assert voice.content.startswith(b"RIFF")
-    print("Outbound connection denied. Local ASR, dialect text and Arabic TTS passed:", engine.device)
+    with TemporaryDirectory(prefix="sada-offline-") as folder:
+        temp = Path(folder)
+        source = temp / "synthetic.mp4"
+        make_video(source)
+        _, clip = make_library(temp / "vault", source)
+        previous = os.environ.get("SADA_VISUAL_VAULT")
+        os.environ["SADA_VISUAL_VAULT"] = str(temp / "vault")
+        try:
+            found = client.post(
+                "/api/v4/sign/translate", json={"text": "ما أگدر أجي", "confirmed": True}
+            )
+            assert found.json()["variants"][0]["id"] == clip
+            assert client.get(f"/api/v4/sign/media/{clip}").status_code == 200
+        finally:
+            if previous is None:
+                os.environ.pop("SADA_VISUAL_VAULT", None)
+            else:
+                os.environ["SADA_VISUAL_VAULT"] = previous
+    print(
+        "Outbound denied. Local ASR, Iraqi text, Arabic TTS and visual sign fixture passed:",
+        engine.device,
+    )

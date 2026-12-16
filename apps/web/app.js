@@ -2,6 +2,7 @@ import {clearCloudSession, cloudAudio, cloudReady, consentHeaders, currentMode, 
 import {chat,quick,append,needsCheck,review,wipeSession} from './communication.js'
 import { icon, wave } from './icons.js'
 import { capture, readWav, encode } from './audio.js'
+import { renderVisual } from './visual.js'
 
 const $ = id => document.getElementById(id)
 const t = (ar,en) => arabic ? ar : en
@@ -14,18 +15,20 @@ const el = (name,str,cls='') => {
   node.className=cls
   return node
 }
-let arabic=true, page='speech', dark=false, zoom=100
+let arabic=true, page='visual', dark=false, zoom=100
 let draft='', analysis=null, samples=[], health=null, busy=null
 let utterance=null, announcement, timing=null, voiceRequest=null, cloudPlayback=null
-let releaseSound=null, healthVersion=0, context='', syntheticDraft=false
+let releaseVisual=null, releaseSound=null, healthVersion=0, context='', syntheticDraft=false
 const offline=()=>health?.offline===true
 const pages = () => ({
+  visual:['hand',t('المترجم المرئي','Visual translator')],
   home:['home',t('الرئيسية','Home')],
   speech:['sound',t('الترجمة الصوتية','Speech translation')],
   chat:['chat',t('المحادثة','Conversation')],
   quick:['grid',t('تواصل سريع','Quick phrases')],
   dictionary:['book',t('قاموس اللهجة','Dialect dictionary')],
-  signs:['hand',t('لغة الإشارة','Sign language')],
+  signs:['hand',t('تعلم لغة الإشارة','Sign language learning')],
+  avatar:['access',t('مختبر الشخصية','Avatar lab')],
   sound:['bell',t('تنبيهات الأصوات','Sound awareness')],
   dashboard:['chart',t('نتائج التجارب','Benchmarks')],
   engines:['monitor',t('محركات الذكاء الاصطناعي','AI Engines')],
@@ -159,7 +162,7 @@ function shell() {
   click('menu',()=>menu(true))
   click('closeMenu',()=>menu(false))
   click('shade',()=>menu(false))
-  click('language',()=>{stopSound();arabic=!arabic; shell(); $('language').focus()})
+  click('language',()=>{stopSound(); clearVisual(); arabic=!arabic; shell(); $('language').focus()})
   navigate(page,false)
   checkHealth()
 }
@@ -177,11 +180,17 @@ document.addEventListener('keydown',event=>{
 })
 matchMedia('(max-width: 900px)').addEventListener('change',()=>menu(false))
 
+function clearVisual() {
+  releaseVisual?.()
+  releaseVisual=null
+}
+
 function navigate(next,focus=true) {
   if(busy) return
   if(!$('shade').hidden) menu(false)
   stopSound()
   stopVoice()
+  clearVisual()
   page=next
   for(const b of document.querySelectorAll('[data-page]')) {
     if(b.dataset.page===next) b.setAttribute('aria-current','page')
@@ -190,7 +199,9 @@ function navigate(next,focus=true) {
   set('title',pages()[next][1])
   document.title=pages()[next][1]+' · SADA AI'
   set('notice','')
-  if(next==='speech') speech()
+  if(next==='visual') releaseVisual=renderVisual($('view'),{t,api,read,stopVoice,navigate})
+  else if(next==='avatar') openAvatar()
+  else if(next==='speech') speech()
   else if(next==='dictionary') dictionary()
   else if(next==='chat') chat({t,navigate,read})
   else if(next==='quick') quick({t,navigate})
@@ -203,6 +214,16 @@ function navigate(next,focus=true) {
   else if(next==='dashboard'||next==='sound') loadPanel(next)
   else info()
   if(focus) { $('title').focus(); window.scrollTo(0,0) }
+}
+
+function openAvatar() {
+  const target=$('view')
+  target.replaceChildren(el('p',t('جارٍ فتح المختبر…','Opening lab…')))
+  import('./avatar.js').then(({renderAvatar})=>{
+    if(page==='avatar' && target=== $('view')) releaseVisual=renderAvatar(target,t)
+  }).catch(()=>{
+    if(page==='avatar' && target=== $('view')) target.replaceChildren(el('p',t('تعذّر تشغيل مختبر الشخصية.','Avatar lab is unavailable.')))
+  })
 }
 
 const waveMarkup=wave()
@@ -593,6 +614,7 @@ async function start() {
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden && busy && $('record')?.classList.contains('live')) cancel()})
 window.addEventListener('pagehide',()=>{
+  clearVisual()
   stopSound()
   if(busy) cancel()
   stopVoice()

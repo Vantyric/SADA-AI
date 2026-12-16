@@ -28,8 +28,9 @@ from ai.local_engine import LocalText, interpret, speech_backend
 from ai.review import eligible, glossary, suggest
 from ai.speech import MAX_BYTES, AudioError, decode
 from benchmarks.hybrid import read_comparison
+from visualsign.routes import mount as mount_visual_sign
 
-app = FastAPI(title="SADA AI", version="0.5.0", docs_url=None, redoc_url=None)
+app = FastAPI(title="SADA AI", version="0.6.0", docs_url=None, redoc_url=None)
 
 
 def build_engine():
@@ -350,4 +351,5 @@ async def sample(review: bool = False):
     return FileResponse(path, media_type="audio/wav")
 
 
+mount_visual_sign(app, bounded)
 app.mount("/", StaticFiles(directory=WEB, html=True), name="web")

@@ -91,3 +91,7 @@ text-lora:
 
 sign-synthetic:
 	/usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound)' $(PY) -m signlab.tcn
+
+.PHONY: visual-e2e
+visual-e2e:
+	$(PY) -m scripts.browser_visual

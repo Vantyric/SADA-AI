@@ -1,11 +1,12 @@
 // Versioned static assets only. Requests for API results, query strings,
 // participant data, audio and other origins must never enter this cache.
 const prefix='sada-static-'
-const current=prefix+'5.0.0'
+const current=prefix+'6.0.0'
 const shell=[
   '/', '/index.html','/app.js','/style.css','/audio.js','/capture.js','/icons.js',
   '/mark.svg','/icon-192.png','/icon-512.png','/manifest.webmanifest',
-  '/communication.js','/cloud.js','/dashboard.js','/sound.js'
+  '/communication.js','/cloud.js','/dashboard.js','/sound.js','/visual.js','/avatar.js',
+  '/vendor/three.module.min.js','/vendor/three.core.min.js'
 ]
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
